@@ -81,7 +81,7 @@ We propose \emph{Composable Future}, a formal theory of paradigmatic transitions
 
 \section{Introduction}
 
-The study of paradigmatic transitions — moments when entire epistemic structures, constraint systems, and research infrastructures change — remains largely qualitative. Kuhn's \emph{Structure of Scientific Revolutions} \cite{kuhn1962} established the paradigm as a unit of analysis, and Lakatos \cite{lakatos1978} formalized the distinction between progressive and degenerative research programmes. Yet neither framework provides operators for composing paradigms, laws for their interaction, or a formal account of what futures become possible after a transition.
+The study of paradigmatic transitions — moments when entire epistemic structures, constraint systems, and research infrastructures change — remains largely qualitative. Kuhn's \emph{Structure of Scientific Revolutions} \citeyearpar{kuhn1962} established the paradigm as a unit of analysis, and Lakatos \citeyearpar{lakatos1978} formalized the distinction between progressive and degenerative research programmes. Yet neither framework provides operators for composing paradigms, laws for their interaction, or a formal account of what futures become possible after a transition.
 
 We propose that paradigmatic futures have the algebraic properties of composable types. They can be combined without either being destroyed, sequenced without loss of identity, and the result of composition is itself a valid future that can be further composed. This is distinct from:
 \begin{itemize}
@@ -112,7 +112,7 @@ The central contribution is proving that these futures compose associatively, an
 \item \textbf{Formal definition} of composable futures as 4-tuples with well-formedness conditions
 \item \textbf{Four primitive operators} (sequential bind, parallel tensor, fork, merge) with categorical semantics
 \item \textbf{Proof of associativity} for all futures (general case) and for stateless futures (restricted case)
-\item \textbf{Indexed monad construction} resolving associativity under path-dependence via Orchard et al.'s framework \cite{orchard2014}
+\item \textbf{Indexed monad construction} resolving associativity under path-dependence via Orchard et al.'s framework \citeyearpar{orchard2014}
 \item \textbf{Weak associativity theorems} at the affordance level, holding even when trajectories differ
 \item \textbf{Equivalence relation for futures} (OP3): \texttt{FutureIso} pairs state bijections with path-trace trajectory equivalence (\texttt{PathIso} + \texttt{TrajectoryEquiv}), forming an equivalence relation and setoid. \texttt{parTensor} is commutative up to this isomorphism via the symmetric-monoidal braiding.
 \item \textbf{Open problems inventory} identifying 5 gaps in existing literature and 12 internal research directions
@@ -124,23 +124,23 @@ The theory of composable futures draws from five adjacent domains, none of which
 
 \subsection{Category Theory Applied to Complex Systems}
 
-Applied category theory provides compositional machinery for open systems. Spivak \cite{spivak2014} and Fong \& Spivak \cite{fong2018} establish category theory as a cross-domain modeling framework. Furter et al. \cite{furter2025} extend symmetric monoidal categories to handle uncertainty via Markov kernels, treating probabilistic transitions as composable structures. However, none of these works apply categorical composition to paradigmatic transitions — the level at which entire epistemic structures change.
+Applied category theory provides compositional machinery for open systems. Spivak \citeyearpar{spivak2014} and Fong \& Spivak \citeyearpar{fong2018} establish category theory as a cross-domain modeling framework. Furter et al. \citeyearpar{furter2025} extend symmetric monoidal categories to handle uncertainty via Markov kernels, treating probabilistic transitions as composable structures. However, none of these works apply categorical composition to paradigmatic transitions — the level at which entire epistemic structures change.
 
 \subsection{Formal Models of Paradigm Change}
 
-Kuhn \cite{kuhn1962} and Lakatos \cite{lakatos1978} provide qualitative frameworks for paradigm change. Bechberger \& Kühnberger \cite{bechberger2017} formalize paradigmatic states geometrically using conceptual spaces. Yet these frameworks provide no operators, no composition laws, and no formal account of affordances over states.
+Kuhn \citeyearpar{kuhn1962} and Lakatos \citeyearpar{lakatos1978} provide qualitative frameworks for paradigm change. Bechberger \& Kühnberger \citeyearpar{bechberger2017} formalize paradigmatic states geometrically using conceptual spaces. Yet these frameworks provide no operators, no composition laws, and no formal account of affordances over states.
 
 \subsection{Process Algebra and Concurrent Systems}
 
-Hoare \cite{hoare1985}, Milner \cite{milner1989}, and Katis et al. \cite{katis2009} develop mature operator vocabularies (sequential bind, parallel tensor, fork, merge) with categorical semantics. However, these operators apply exclusively to computational processes, not paradigmatic ones.
+Hoare \citeyearpar{hoare1985}, Milner \citeyearpar{milner1989}, and Katis et al. \citeyearpar{katis2009} develop mature operator vocabularies (sequential bind, parallel tensor, fork, merge) with categorical semantics. However, these operators apply exclusively to computational processes, not paradigmatic ones.
 
 \subsection{Affordance Theory}
 
-Chemero \cite{chemero2003}, Turvey \cite{turvey1992}, Şahin et al. \cite{sahin2007}, and Kyriakoullis \& Zaphiris \cite{kyriakoullis2016} establish the relational and dispositional ontology required for affordance sets. Yet affordances are not formalized as typed functions over abstract state transitions.
+Chemero \citeyearpar{chemero2003}, Turvey \citeyearpar{turvey1992}, {\c S}ahin et al. \citeyearpar{sahin2007}, and Kyriakoullis \& Zaphiris \citeyearpar{kyriakoullis2016} establish the relational and dispositional ontology required for affordance sets. Yet affordances are not formalized as typed functions over abstract state transitions.
 
 \subsection{Futures Formalization}
 
-Iacona \& Iaquinto \cite{iacona2021} formalize what it means to \emph{believe} a future in branching-time logic. However, they do not address what it means for futures to \emph{compose}.
+Iacona \& Iaquinto \citeyearpar{iacona2021} formalize what it means to \emph{believe} a future in branching-time logic. However, they do not address what it means for futures to \emph{compose}.
 
 \subsection{Gap Statement}
 
@@ -249,11 +249,11 @@ structure, not competing definitions:
 \item \textbf{Morphism reading} (\S\S3--4): $F$ is a categorical morphism
   $S_0 \to S_1$; $\seqBind$ is composition; the laws are the category axioms.
 \item \textbf{Affordance reading} (\S\ref{sec:op3} and the affordance set): $\Phi$
-  is a relational structure over states (Chemero \cite{chemero2003}); identity
+  is a relational structure over states (Chemero \citeyearpar{chemero2003}); identity
   of paradigms is \texttt{FutureIso}, not strict equality.
 \item \textbf{Probabilistic reading} (\S6): $\tau$ is a Markov kernel
   $S_0 \to \mathcal{D}(S_1)$ and composition is Kleisli bind (Furter et al.
-  \cite{furter2025}).
+  \citeyearpar{furter2025}).
 \end{itemize}
 Each subsequent section fixes one reading; the formalization shows them
 mutually consistent (the same operators and laws hold under all three).
@@ -305,7 +305,7 @@ Two independent futures reconverge; the result carries $\Phi^{F} \cap \Phi^{G}$
 the \emph{symmetric} case only. \emph{Absorptive} merge --- asymmetric
 resource transfer with termination of the absorbed source --- is a Paper~2
 question, requiring the resource enrichment of Coecke, Fritz, and Spekkens
-\cite{coecke2016}.
+\citeyearpar{coecke2016}.
 
 \subsubsection{Identity}
 \[
@@ -330,12 +330,12 @@ $F \seqBind \id_{S_1}$ is $\Phi_\emptyset = \emptyset$. This is corrected:
 \]
 because composing with the null future preserves all affordances accessible
 from $S_1$ --- a transition that changes nothing changes nothing about what is
-accessible (Chemero's relational ontology of affordances \cite{chemero2003}
+accessible (Chemero's relational ontology of affordances \citeyearpar{chemero2003}
 supports this: if neither the composition context nor the state features
 change, the relational structure is preserved). The operation that genuinely
 zeros affordances is the \emph{terminate} operator, a fifth unary operator
 deferred to Paper~2, where it becomes substantive under resource enrichment
-(Coecke, Fritz, and Spekkens \cite{coecke2016}). The v0.1 Remark~4.1 conflated
+(Coecke, Fritz, and Spekkens \citeyearpar{coecke2016}). The v0.1 Remark~4.1 conflated
 identity with termination; Option~B separates them.
 
 \subsection{Fundamental Laws}\label{sec:laws}
@@ -447,7 +447,7 @@ substantive theorem.
 \subsection{Indexed Monad Construction}
 
 While the general case admits strict associativity, we provide, following
-Orchard et al.\ \cite{orchard2014}, an indexed monad framework for fine-grained
+Orchard et al.\ \citeyearpar{orchard2014}, an indexed monad framework for fine-grained
 tracking of trajectory types and path-dependence.
 
 \subsubsection{Trajectory Type}
@@ -518,7 +518,7 @@ state structure composes associatively.
 \section{Probabilistic Extension (Preview)}
 
 A probabilistic extension lifts composable futures to stochastic trajectories
-via Kleisli categories. Following Furter et al. \cite{furter2025}, we define:
+via Kleisli categories. Following Furter et al. \citeyearpar{furter2025}, we define:
 \[
 \tau : S_0 \to \mathcal{D}(S_1)
 \]
@@ -535,7 +535,7 @@ document the remaining open problems here.
 
 \subsection{OP2: Well-Definedness of $\Phi$ Before $S_1$ is Realized — \textbf{Resolved}}
 
-Turvey \cite{turvey1992} notes that affordances are dispositional --- potential
+Turvey \citeyearpar{turvey1992} notes that affordances are dispositional --- potential
 before actual. \textbf{Resolved} (ADR-0005): $\Phi$ is a state-anchored stored field, and the
 affordance set it recovers, $\texttt{AffordanceSet}~S = \{F : F.S_0 = S\}$, is
 a set comprehension determined by $S$ alone. It is well-defined and non-empty (it always contains
@@ -547,13 +547,13 @@ set, not a value-level computation that depends on $S_1$ being instantiated
 
 We establish path-trace isomorphism as the correct equivalence. \texttt{StateIso}~$S~T$ records component-wise bijections ($\simeq$) on the three fields of a paradigmatic state. \texttt{PathIso}~$xs~ys$ is an inductive type witnessing a pointwise \texttt{StateIso} along the intermediate state lists of two trajectories — the list-indexed analogue of strong bisimulation for deterministic systems. \texttt{TrajectoryEquiv}~$\tau_1~\tau_2$ combines \texttt{StateIso} on source and target with \texttt{PathIso} on the path. \texttt{FutureIso}~$F~G$ pairs state isomorphisms on $S_0$/$S_1$ with a \texttt{TrajectoryEquiv} on $\tau$.
 
-The choice of strong (rather than weak) bisimulation is justified by the absence of silent transitions in \texttt{Trajectory}; Wang's \cite{wang2021} history-preserving bisimilarity is redundant because \texttt{Trajectory} has no branching structure. \texttt{FutureIso} is an equivalence relation (\texttt{refl}, \texttt{symm}, \texttt{trans}) and \texttt{ComposableFuture} forms a \texttt{Setoid} under \texttt{Nonempty~(FutureIso~$\cdot$~$\cdot$)}.
+The choice of strong (rather than weak) bisimulation is justified by the absence of silent transitions in \texttt{Trajectory}; Wang's \citeyearpar{wang2021} history-preserving bisimilarity is redundant because \texttt{Trajectory} has no branching structure. \texttt{FutureIso} is an equivalence relation (\texttt{refl}, \texttt{symm}, \texttt{trans}) and \texttt{ComposableFuture} forms a \texttt{Setoid} under \texttt{Nonempty~(FutureIso~$\cdot$~$\cdot$)}.
 
 The main result is \texttt{parTensor\_comm\_iso}: $F \otimes G \cong G \otimes F$ via \texttt{Equiv.prodComm} on state components and \texttt{PathIso.nil} on the trajectory (both \texttt{parTensor} trajectories have empty paths). The state- and trajectory-level isomorphism is mechanized in Lean~4 with no new axioms and no \texttt{sorry}. The single exception is the affordance component of this one witness (\texttt{parTensor\_comm\_iso.phi}): strict equality of the two product affordance sets reduces to type-level product commutativity $A \times B = B \times A$, which is independent of Lean's axioms (unprovable without univalence, irrefutable without product-constructor injectivity). It is recorded as the single documented \texttt{sorry} in the Lean development (\texttt{parTensor\_comm\_iso.phi}, the affordance component); it is the same limitation as the conditional non-commutativity result for $\otimes$ (strict $A \otimes B \neq B \otimes A$ requires product-constructor injectivity, not available without an added axiom) and is not a gap in the equivalence relation itself. The categorically correct statement --- commutativity \emph{up to} the symmetric-monoidal braiding --- is fully proved by \texttt{parTensor\_comm\_iso} at the state/trajectory level.
 
 \subsection{OP4: Composition of Affordance Sets — \textbf{Resolved}}
 
-Şahin et al. \cite{sahin2007} demonstrate affordance chaining. \textbf{Resolved}
+{\c S}ahin et al. \citeyearpar{sahin2007} demonstrate affordance chaining. \textbf{Resolved}
 (ADR-0005): sequential composition propagates the right operand's affordances,
 $\Phi(F \seqBind G) = G.\Phi$, so the composed state's affordance set is
 well-defined and equals the affordances of the final state
@@ -630,7 +630,7 @@ endpoints. Identity is likewise substantive in its affordance component
 (ADR-0005, Option~B). The theory occupies the intersection of five adjacent
 domains and resolves the central open problem (associativity under
 path-dependence) by carrying path-dependence in the trajectory itself,
-complemented by Orchard et al.'s indexed monad framework \cite{orchard2014}.
+complemented by Orchard et al.'s indexed monad framework \citeyearpar{orchard2014}.
 
 \textbf{Status.} OP1--OP4 are resolved and mechanized; OP3 (equivalence
 relation) is closed via \texttt{FutureIso}. The non-commutativity of $\otimes$
@@ -645,7 +645,7 @@ the type-level product-commutativity limitation above; no new axioms.
 
 \textbf{Toward Paper~2 (Enriched Composable Future).} The trajectory will be
 enriched with time (Lawvere enrichment over $(\mathbb{R}_{\geq 0}, +, 0)$) and
-resources (Coecke, Fritz, and Spekkens \cite{coecke2016}). This makes the
+resources (Coecke, Fritz, and Spekkens \citeyearpar{coecke2016}). This makes the
 fifth, unary \emph{terminate} operator substantive --- it is the operation
 that genuinely zeros affordances, distinct from identity (\textbf{Remark 4.1})
 --- and provides the formal account of fork timing and \emph{absorptive}

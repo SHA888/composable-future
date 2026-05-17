@@ -12,11 +12,12 @@ A formal theory of paradigmatic futures as composable algebraic structures.
 
 > **Composable Future: Toward an Algebraic Theory of Paradigmatic Transitions**
 > I Made Agus Kresna Sucandra — Fakultas Kedokteran, Universitas Udayana
-> Version 0.1 — April 6, 2026
+> Version 0.2 — May 2026
 >
 > 📄 [doi.org/10.5281/zenodo.19433811](https://doi.org/10.5281/zenodo.19433811)
+> <!-- v0.2 upload: replace DOI + link with the superseding Zenodo record (supersedes 10.5281/zenodo.19433811) -->
 >
-> _Comments welcome. v0.2 in preparation — addresses eight identified divergences between preprint and Lean formalization._
+> _Comments welcome. v0.2 prepared — pending Zenodo upload (supersedes v0.1); addresses eight identified preprint/Lean divergences plus a pre-upload coherence pass._
 
 ---
 
@@ -360,11 +361,11 @@ All 5 domain syntheses filled; 166 papers reviewed. Do not run `search.py` or `r
   title     = {Composable Future: Toward an Algebraic Theory
                of Paradigmatic Transitions},
   year      = {2026},
-  month     = {April},
-  version   = {0.1},
+  month     = {May},
+  version   = {0.2},
   doi       = {10.5281/zenodo.19433811},
   url       = {https://doi.org/10.5281/zenodo.19433811},
-  note      = {Preprint. Zenodo.}
+  note      = {Preprint. Zenodo. DOI/url update on v0.2 upload (supersedes 10.5281/zenodo.19433811).}
 }
 ```
 

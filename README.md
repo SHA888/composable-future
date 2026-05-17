@@ -2,22 +2,26 @@
 
 A formal theory of paradigmatic futures as composable algebraic structures.
 
-**Status:** Phase 5 ✅ complete (gate met as amended) — ADR-0005 ✅ (state-anchored 4-tuple, Option B); ADR-0003 ✅ (Path 3 final); 0 errors, 1 documented Phase-4 `sorry` (`parTensor_comm_iso.phi`), no others; ADR-0004 ✅ ADR-0002 ✅ OP3 ✅. Next: Phase 6 (preprint v0.2)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.19433810.svg)](https://doi.org/10.5281/zenodo.19433810)
+
+> Badge resolves to the **concept DOI** (always the latest version). Cite a specific version with its pinned DOI (see [Citation](#citation)).
+
+**Status:** Phase 6 ✅ complete — preprint v0.2 live on Zenodo (supersedes v0.1); Phase 5 ✅ (ADR-0005 state-anchored 4-tuple, Option B; ADR-0003 Path 3 final); 0 errors, 1 documented Phase-4 `sorry` (`parTensor_comm_iso.phi`), no others; ADR-0004 ✅ ADR-0002 ✅ OP3 ✅. Next: ACT 2027 submission
 **Track:** Theory (public) + Applied formalization (private)
-**Latest:** Level 1 positioning paper (8 pages) — Zenodo v0.1 live; v0.2 in preparation
+**Latest:** Level 1 positioning paper (12 pages) — Zenodo v0.2 live (supersedes v0.1)
 
 ---
 
 ## Preprint
 
-> **Composable Future: Toward an Algebraic Theory of Paradigmatic Transitions**
+> **Composable Future: An Algebraic Theory of Paradigmatic Transitions**
 > I Made Agus Kresna Sucandra — Fakultas Kedokteran, Universitas Udayana
 > Version 0.2 — May 2026
 >
-> 📄 [doi.org/10.5281/zenodo.19433811](https://doi.org/10.5281/zenodo.19433811)
-> <!-- v0.2 upload: replace DOI + link with the superseding Zenodo record (supersedes 10.5281/zenodo.19433811) -->
+> 📄 v0.2 (this version): [doi.org/10.5281/zenodo.20250638](https://doi.org/10.5281/zenodo.20250638)
+> 🔗 Concept (latest): [doi.org/10.5281/zenodo.19433810](https://doi.org/10.5281/zenodo.19433810) · v0.1: [doi.org/10.5281/zenodo.19433811](https://doi.org/10.5281/zenodo.19433811)
 >
-> _Comments welcome. v0.2 prepared — pending Zenodo upload (supersedes v0.1); addresses eight identified preprint/Lean divergences plus a pre-upload coherence pass._
+> _Comments welcome. v0.2 supersedes v0.1: eight preprint/Lean divergences resolved, plus a pre-upload coherence pass (citations, Φ encoding, notation, Turkish characters)._
 
 ---
 
@@ -142,7 +146,7 @@ Paper 1 (current)    Foundational algebra
   4-tuple F=(S₀,τ,S₁,Φ), four operators, identity/closure/associativity
   Kleisli probabilistic extension
   Venue: LMCS (primary), ACT 2027 (conference)
-  Zenodo: doi.org/10.5281/zenodo.19433811
+  Zenodo concept (latest): doi.org/10.5281/zenodo.19433810 — currently v0.2 (…20250638)
 
 Paper 2 (planned)    Enriched Composable Future
   τ enriched with time (Lawvere over (ℝ₊,+,0)) + resources (Coecke–Fritz–Spekkens 2016)
@@ -197,7 +201,7 @@ Phase 2   Settle associativity                                       ✅ (5 theo
 Phase 3   Probabilistic extension — Kleisli / Markov kernels         ✅
 Phase 4   Formalize Φ as dependent type / effect system              ✅
 Phase 5   Mechanized proof — ADR-0005 ✅; ADR-0003 Path 3 ✅         ✅ (amended gate)
-Phase 6   Paper/Lean coherence + preprint v0.2                       ⬜ next
+Phase 6   Paper/Lean coherence + preprint v0.2                       ✅ (v0.2 live)
 ```
 
 ---
@@ -205,9 +209,9 @@ Phase 6   Paper/Lean coherence + preprint v0.2                       ⬜ next
 ## Publication Track
 
 ```
-Zenodo preprint v0.1 (live)    ← doi.org/10.5281/zenodo.19433811
+Zenodo preprint v0.1           ← doi.org/10.5281/zenodo.19433811 (superseded)
          ↓
-Zenodo preprint v0.2           ← after ADR-0005 implementation + 8 critique responses
+Zenodo preprint v0.2 (live)    ← doi.org/10.5281/zenodo.20250638 · concept: …19433810
          ↓
 ACT 2027 conference            ← positioning paper, right community, seeds journal citation
          ↓
@@ -235,16 +239,18 @@ Paper 3 (systems venue)        ← Meadows mapping; cites Papers 1 and 2
 - **OP5: Completeness** — trivial form closed by type; non-trivial form deferred
 - **Phase-4 carry-over** — `parTensor_comm_iso.phi` (affordance-level SMC commutativity; needs univalence; one documented `sorry`)
 
-**Critique-driven (identified 2026-05-15):**
+**Critique-driven (identified 2026-05-15) — ✅ all applied in v0.2:**
 
-- **C1: State identity criterion** — equality not specified in paper; Lean uses propositional equality; `FutureIso` provides weaker notion. Fix: Remark after Def 2.1 in v0.2.
-- **C2: OP1 status** — paper claims unresolved; Lean resolves it. Fix: update preprint v0.2.
-- **C3: Affordance circularity** — `F` contains `Φ`, `Φ : S₁ → 𝒫(F)`. A stored `Set ComposableFuture` is **not** admissible in Lean 4 (strict-positivity violation, kernel-verified); Lean stores `Set ParadigmaticState` anchors and recovers `𝒫(F)` via `afforded`, content-equivalent to `AffordanceSet F.S₁`. Fix: Remark after Def 2.2.
-- **C4: Path-dependence** — resolved; `List.append_assoc` argument. Fix: revise §4.3 in v0.2.
-- **C5: Semantic level mixing** — morphism vs affordance vs probabilistic readings. Fix: add §2.5.
-- **C6: Fork/merge temporal semantics** — placeholder implementations. Fix: deferral Remark in §3.3–3.4.
-- **C7: CT maximalism** — every proved claim needs Lean theorem tag. Fix: footnotes in v0.2.
-- **C8: Falsifiability** — answered by the composition vs extension test (see The Claim above). Fix: §8 worked instance in v0.2.
+- **C1: State identity criterion** — equality not specified in paper; Lean uses propositional equality; `FutureIso` provides weaker notion. ✅ Applied (v0.2): Remark after Def 2.1.
+- **C2: OP1 status** — paper claimed unresolved; Lean resolves it. ✅ Applied (v0.2): preprint status updated.
+- **C3: Affordance circularity** — `F` contains `Φ`, `Φ : S₁ → 𝒫(F)`. A stored `Set ComposableFuture` is **not** admissible in Lean 4 (strict-positivity violation, kernel-verified); Lean stores `Set ParadigmaticState` anchors and recovers `𝒫(F)` via `afforded`, content-equivalent to `AffordanceSet F.S₁`. ✅ Applied (v0.2): Remark after Def 2.2.
+- **C4: Path-dependence** — resolved; `List.append_assoc` argument. ✅ Applied (v0.2): §4.3 revised.
+- **C5: Semantic level mixing** — morphism vs affordance vs probabilistic readings. ✅ Applied (v0.2): §2.5 added.
+- **C6: Fork/merge temporal semantics** — placeholder implementations. ✅ Applied (v0.2): deferral Remark in §3.3–3.4.
+- **C7: CT maximalism** — every proved claim needs Lean theorem tag. ✅ Applied (v0.2): footnote tags.
+- **C8: Falsifiability** — answered by the composition vs extension test (see The Claim above). ✅ Applied (v0.2): §8 worked instance.
+
+**Post-critique pre-upload coherence pass (v0.2) — ✅ applied:** `\cite{orchard2014}`×3 + Wang citation; OP-numbering leak removed; §3.4/§4.1.5 stated in Lean state-anchored encoding; §6 𝒫→𝒟 kernel notation; §8 schema-level falsifiability caveat; "Phase-4 sorry" → reader-facing phrasing; systemic citation author-duplication (`\cite`→`\citeyearpar`) and Şahin Turkish-character rendering fixed; version stamp.
 
 ---
 
@@ -309,7 +315,7 @@ composable-future/
 | 3     | Probabilistic extension       | ✅ complete | Kleisli proved (no sorry); Mathlib PMF    |
 | 4     | Φ as dependent type           | ✅ complete | OP1–OP4 resolved; v0.2 derived-Φ          |
 | 5     | Full mechanized proof         | ✅ complete | ADR-0005 ✅ + ADR-0003 Path 3 ✅; 0 errors, 1 documented Phase-4 `sorry` (amended gate) |
-| 6     | Paper/Lean coherence + v0.2   | ⬜ next     | Lean 4-tuple = paper 4-tuple; Zenodo v0.2 |
+| 6     | Paper/Lean coherence + v0.2   | ✅ complete | Lean 4-tuple = paper 4-tuple; Zenodo v0.2 live (10.5281/zenodo.20250638) |
 
 ---
 
@@ -327,14 +333,14 @@ composable-future/
 2. **ADR-0003 gap** ✅ **closed** — Path 3 final (decision, no code); strict `≠`
    independent of Lean's axioms; `parTensor_comm_iso` is the categorically correct result
 
-3. **Preprint v0.2** — Phase 5 complete; proceed with critique responses
-   - Eight critique responses (C1–C8 documented above)
-   - Revise Remark 4.1 (null future preserves Φ; terminate is Paper 2)
-   - Add Paper 2/3 forward pointer to conclusion
-   - Tag all claims with Lean theorem names
-   - Zenodo v0.2 upload
+3. **Preprint v0.2** ✅ **complete** — eight critique responses (C1–C8) +
+   Remark 4.1 revision + Paper 2/3 forward pointer + Lean theorem tags +
+   pre-upload coherence/rendering pass; **live on Zenodo**
+   (v0.2 `10.5281/zenodo.20250638`; concept `10.5281/zenodo.19433810`;
+   supersedes v0.1 `10.5281/zenodo.19433811`)
 
-4. **ACT 2027 submission** — after Zenodo v0.2
+4. **ACT 2027 submission** — next; check the annual CFP (typically January
+   deadline); submit the positioning paper + Lean artifact reference
 
 ---
 
@@ -355,17 +361,20 @@ All 5 domain syntheses filled; 166 papers reviewed. Do not run `search.py` or `r
 
 ## Citation
 
+Cite the **pinned v0.2 version DOI** (reviewers/reproducibility). For a
+forever-latest link, use the concept DOI `10.5281/zenodo.19433810`.
+
 ```bibtex
-@misc{sucandra2026composable,
-  author    = {Sucandra, I Made Agus Kresna},
-  title     = {Composable Future: Toward an Algebraic Theory
-               of Paradigmatic Transitions},
-  year      = {2026},
-  month     = {May},
-  version   = {0.2},
-  doi       = {10.5281/zenodo.19433811},
-  url       = {https://doi.org/10.5281/zenodo.19433811},
-  note      = {Preprint. Zenodo. DOI/url update on v0.2 upload (supersedes 10.5281/zenodo.19433811).}
+@misc{sucandra_composable_future_2026_v02,
+  author       = {Sucandra, I Made Agus Kresna},
+  title        = {{Composable Future: An Algebraic Theory of
+                   Paradigmatic Transitions}},
+  year         = {2026},
+  month        = may,
+  publisher    = {Zenodo},
+  version      = {0.2},
+  doi          = {10.5281/zenodo.20250638},
+  url          = {https://doi.org/10.5281/zenodo.20250638}
 }
 ```
 

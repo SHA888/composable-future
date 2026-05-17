@@ -13,7 +13,7 @@
 [x]  Domain files generated (5 domains, 166 papers)
 [x]  Preprint written and compiled (composable-future.tex)
 [x]  All 14 citations verified — no hallucinations
-[x]  Zenodo preprint live — https://zenodo.org/records/19433811
+[x]  Zenodo preprint live — v0.1 …19433811, v0.2 …20250638 (concept …19433810)
 [x]  Domain synthesis sections — COMPLETE (all 5 domains filled)
 [x]  Lean 4 scaffold — COMPLETE (lake build passes, all sorry documented)
 [x]  Lean 4 + Mathlib installation — COMPLETE
@@ -26,8 +26,8 @@
 [x]  OP3 — FutureIso + PathIso + TrajectoryEquiv + parTensor_comm_iso
 [x]  ADR-0005 — null future design decision locked (Option B, 2026-05-15)
 [x]  ADR-0005 — Lean implementation (state-anchored 4-tuple, commit 0b1b66a)
-[~]  Preprint v0.2 — revisions (fa5c0de) + §7 bridge (784566e) + 8-item pre-upload coherence pass + PDF recompiled 12pp; Zenodo upload PENDING (user)
-[ ]  ACT 2027 submission
+[x]  Preprint v0.2 — revisions (fa5c0de) + §7 bridge (784566e) + 8-item coherence pass + citation/Turkish-char render fixes + PDF 12pp; Zenodo v0.2 LIVE (10.5281/zenodo.20250638; concept 10.5281/zenodo.19433810; supersedes v0.1 …19433811)
+[~]  ACT 2027 submission — NEXT (check annual CFP, ~January deadline)
 [ ]  LMCS submission
 ```
 
@@ -43,14 +43,14 @@
 | 3     | Probabilistic extension       | ✅ complete    | Kleisli proved (no sorry); Furter et al. documented |
 | 4     | Φ as dependent type           | ✅ complete    | OP1–OP4 resolved; v0.2 derived-Φ refactor           |
 | 5     | Full mechanized proof         | ✅ complete    | ADR-0005 ✅ + ADR-0003 Path 3 accepted; 0 errors, 1 documented Phase-4 sorry (amended gate) |
-| 6     | Paper/Lean coherence + v0.2   | 🟡 in progress | P6.1 revisions + §7 bridge + 8-item coherence pass + PDF 12pp; Zenodo v0.2 upload PENDING (user) |
+| 6     | Paper/Lean coherence + v0.2   | ✅ complete    | P6.1 revisions + §7 bridge + coherence/render passes; Zenodo v0.2 LIVE (10.5281/zenodo.20250638) |
 
 ---
 
 ## PHASE 5 — Full Mechanized Proof (continued)
 
 > Gate: all non-open theorems proved in Lean 4, no sorry remaining
-> Status: 🟡 in progress
+> Status: ✅ COMPLETE (gate met as amended — 0 errors; 1 documented Phase-4 `sorry`, ADR-0005 amendment)
 
 ### P5.1 — ADR-0005: Restore 4-tuple (Option B — DONE 2026-05-15, state-anchored)
 
@@ -185,16 +185,18 @@ preprint conflated identity with termination and must be revised in v0.2.
 ## PHASE 6 — Paper/Lean Coherence + Preprint v0.2
 
 > Gate: Lean 4-tuple matches paper 4-tuple; preprint v0.2 uploaded to Zenodo
-> Status: 🟡 in progress — P6.1 revisions + §7 bridge + 8-item coherence pass complete; Zenodo v0.2 upload PENDING (user)
+> Status: ✅ COMPLETE — P6.1 revisions + §7 bridge + coherence/render passes done; Zenodo v0.2 LIVE 2026-05-17 (10.5281/zenodo.20250638; concept 10.5281/zenodo.19433810; supersedes v0.1 …19433811)
 > Depends on: ADR-0005 Lean implementation complete
 
 ### P6.1 — Preprint v0.2 Revisions
 
 Eight critique responses (ordered by severity for LMCS/ACT venue).
 **✅ All revisions applied (commit `fa5c0de`); §7 OP1→OP2 bridge added and PDF
-recompiled (commit `784566e`, 12pp, 0 undefined refs); plus an eight-item
-pre-upload coherence pass (below). Only the Zenodo v0.2 upload remains — a
-user-controlled external publish (STILL PENDING).**
+recompiled (commit `784566e`, 12pp, 0 undefined refs); eight-item pre-upload
+coherence pass + §3.5 𝒫→𝒟 + citation author-duplication / Şahin Turkish-char
+render fixes (below). Zenodo v0.2 PUBLISHED 2026-05-17 — v0.2 DOI
+`10.5281/zenodo.20250638`, concept `10.5281/zenodo.19433810`, supersedes v0.1
+`10.5281/zenodo.19433811`. Phase 6 closed.**
 
 - [x] ✅ **C2 — OP1 status update** (highest priority)
       OP1 resolved: five Lean theorems, all substantive, 0 sorry
@@ -290,10 +292,21 @@ user-controlled external publish (STILL PENDING).**
       item 7 scoped to the paper). README card v0.2/DOI update is a
       user-controlled step at upload time.
 
+- [x] ✅ **v0.2 render-bug pass** (post-coherence, pre-upload): systemic
+      citation author-duplication — natbib+plainnat routes bare `\cite` to
+      `\citet` ("Lakatos Lakatos [1978]"); fixed by global `\cite`→`\citeyearpar`
+      (this style emits `[year]`, so already-parenthesised sites stay clean,
+      no `\citeyear` downgrade needed). Şahin reference: UTF-8 Ş/ğ dropped under
+      utf8→T1; replaced with TeX escapes (`{\c S}`, `{\u g}`, …) in
+      `references.bib` + the two in-prose sites. Both verified against the
+      *rendered* PDF (mutool PNG, not text layer). Commit `02bce17`.
 - [x] ✅ Gate (part 1): compile PDF — done (12pp, bibtex clean, no undefined refs;
-      commits `fa5c0de` revisions + `784566e` §7 bridge + pre-upload coherence pass)
-- [ ] 🔴 Gate (part 2): upload Zenodo v0.2, supersede v0.1 DOI — **user-controlled**
-      (irreversible external publish; Claude will not do this autonomously) — **STILL PENDING**
+      commits `fa5c0de` revisions + `784566e` §7 bridge + coherence + render passes)
+- [x] ✅ Gate (part 2): Zenodo v0.2 PUBLISHED 2026-05-17 — user-performed
+      external publish. v0.2 `10.5281/zenodo.20250638`; concept
+      `10.5281/zenodo.19433810` (auto-latest); v0.1 `10.5281/zenodo.19433811`
+      superseded, version banner links forward. README badge=concept,
+      BibTeX=v0.2-pinned. **Phase 6 gate fully met.**
 
 ### P6.2 — Publication Submissions
 
@@ -362,16 +375,18 @@ Where to find:
    ✅ P5.1 ADR-0005 Lean implementation — DONE (state-anchored, commit 0b1b66a)
    ✅ P5.2 ADR-0003 gap — CLOSED (Path 3 accepted; strengthened by parTensor_comm_iso)
    ✅ Phase 5 — gate met as amended (0 errors; 1 documented Phase-4 sorry)
+   ✅ Phase 6 — Zenodo v0.2 PUBLISHED 2026-05-17 (10.5281/zenodo.20250638;
+      concept 10.5281/zenodo.19433810); README badge/BibTeX wired; tag paper-v0.2
 
-1.  Upload Zenodo v0.2 (P6.1 Gate part 2) — PENDING, USER-CONTROLLED
-    All revisions + §7 bridge + 8-item pre-upload coherence pass done;
-    PDF compiled 12pp (bibtex clean, 0 undefined refs).
-    Action: user uploads paper/composable-future-level1.pdf, supersedes v0.1
-    DOI, then refreshes README preprint card (version + new DOI).
+1.  ACT 2027 submission (P6.2) — NEXT
+    Check the annual CFP (typically January deadline).
+    Submit: 8-page positioning paper + Lean artifact reference.
+    Cite v0.2 pinned DOI 10.5281/zenodo.20250638.
 
-2.  ACT 2027 submission (P6.2) — after Zenodo v0.2
+2.  LMCS submission (P6.2) — after ACT feedback incorporated
 
-3.  LMCS submission (P6.2) — after ACT feedback
+3.  Zenodo — separate DOI for the Lean codebase artifact (P6.2, 🟢)
+    Distinct from the paper DOI; lets Paper 2 cite a specific Lean version.
 
 4.  Paper 2 scoping session — after Paper 1 submitted (not published)
     Absorptive merge primitive vs derived

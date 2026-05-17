@@ -26,7 +26,7 @@
 [x]  OP3 — FutureIso + PathIso + TrajectoryEquiv + parTensor_comm_iso
 [x]  ADR-0005 — null future design decision locked (Option B, 2026-05-15)
 [x]  ADR-0005 — Lean implementation (state-anchored 4-tuple, commit 0b1b66a)
-[~]  Preprint v0.2 — revisions + §7 bridge + PDF recompiled 12pp (784566e); Zenodo upload PENDING (user)
+[~]  Preprint v0.2 — revisions (fa5c0de) + §7 bridge (784566e) + 8-item pre-upload coherence pass + PDF recompiled 12pp; Zenodo upload PENDING (user)
 [ ]  ACT 2027 submission
 [ ]  LMCS submission
 ```
@@ -43,7 +43,7 @@
 | 3     | Probabilistic extension       | ✅ complete    | Kleisli proved (no sorry); Furter et al. documented |
 | 4     | Φ as dependent type           | ✅ complete    | OP1–OP4 resolved; v0.2 derived-Φ refactor           |
 | 5     | Full mechanized proof         | ✅ complete    | ADR-0005 ✅ + ADR-0003 Path 3 accepted; 0 errors, 1 documented Phase-4 sorry (amended gate) |
-| 6     | Paper/Lean coherence + v0.2   | 🟡 in progress | P6.1 revisions + §7 bridge + PDF 12pp (784566e); Zenodo v0.2 upload PENDING (user) |
+| 6     | Paper/Lean coherence + v0.2   | 🟡 in progress | P6.1 revisions + §7 bridge + 8-item coherence pass + PDF 12pp; Zenodo v0.2 upload PENDING (user) |
 
 ---
 
@@ -185,15 +185,16 @@ preprint conflated identity with termination and must be revised in v0.2.
 ## PHASE 6 — Paper/Lean Coherence + Preprint v0.2
 
 > Gate: Lean 4-tuple matches paper 4-tuple; preprint v0.2 uploaded to Zenodo
-> Status: 🟡 in progress — P6.1 revisions + §7 bridge complete; Zenodo v0.2 upload PENDING (user)
+> Status: 🟡 in progress — P6.1 revisions + §7 bridge + 8-item coherence pass complete; Zenodo v0.2 upload PENDING (user)
 > Depends on: ADR-0005 Lean implementation complete
 
 ### P6.1 — Preprint v0.2 Revisions
 
 Eight critique responses (ordered by severity for LMCS/ACT venue).
 **✅ All revisions applied (commit `fa5c0de`); §7 OP1→OP2 bridge added and PDF
-recompiled (commit `784566e`, 12pp, 0 undefined refs). Only the Zenodo v0.2
-upload remains — a user-controlled external publish (STILL PENDING).**
+recompiled (commit `784566e`, 12pp, 0 undefined refs); plus an eight-item
+pre-upload coherence pass (below). Only the Zenodo v0.2 upload remains — a
+user-controlled external publish (STILL PENDING).**
 
 - [x] ✅ **C2 — OP1 status update** (highest priority)
       OP1 resolved: five Lean theorems, all substantive, 0 sorry
@@ -260,8 +261,37 @@ upload remains — a user-controlled external publish (STILL PENDING).**
       "Open Problems" opened directly at OP2 with no transition; added one line
       noting OP1 (associativity) is resolved in `§\ref{sec:assoc}`. Commit `784566e`.
 
+- [x] ✅ **v0.2 pre-upload coherence pass** (eight-item careful-reader review,
+      addressed before the Zenodo upload supersedes v0.1)
+      1. `\cite{orchard2014}` inserted at §1.2, §5.3, §9 (entry existed in
+         references.bib but was never invoked).
+      2. Internal OP-numbering leak removed from §4.1.2 Parallel Tensor
+         ("Open Problem 2" → "The state-product structure"; §op3 ref kept).
+      3. §3.4 well-formedness + §4.1.5 identity restated in the Lean
+         state-anchored encoding (`F.Φ = {S₁}`, `Φ : Set 𝒮`; `AffordanceSet`
+         routed through `afforded`), with entailed consistency edits at
+         left/right identity, wf-preservation, weak-assoc, OP2/OP8 — paper now
+         matches `ComposableFuture.well_formed` / `afforded_eq_affordanceSet`
+         verbatim (§C7 discipline; "more honest" restatement chosen).
+      4. `wang2021` (Wang, *Truly Concurrent Process Algebra with Localities*,
+         arXiv:2109.05936) added to references.bib + cited at §7.2 OP3.
+      5. §6 Markov-kernel notation `𝒫(S₁)→𝒟(S₁)` (Giry distribution monad,
+         disjoint from §3.3's powerset `𝒫`).
+      6. §8 schema-level caveat sentence (operator vocabulary / loss criterion /
+         decidability operationalized in Papers 2–3, not Paper 1).
+      7. Reader-facing internal nomenclature removed: "Phase-4 sorry" →
+         "documented sorry on `parTensor_comm_iso.phi`" (×3); §6 "Phase 3
+         extends" → "A probabilistic extension lifts".
+      8. `\date{Version 0.2 --- May 2026}` (was "April 2026"; mirrors README
+         version convention).
+      PDF recompiled 12pp, bibtex clean, 0 undefined refs/citations
+      (`orchard2014` + `wang2021` resolved). README preprint card + internal
+      "Phase-4 sorry" terminology intentionally left unchanged (internal docs;
+      item 7 scoped to the paper). README card v0.2/DOI update is a
+      user-controlled step at upload time.
+
 - [x] ✅ Gate (part 1): compile PDF — done (12pp, bibtex clean, no undefined refs;
-      commits `fa5c0de` revisions + `784566e` §7 bridge)
+      commits `fa5c0de` revisions + `784566e` §7 bridge + pre-upload coherence pass)
 - [ ] 🔴 Gate (part 2): upload Zenodo v0.2, supersede v0.1 DOI — **user-controlled**
       (irreversible external publish; Claude will not do this autonomously) — **STILL PENDING**
 
@@ -334,8 +364,10 @@ Where to find:
    ✅ Phase 5 — gate met as amended (0 errors; 1 documented Phase-4 sorry)
 
 1.  Upload Zenodo v0.2 (P6.1 Gate part 2) — PENDING, USER-CONTROLLED
-    All revisions + §7 bridge done; PDF compiled 12pp (commit 784566e).
-    Action: user uploads paper/composable-future-level1.pdf, supersedes v0.1 DOI.
+    All revisions + §7 bridge + 8-item pre-upload coherence pass done;
+    PDF compiled 12pp (bibtex clean, 0 undefined refs).
+    Action: user uploads paper/composable-future-level1.pdf, supersedes v0.1
+    DOI, then refreshes README preprint card (version + new DOI).
 
 2.  ACT 2027 submission (P6.2) — after Zenodo v0.2
 

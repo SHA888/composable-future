@@ -69,7 +69,7 @@
 \title{Composable Future: An Algebraic Theory of Paradigmatic Transitions}
 \author{I Made Agus Kresna Sucandra\\
 Fakultas Kedokteran, Universitas Udayana}
-\date{April 2026}
+\date{Version 0.2 --- May 2026}
 
 \begin{document}
 
@@ -112,7 +112,7 @@ The central contribution is proving that these futures compose associatively, an
 \item \textbf{Formal definition} of composable futures as 4-tuples with well-formedness conditions
 \item \textbf{Four primitive operators} (sequential bind, parallel tensor, fork, merge) with categorical semantics
 \item \textbf{Proof of associativity} for all futures (general case) and for stateless futures (restricted case)
-\item \textbf{Indexed monad construction} resolving associativity under path-dependence via Orchard et al.'s framework
+\item \textbf{Indexed monad construction} resolving associativity under path-dependence via Orchard et al.'s framework \cite{orchard2014}
 \item \textbf{Weak associativity theorems} at the affordance level, holding even when trajectories differ
 \item \textbf{Equivalence relation for futures} (OP3): \texttt{FutureIso} pairs state bijections with path-trace trajectory equivalence (\texttt{PathIso} + \texttt{TrajectoryEquiv}), forming an equivalence relation and setoid. \texttt{parTensor} is commutative up to this isomorphism via the symmetric-monoidal braiding.
 \item \textbf{Open problems inventory} identifying 5 gaps in existing literature and 12 internal research directions
@@ -222,17 +222,24 @@ A composable future is a 4-tuple:
 \[
 F = (S_0, \tau, S_1, \Phi)
 \]
-with a well-formedness condition (ADR-0005):
+with a well-formedness condition (ADR-0005), stated here in the
+state-anchored encoding of \S3.3 so that it matches the Lean development
+verbatim:
 \[
 \well(F) \equiv \tau.\text{source} = S_0 \ \land\ \tau.\text{target} = S_1
-            \ \land\ F.\Phi = \texttt{AffordanceSet}~S_1
+            \ \land\ F.\Phi = \{S_1\}
 \]
-The third conjunct anchors the affordance set to the realized target state:
-a well-formed future affords exactly the futures accessible from $S_1$. It is
-this conjunct that makes the identity laws (\S\ref{sec:laws}) substantive
-rather than definitional --- the Lean proof of right identity uses it
-essentially (it is not discharged by \texttt{rfl} or a \texttt{Subsingleton}
-instance).
+\big[Lean: \texttt{ComposableFuture.well\_formed}\big], where
+$F.\Phi : \texttt{Set}~\mathcal{S}$ is the set of \emph{anchor states}
+(\S3.3), not a literal set of futures. The third conjunct anchors the
+affordance set to the realized target state: for a well-formed future the
+recovered future-set is exactly
+$\texttt{afforded}~F = \texttt{AffordanceSet}~S_1$
+\big[Lean: \texttt{afforded\_eq\_affordanceSet}\big] --- it affords precisely
+the futures accessible from $S_1$. It is this conjunct that makes the identity
+laws (\S\ref{sec:laws}) substantive rather than definitional --- the Lean
+proof of right identity uses it essentially (it is not discharged by
+\texttt{rfl} or a \texttt{Subsingleton} instance).
 
 \subsection{Interpretations of $F$}
 
@@ -274,9 +281,8 @@ F \parTensor G
 Both proceed in the joint paradigm: states combine by component-wise
 cartesian product, and the affordance set is the product
 $\Phi^{F} \times \Phi^{G} = \{\,\texttt{paradigmaticTensor}~a~b : a \in F.\Phi,\
-b \in G.\Phi\,\}$. (Open Problem~2, state product structure, is
-\textbf{resolved}; commutativity is up to the symmetric-monoidal braiding,
-\S\ref{sec:op3}.)
+b \in G.\Phi\,\}$. (The state-product structure is \textbf{resolved};
+commutativity is up to the symmetric-monoidal braiding, \S\ref{sec:op3}.)
 
 \subsubsection{Fork}
 \[
@@ -307,12 +313,14 @@ question, requiring the resource enrichment of Coecke, Fritz, and Spekkens
 \]
 The null future — a transition that changes nothing:
 \[
-\id_S = (S,\ \{\text{source} := S,\ \text{path} := [\,],\ \text{target} := S\},\ S,\ \Phi(S))
+\id_S = (S,\ \{\text{source} := S,\ \text{path} := [\,],\ \text{target} := S\},\ S,\ \{S\})
 \]
-where $\Phi(S) = \texttt{AffordanceSet}~S$ is the set of all futures accessible
-from $S$ (\textbf{Option B}, ADR-0005). A transition that changes nothing
-changes nothing about what is accessible, so the null future \emph{preserves}
-the full affordance set rather than zeroing it.
+where the stored affordance carrier is the singleton anchor set $\{S\}$
+(\textbf{Option B}, ADR-0005), so the recovered future-set is
+$\texttt{afforded}~\id_S = \texttt{AffordanceSet}~S$ --- all futures accessible
+from $S$. A transition that changes nothing changes nothing about what is
+accessible, so the null future \emph{preserves} the full affordance set rather
+than zeroing it.
 
 \textbf{Remark 4.1 (Null Future Preserves Affordances; revising the v0.1
 preprint).} The earlier preprint stated that the affordance set of
@@ -338,7 +346,7 @@ identity with termination; Option~B separates them.
 \]
 \textbf{Proved} for well-formed $F$ \big[Lean: \texttt{Laws.left\_identity}\big].
 Formerly stated as Open Problem~9 (pending affordance structure); resolved by
-ADR-0005. With Option~B, $\id_{S_0}$ carries $\Phi = \texttt{AffordanceSet}~S_0$
+ADR-0005. With Option~B, $\id_{S_0}$ carries $\Phi = \{S_0\}$
 and $\seqBind$ propagates the right operand's affordances, so both sides carry
 $F.\Phi$; the path equality is $[\,]\mathbin{+\!\!+}F.\tau.\text{path} =
 F.\tau.\text{path}$. No \texttt{Subsingleton} guard is required.
@@ -350,8 +358,8 @@ F \seqBind \id_{S_1} = F
 \textbf{Proved} for well-formed $F$ \big[Lean: \texttt{Laws.right\_identity}\big].
 Formerly Open Problem~10; resolved by ADR-0005. The proof is \emph{substantive}
 in the affordance conjunct of $\well(F)$: $F \seqBind \id_{S_1}$ carries
-$\Phi = \id_{S_1}.\Phi = \texttt{AffordanceSet}~S_1$, and matching this against
-$F.\Phi$ uses $\well(F)$'s third conjunct $F.\Phi = \texttt{AffordanceSet}~S_1$
+$\Phi = \id_{S_1}.\Phi = \{S_1\}$, and matching this against
+$F.\Phi$ uses $\well(F)$'s third conjunct $F.\Phi = \{S_1\}$
 essentially (verified by \texttt{\#print}: the proof term depends on this
 hypothesis, not on \texttt{rfl} or \texttt{Subsingleton}; it uses only the
 \texttt{propext} axiom).
@@ -368,7 +376,7 @@ hypothesis, not on \texttt{rfl} or \texttt{Subsingleton}; it uses only the
 \]
 \textbf{Proved} \big[Lean: \texttt{Laws.seqBind\_well\_formed}\big]. Sequential
 bind preserves all three well-formedness conjuncts: the source comes from $F$,
-the target and the affordance anchor ($\Phi = G.\Phi = \texttt{AffordanceSet}~G.S_1$)
+the target and the affordance anchor ($\Phi = G.\Phi = \{G.S_1\}$)
 come from $G$.
 
 \subsubsection{Associativity}
@@ -438,7 +446,9 @@ substantive theorem.
 
 \subsection{Indexed Monad Construction}
 
-While the general case admits strict associativity, we provide an indexed monad framework for fine-grained tracking of trajectory types and path-dependence.
+While the general case admits strict associativity, we provide, following
+Orchard et al.\ \cite{orchard2014}, an indexed monad framework for fine-grained
+tracking of trajectory types and path-dependence.
 
 \subsubsection{Trajectory Type}
 
@@ -490,7 +500,7 @@ F \equiv G \iff F.S_0 = G.S_0 \ \land\ F.S_1 = G.S_1
 (trajectories may differ, capturing path-dependence). It deliberately does
 \emph{not} assert $\Phi$ equality --- with the stored affordance field
 (ADR-0005), same-$S_1$ does not imply same-$\Phi$ in general (only well-formed
-futures satisfy $\Phi = \texttt{AffordanceSet}~S_1$). The full
+futures satisfy $\Phi = \{S_1\}$). The full
 $\Phi$-aware notion is \texttt{FutureIso} (\S\ref{sec:op3}); \texttt{FutureEquiv}
 isolates the coarser structural invariant.
 
@@ -507,11 +517,16 @@ state structure composes associatively.
 
 \section{Probabilistic Extension (Preview)}
 
-Phase 3 extends composable futures to probabilistic trajectories via Kleisli categories. Following Furter et al. \cite{furter2025}, we define:
+A probabilistic extension lifts composable futures to stochastic trajectories
+via Kleisli categories. Following Furter et al. \cite{furter2025}, we define:
 \[
-\tau : S_0 \to \mathcal{P}(S_1)
+\tau : S_0 \to \mathcal{D}(S_1)
 \]
-as a Markov kernel, and composition via Kleisli bind. The Kleisli category is known to be associative, so the probabilistic extension inherits associativity from the monad structure.
+as a Markov kernel, where $\mathcal{D}$ is the (Giry) distribution monad ---
+distinct from the powerset $\mathcal{P}$ used for affordance sets in \S3.3 ---
+and composition is Kleisli bind. The Kleisli category is known to be
+associative, so the probabilistic extension inherits associativity from the
+monad structure.
 
 \section{Open Problems}
 
@@ -521,9 +536,9 @@ document the remaining open problems here.
 \subsection{OP2: Well-Definedness of $\Phi$ Before $S_1$ is Realized — \textbf{Resolved}}
 
 Turvey \cite{turvey1992} notes that affordances are dispositional --- potential
-before actual. \textbf{Resolved} (ADR-0005): $\Phi$ is a stored field whose
-value, $\texttt{AffordanceSet}~S = \{F : F.S_0 = S\}$, is a set comprehension
-determined by $S$ alone. It is well-defined and non-empty (it always contains
+before actual. \textbf{Resolved} (ADR-0005): $\Phi$ is a state-anchored stored field, and the
+affordance set it recovers, $\texttt{AffordanceSet}~S = \{F : F.S_0 = S\}$, is
+a set comprehension determined by $S$ alone. It is well-defined and non-empty (it always contains
 $\id_S$) before any concrete $S_1$ is realized, because it is a specification-level
 set, not a value-level computation that depends on $S_1$ being instantiated
 \big[Lean: \texttt{affordanceSet\_nonempty}\big].
@@ -532,9 +547,9 @@ set, not a value-level computation that depends on $S_1$ being instantiated
 
 We establish path-trace isomorphism as the correct equivalence. \texttt{StateIso}~$S~T$ records component-wise bijections ($\simeq$) on the three fields of a paradigmatic state. \texttt{PathIso}~$xs~ys$ is an inductive type witnessing a pointwise \texttt{StateIso} along the intermediate state lists of two trajectories — the list-indexed analogue of strong bisimulation for deterministic systems. \texttt{TrajectoryEquiv}~$\tau_1~\tau_2$ combines \texttt{StateIso} on source and target with \texttt{PathIso} on the path. \texttt{FutureIso}~$F~G$ pairs state isomorphisms on $S_0$/$S_1$ with a \texttt{TrajectoryEquiv} on $\tau$.
 
-The choice of strong (rather than weak) bisimulation is justified by the absence of silent transitions in \texttt{Trajectory}; Wang's history-preserving bisimilarity is redundant because \texttt{Trajectory} has no branching structure. \texttt{FutureIso} is an equivalence relation (\texttt{refl}, \texttt{symm}, \texttt{trans}) and \texttt{ComposableFuture} forms a \texttt{Setoid} under \texttt{Nonempty~(FutureIso~$\cdot$~$\cdot$)}.
+The choice of strong (rather than weak) bisimulation is justified by the absence of silent transitions in \texttt{Trajectory}; Wang's \cite{wang2021} history-preserving bisimilarity is redundant because \texttt{Trajectory} has no branching structure. \texttt{FutureIso} is an equivalence relation (\texttt{refl}, \texttt{symm}, \texttt{trans}) and \texttt{ComposableFuture} forms a \texttt{Setoid} under \texttt{Nonempty~(FutureIso~$\cdot$~$\cdot$)}.
 
-The main result is \texttt{parTensor\_comm\_iso}: $F \otimes G \cong G \otimes F$ via \texttt{Equiv.prodComm} on state components and \texttt{PathIso.nil} on the trajectory (both \texttt{parTensor} trajectories have empty paths). The state- and trajectory-level isomorphism is mechanized in Lean~4 with no new axioms and no \texttt{sorry}. The single exception is the affordance component of this one witness (\texttt{parTensor\_comm\_iso.phi}): strict equality of the two product affordance sets reduces to type-level product commutativity $A \times B = B \times A$, which is independent of Lean's axioms (unprovable without univalence, irrefutable without product-constructor injectivity). It is recorded as a single documented Phase-4 \texttt{sorry}; it is the same limitation as the conditional non-commutativity result for $\otimes$ (strict $A \otimes B \neq B \otimes A$ requires product-constructor injectivity, not available without an added axiom) and is not a gap in the equivalence relation itself. The categorically correct statement --- commutativity \emph{up to} the symmetric-monoidal braiding --- is fully proved by \texttt{parTensor\_comm\_iso} at the state/trajectory level.
+The main result is \texttt{parTensor\_comm\_iso}: $F \otimes G \cong G \otimes F$ via \texttt{Equiv.prodComm} on state components and \texttt{PathIso.nil} on the trajectory (both \texttt{parTensor} trajectories have empty paths). The state- and trajectory-level isomorphism is mechanized in Lean~4 with no new axioms and no \texttt{sorry}. The single exception is the affordance component of this one witness (\texttt{parTensor\_comm\_iso.phi}): strict equality of the two product affordance sets reduces to type-level product commutativity $A \times B = B \times A$, which is independent of Lean's axioms (unprovable without univalence, irrefutable without product-constructor injectivity). It is recorded as the single documented \texttt{sorry} in the Lean development (\texttt{parTensor\_comm\_iso.phi}, the affordance component); it is the same limitation as the conditional non-commutativity result for $\otimes$ (strict $A \otimes B \neq B \otimes A$ requires product-constructor injectivity, not available without an added axiom) and is not a gap in the equivalence relation itself. The categorically correct statement --- commutativity \emph{up to} the symmetric-monoidal braiding --- is fully proved by \texttt{parTensor\_comm\_iso} at the state/trajectory level.
 
 \subsection{OP4: Composition of Affordance Sets — \textbf{Resolved}}
 
@@ -558,7 +573,8 @@ formalization and is deferred (Paper~2 enrichment territory).
 
 \begin{itemize}
 \item OP8 (empty affordance set for identity): \textbf{resolved} ---
-  Option~B sets $\id_S.\Phi = \texttt{AffordanceSet}~S$ (non-empty); the
+  Option~B sets $\id_S.\Phi = \{S\}$ (non-empty; recovered as
+  $\texttt{afforded}~\id_S = \texttt{AffordanceSet}~S$); the
   empty-affordance operator is \emph{terminate}, deferred to Paper~2.
 \item OP9 (left identity proof): \textbf{proved}
   \big[\texttt{Laws.left\_identity}\big].
@@ -596,7 +612,11 @@ engineering recombination, not a paradigm shift under this theory. The test
 makes the central claim refutable: exhibit a widely-acknowledged paradigm
 shift that is expressible as a finite operator term (falsifying ``real shifts
 need new operators''), or a rebranding that provably is not (falsifying the
-sufficiency of the operator set).
+sufficiency of the operator set). This test is presented here at the
+\emph{schema} level: the precise operator vocabulary admitted, the formal
+``without loss'' criterion, and the decidability of operator-term membership
+for a given candidate are operationalized with the time- and resource-enriched
+machinery of Papers~2--3, not Paper~1.
 
 \section{Conclusion}
 
@@ -610,7 +630,7 @@ endpoints. Identity is likewise substantive in its affordance component
 (ADR-0005, Option~B). The theory occupies the intersection of five adjacent
 domains and resolves the central open problem (associativity under
 path-dependence) by carrying path-dependence in the trajectory itself,
-complemented by Orchard et al.'s indexed monad framework.
+complemented by Orchard et al.'s indexed monad framework \cite{orchard2014}.
 
 \textbf{Status.} OP1--OP4 are resolved and mechanized; OP3 (equivalence
 relation) is closed via \texttt{FutureIso}. The non-commutativity of $\otimes$
@@ -618,9 +638,10 @@ is resolved as a recorded decision: strict $A \otimes B \neq B \otimes A$ is
 independent of Lean's axioms (unprovable without univalence, irrefutable
 without product-constructor injectivity), and the categorically correct
 statement --- commutativity up to the symmetric-monoidal braiding --- is fully
-proved (\texttt{parTensor\_comm\_iso}). The Lean development has 0 errors and a
-single documented Phase-4 \texttt{sorry} (\texttt{parTensor\_comm\_iso.phi}),
-exactly the type-level product-commutativity limitation above; no new axioms.
+proved (\texttt{parTensor\_comm\_iso}). The Lean development has 0 errors and
+one documented \texttt{sorry}, on the affordance component of
+\texttt{parTensor\_comm\_iso} (\texttt{parTensor\_comm\_iso.phi}) --- exactly
+the type-level product-commutativity limitation above; no new axioms.
 
 \textbf{Toward Paper~2 (Enriched Composable Future).} The trajectory will be
 enriched with time (Lawvere enrichment over $(\mathbb{R}_{\geq 0}, +, 0)$) and
@@ -633,8 +654,8 @@ enriched machinery to systems-leverage analysis.
 
 The codebase is available at
 \url{https://github.com/SHA888/composable-future}, with all proofs verified in
-Lean~4 (0 errors; one documented Phase-4 \texttt{sorry} as noted; no new
-axioms).
+Lean~4 (0 errors; one documented \texttt{sorry} on the affordance component of
+\texttt{parTensor\_comm\_iso} as noted; no new axioms).
 
 \bibliographystyle{plainnat}
 \bibliography{references}

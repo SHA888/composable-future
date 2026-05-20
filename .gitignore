@@ -70,3 +70,7 @@ Thumbs.db
 # Temporary files
 *.tmp
 *.temp
+
+# Agents and memory
+.claude/
+.harness-mem/

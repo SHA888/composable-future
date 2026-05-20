@@ -2,13 +2,14 @@
 
 A formal theory of paradigmatic futures as composable algebraic structures.
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.19433810.svg)](https://doi.org/10.5281/zenodo.19433810)
+[![Paper DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.19433810.svg)](https://doi.org/10.5281/zenodo.19433810)
+[![Code DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.20300702.svg)](https://doi.org/10.5281/zenodo.20300702)
 
-> Badge resolves to the **concept DOI** (always the latest version). Cite a specific version with its pinned DOI (see [Citation](#citation)).
+> Badges resolve to **concept DOIs** (always the latest version). Cite a specific version with its pinned DOI (see [Citation](#citation)).
 
-**Status:** Phase 6 ✅ complete — preprint v0.2 live on Zenodo (supersedes v0.1); Phase 5 ✅ (ADR-0005 state-anchored 4-tuple, Option B; ADR-0003 Path 3 final); 0 errors, 1 documented Phase-4 `sorry` (`parTensor_comm_iso.phi`), no others; ADR-0004 ✅ ADR-0002 ✅ OP3 ✅. Next: ACT 2027 submission
+**Status:** Phase 6 ✅ — v0.2 live on Zenodo (supersedes v0.1). Lean: 0 errors, 1 documented `sorry` on `parTensor_comm_iso.phi`, no others. Next: ACT 2027.
 **Track:** Theory (public) + Applied formalization (private)
-**Latest:** Level 1 positioning paper (12 pages) — Zenodo v0.2 live (supersedes v0.1)
+**Latest:** Level 1 positioning paper, 12 pages — Zenodo v0.2.
 
 ---
 
@@ -16,12 +17,11 @@ A formal theory of paradigmatic futures as composable algebraic structures.
 
 > **Composable Future: An Algebraic Theory of Paradigmatic Transitions**
 > I Made Agus Kresna Sucandra — Fakultas Kedokteran, Universitas Udayana
-> Version 0.2 — May 2026
+> Version 0.2, May 2026
 >
-> 📄 v0.2 (this version): [doi.org/10.5281/zenodo.20250638](https://doi.org/10.5281/zenodo.20250638)
-> 🔗 Concept (latest): [doi.org/10.5281/zenodo.19433810](https://doi.org/10.5281/zenodo.19433810) · v0.1: [doi.org/10.5281/zenodo.19433811](https://doi.org/10.5281/zenodo.19433811)
+> DOIs — v0.2: [10.5281/zenodo.20250638](https://doi.org/10.5281/zenodo.20250638) · Concept: [10.5281/zenodo.19433810](https://doi.org/10.5281/zenodo.19433810) · v0.1: [10.5281/zenodo.19433811](https://doi.org/10.5281/zenodo.19433811)
 >
-> _Comments welcome. v0.2 supersedes v0.1: eight preprint/Lean divergences resolved, plus a pre-upload coherence pass (citations, Φ encoding, notation, Turkish characters)._
+> _Comments welcome — see [v0.2 release notes](https://github.com/SHA888/composable-future/releases/tag/paper-v0.2) for changes since v0.1._
 
 ---
 
@@ -49,17 +49,17 @@ A Future `F` is a 4-tuple:
 F = (S₀, τ, S₁, Φ)
 ```
 
-| Symbol | Meaning                                                                                     |
-| ------ | ------------------------------------------------------------------------------------------- |
-| `S₀`   | Current paradigmatic state — existing assumptions, constraints, infrastructure              |
-| `τ`    | Trajectory — mechanism of change; carries `path : List ParadigmaticState` (ADR-0002)        |
-| `S₁`   | Reachable paradigmatic state                                                                |
-| `Φ`    | Affordance set — futures compositionally accessible from `S₁` (stored field, ADR-0005)      |
+| Symbol | Meaning                                                                                |
+| ------ | -------------------------------------------------------------------------------------- |
+| `S₀`   | Current paradigmatic state — existing assumptions, constraints, infrastructure         |
+| `τ`    | Trajectory — mechanism of change; carries `path : List ParadigmaticState` (ADR-0002)   |
+| `S₁`   | Reachable paradigmatic state                                                           |
+| `Φ`    | Affordance set — futures compositionally accessible from `S₁` (stored field, ADR-0005) |
 
 **ADR-0005 (Done, 2026-05-15 — state-anchored):** `Φ` is a stored field. The
 literal `Set ComposableFuture` was kernel-rejected (strict positivity:
 `Set T = T → Prop` is a negative occurrence), so `Φ : Set ParadigmaticState`
-stores the affordance *anchor states*; the paper's `𝒫(F)` is recovered by the
+stores the affordance _anchor states_; the paper's `𝒫(F)` is recovered by the
 projection `afforded F := {G | G.S₀ ∈ F.Φ}`, proved content-equivalent to
 `AffordanceSet F.S₁` for well-formed futures (`afforded_eq_affordanceSet`).
 Option B preserved: `idFuture S` carries `Φ = {S}`, so
@@ -307,15 +307,15 @@ composable-future/
 
 ## Current State
 
-| Phase | Description                   | Status      | Gate condition                            |
-| ----- | ----------------------------- | ----------- | ----------------------------------------- |
-| 0     | Audit + repo foundation       | ✅ complete | All 5 syntheses filled; DOI live          |
-| 1     | Lean 4 scaffold               | ✅ complete | `lake build` passes, no sorry             |
-| 2     | Stateless associativity proof | ✅ complete | `assoc_stateless` + indexed monad + paper |
-| 3     | Probabilistic extension       | ✅ complete | Kleisli proved (no sorry); Mathlib PMF    |
-| 4     | Φ as dependent type           | ✅ complete | OP1–OP4 resolved; v0.2 derived-Φ          |
+| Phase | Description                   | Status      | Gate condition                                                                          |
+| ----- | ----------------------------- | ----------- | --------------------------------------------------------------------------------------- |
+| 0     | Audit + repo foundation       | ✅ complete | All 5 syntheses filled; DOI live                                                        |
+| 1     | Lean 4 scaffold               | ✅ complete | `lake build` passes, no sorry                                                           |
+| 2     | Stateless associativity proof | ✅ complete | `assoc_stateless` + indexed monad + paper                                               |
+| 3     | Probabilistic extension       | ✅ complete | Kleisli proved (no sorry); Mathlib PMF                                                  |
+| 4     | Φ as dependent type           | ✅ complete | OP1–OP4 resolved; v0.2 derived-Φ                                                        |
 | 5     | Full mechanized proof         | ✅ complete | ADR-0005 ✅ + ADR-0003 Path 3 ✅; 0 errors, 1 documented Phase-4 `sorry` (amended gate) |
-| 6     | Paper/Lean coherence + v0.2   | ✅ complete | Lean 4-tuple = paper 4-tuple; Zenodo v0.2 live (10.5281/zenodo.20250638) |
+| 6     | Paper/Lean coherence + v0.2   | ✅ complete | Lean 4-tuple = paper 4-tuple; Zenodo v0.2 live (10.5281/zenodo.20250638)                |
 
 ---
 
@@ -365,16 +365,16 @@ Cite the **pinned v0.2 version DOI** (reviewers/reproducibility). For a
 forever-latest link, use the concept DOI `10.5281/zenodo.19433810`.
 
 ```bibtex
-@misc{sucandra_composable_future_2026_v02,
+@software{sucandra_composable_future_lean_2026_v02,
   author       = {Sucandra, I Made Agus Kresna},
-  title        = {{Composable Future: An Algebraic Theory of
-                   Paradigmatic Transitions}},
+  title        = {{Lean 4 Mechanization of `Composable Future:
+                   An Algebraic Theory of Paradigmatic Transitions'}},
   year         = {2026},
   month        = may,
   publisher    = {Zenodo},
   version      = {0.2},
-  doi          = {10.5281/zenodo.20250638},
-  url          = {https://doi.org/10.5281/zenodo.20250638}
+  doi          = {10.5281/zenodo.20300703},
+  url          = {https://doi.org/10.5281/zenodo.20300703}
 }
 ```
 

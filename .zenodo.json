@@ -1,0 +1,41 @@
+{
+  "title": "Lean 4 Mechanization of 'Composable Future: An Algebraic Theory of Paradigmatic Transitions'",
+  "description": "<p>Lean 4 mechanization accompanying the preprint <a href=\"https://doi.org/10.5281/zenodo.20250638\">Composable Future: An Algebraic Theory of Paradigmatic Transitions</a> (Zenodo v0.2, DOI 10.5281/zenodo.20250638).</p><p>Defines <code>ComposableFuture</code> as a 4-tuple (S\u2080, \u03c4, S\u2081, \u03a6) with sequential bind, parallel tensor, fork, and merge operators. Proves substantive associativity via <code>List.append_assoc</code>, left/right identity, closure, and well-formedness preservation. Implements <code>FutureIso</code> + <code>PathIso</code> + <code>TrajectoryEquiv</code> for the setoid structure (OP3 resolution). Includes <code>parTensor_comm_iso</code> for symmetric-monoidal braiding (commutativity up to isomorphism).</p><p>Built against Mathlib v4.30.0-rc1. 0 errors, 1 documented <code>sorry</code> on <code>parTensor_comm_iso.phi</code> (affordance-level type-level product commutativity, independent of Lean's axioms). No new axioms.</p>",
+  "creators": [
+    {
+      "name": "Sucandra, I Made Agus Kresna",
+      "affiliation": "Universitas Udayana",
+      "orcid": "0000-0002-6482-6261"
+    }
+  ],
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "MIT",
+  "keywords": [
+    "Lean 4",
+    "Mathlib",
+    "formal verification",
+    "mechanized proofs",
+    "interactive theorem proving",
+    "category theory",
+    "monad",
+    "setoid",
+    "composable structures",
+    "affordance theory"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.20250638",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.19433810",
+      "relation": "isPartOf",
+      "resource_type": "publication-preprint",
+      "scheme": "doi"
+    }
+  ],
+  "communities": []
+}

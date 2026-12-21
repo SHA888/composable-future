@@ -27,8 +27,10 @@
 [x]  ADR-0005 — null future design decision locked (Option B, 2026-05-15)
 [x]  ADR-0005 — Lean implementation (state-anchored 4-tuple, commit 0b1b66a)
 [x]  Preprint v0.2 — revisions (fa5c0de) + §7 bridge (784566e) + 8-item coherence pass + citation/Turkish-char render fixes + PDF 12pp; Zenodo v0.2 LIVE (10.5281/zenodo.20250638; concept 10.5281/zenodo.19433810; supersedes v0.1 …19433811)
-[~]  ACT 2027 submission — NEXT (check annual CFP, ~January deadline)
-[ ]  LMCS submission
+[~]  CF-R01 pre-submission validation gate (P6.2.0) — NEXT
+[ ]  ACT 2027 submission — blocked on P6.2.0 (abstract 14 Mar 2027, full 21 Mar 2027, AoE)
+[-]  LMCS submission — ON HOLD (mandatory CoRR/arXiv cs.LO; endorsement unavailable)
+[x]  Zenodo Lean codebase DOI — 10.5281/zenodo.20300703
 ```
 
 ---
@@ -310,12 +312,53 @@ render fixes (below). Zenodo v0.2 PUBLISHED 2026-05-17 — v0.2 DOI
 
 ### P6.2 — Publication Submissions
 
-- [ ] 🟡 ACT 2027 conference submission - Check call for papers (annual, typically January deadline) - 8-page positioning paper + Lean artifact reference - Right community for categorical structure feedback
+### P6.2.0 — CF-R01 Pre-Submission Validation Gate
 
-- [ ] 🟡 LMCS submission (after ACT feedback incorporated) - Logical Methods in Computer Science — diamond open access - Scope: cs.LO, formal methods, mechanized proofs - Target length: ~25 pages (critiques + ADR-0005 + enrichment forward pointer) - Lean artifact as primary contribution, not supplementary
+> Added 2026-12-22 (CF-DEC-002, CF-DEC-007). Independent of the Phase 0–6
+> milestones, which stay complete (CF-DEC-001). Blocks the P6.2 submission
+> items below, nothing else. Source: `CF-R00_Research-Reactivation-and-Scientific-Audit_v1.0.md` §5.
+>
+> Scope: audit only, in an isolated local branch or worktree. Pinned toolchain
+> v4.30.0-rc1. No new axioms. No edits to exported modules, the paper, Zenodo,
+> or the public repo. No external contact. No ADR amendments, no redesign, no
+> Paper 2 work.
 
-- [ ] 🟢 Zenodo — separate DOI for Lean codebase artifact
-      (distinct from paper DOI; allows Paper 2 to cite specific Lean version)
+- [ ] R01.1 Provenance: HEAD SHA, clean tree, tag `paper-v0.2`, code DOI
+      10.5281/zenodo.20300703, toolchain and manifest hashes
+- [ ] R01.2 Reproduce `lake build`; log the exit code; inventory real `sorry`/`admit`
+      occurrences (excluding comments)
+- [ ] R01.3 `#print axioms` on every paper-tagged `[Lean: …]` claim; flag
+      `sorryAx` dependence
+- [ ] R01.4 Non-exported audit module (not imported by `ComposableFuture.lean`):
+      machine-check A01, A02 (seam witness), A03 (fork/merge ¬well_formed), A04
+      (well-formed + `FutureIso` ⇒ S₁ = S₁'), all without `sorry`
+- [ ] R01.5 Claim-to-theorem matrix (paper claim → declaration → hypotheses →
+      axioms → actual scope → status)
+- [ ] R01.6 Evaluate the scientific consequences of every paper/code mismatch,
+      then produce a list of candidate errata. List only; not applied.
+- [ ] R01.7 A02 alternatives analysis (CF-DEC-006, decision deferred until after CF-R01):
+      (A) path = designated events; (B) junction-preserving state/edge trace,
+      checking whether strict identity and associativity survive; (C) a suitable
+      equivalence relation. Do not assume that preserving junctions requires
+      identity laws that hold only up to isomorphism.
+- [ ] R01.8 Document stale `.github/CLAUDE.md` architecture guidance; propose
+      corrections for separate approval (CF-DEC-008)
+
+**Gate outcomes (CF-DEC-007):**
+- **PASS**: R01.1–R01.6 complete, with no critical verification item outstanding.
+- **CONDITIONAL PASS**: a critical item is outstanding or failed, and the researcher
+  has explicitly accepted the issue and its scientific consequences in writing.
+- **FAIL**: otherwise. ACT then remains an opportunity, not a deadline obligation.
+
+### P6.2.1 — Submissions (blocked on P6.2.0)
+
+- [ ] 🟡 ACT 2027 conference submission (blocked on P6.2.0) - Deadlines: abstract **14 March 2027**, full submission **21 March 2027** (AoE); decisions 3 May; conference 28 June–2 July 2027 (verified 2026-12-22, zardini.mit.edu/act2027) - ACT does not require arXiv; submission via OpenReview - Tracks (verified 2026-12-22): research paper ≤12 pp EPTCS (archival) or research talk ≤2 pp extended abstract (non-archival). ⚠️ The "8-page" format below matches neither track; to be decided after P6.2.0 (not changed here) - 8-page positioning paper + Lean artifact reference - Right community for categorical structure feedback
+
+- [-] 🟡 LMCS submission — **ON HOLD** (CF-DEC-005, 2026-12-22). LMCS requires a CoRR/arXiv preprint with subject cs.LO (lmcs.episciences.org/page/authors-submit, verified 2026-12-22); arXiv endorsement is currently unavailable (docs/constraints.md §4). Not removed: resume if legitimate endorsement is obtained. - Logical Methods in Computer Science — diamond open access - Scope: cs.LO, formal methods, mechanized proofs - Target length: ~25 pages (critiques + ADR-0005 + enrichment forward pointer) - Lean artifact as primary contribution, not supplementary
+
+- [x] ✅ Zenodo — separate DOI for Lean codebase artifact: 10.5281/zenodo.20300703
+      (distinct from paper DOI; allows Paper 2 to cite specific Lean version;
+      wired in README, commit `32dd4af`) (CF-DEC-004)
 
 - [ ] 🟢 categorytheory.zulipchat.com — post DOI after ACT submission
 
@@ -378,15 +421,19 @@ Where to find:
    ✅ Phase 6 — Zenodo v0.2 PUBLISHED 2026-05-17 (10.5281/zenodo.20250638;
       concept 10.5281/zenodo.19433810); README badge/BibTeX wired; tag paper-v0.2
 
-1.  ACT 2027 submission (P6.2) — NEXT
-    Check the annual CFP (typically January deadline).
+0.  CF-R01 pre-submission validation gate (P6.2.0) — NEXT
+    Outcome: PASS / CONDITIONAL PASS / FAIL (see P6.2.0).
+
+1.  ACT 2027 submission (P6.2.1) — blocked on P6.2.0
+    Abstract 14 March 2027, full submission 21 March 2027 (AoE).
     Submit: 8-page positioning paper + Lean artifact reference.
     Cite v0.2 pinned DOI 10.5281/zenodo.20250638.
 
-2.  LMCS submission (P6.2) — after ACT feedback incorporated
+2.  LMCS submission (P6.2.1) — ON HOLD: requires a CoRR/arXiv cs.LO preprint;
+    endorsement unavailable. Not removed; resume if endorsement is obtained.
 
-3.  Zenodo — separate DOI for the Lean codebase artifact (P6.2, 🟢)
-    Distinct from the paper DOI; lets Paper 2 cite a specific Lean version.
+3.  ✅ Zenodo — separate DOI for the Lean codebase artifact — DONE
+    (10.5281/zenodo.20300703)
 
 4.  Paper 2 scoping session — after Paper 1 submitted (not published)
     Absorptive merge primitive vs derived

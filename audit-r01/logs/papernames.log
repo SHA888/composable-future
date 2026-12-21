@@ -1,0 +1,12 @@
+Audit/PaperNames.lean:6:8: error(lean.unknownIdentifier): Unknown identifier `Laws.left_identity`
+Audit/PaperNames.lean:7:8: error(lean.unknownIdentifier): Unknown identifier `Laws.right_identity`
+Audit/PaperNames.lean:8:8: error(lean.unknownIdentifier): Unknown identifier `Laws.closure`
+Audit/PaperNames.lean:9:8: error(lean.unknownIdentifier): Unknown identifier `Laws.seqBind_well_formed`
+Audit/PaperNames.lean:10:8: error(lean.unknownIdentifier): Unknown identifier `Laws.seqBind_assoc`
+Audit/PaperNames.lean:11:8: error(lean.unknownIdentifier): Unknown identifier `WeakAssoc.weak_assoc_affordance`
+Audit/PaperNames.lean:12:8: error(lean.unknownIdentifier): Unknown identifier `ComposableFuture.well_formed`
+Audit/PaperNames.lean:13:8: error(lean.unknownIdentifier): Unknown identifier `afforded_eq_affordanceSet`
+Audit/PaperNames.lean:14:8: error(lean.unknownIdentifier): Unknown identifier `affordanceSet_nonempty`
+Audit/PaperNames.lean:15:8: error(lean.unknownIdentifier): Unknown identifier `seqBind_Φ_eq`
+Audit/PaperNames.lean:16:8: error(lean.unknownIdentifier): Unknown identifier `seqBind_mem_affordanceSet`
+exit=1

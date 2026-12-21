@@ -1,0 +1,32 @@
+'ComposableFuture.ComposableFuture.well_formed' does not depend on any axioms
+'ComposableFuture.ComposableFuture.afforded_eq_affordanceSet' depends on axioms: [propext, Quot.sound]
+'ComposableFuture.left_identity' does not depend on any axioms
+'ComposableFuture.right_identity' depends on axioms: [propext]
+'ComposableFuture.closure' does not depend on any axioms
+'ComposableFuture.seqBind_well_formed' does not depend on any axioms
+'ComposableFuture.seqBind_assoc' depends on axioms: [propext]
+'ComposableFuture.weak_assoc_affordance' does not depend on any axioms
+'ComposableFuture.affordanceSet_nonempty' does not depend on any axioms
+'ComposableFuture.seqBind_Φ_eq' does not depend on any axioms
+'ComposableFuture.seqBind_mem_affordanceSet' does not depend on any axioms
+'ComposableFuture.parTensor_comm_iso' depends on axioms: [sorryAx]
+'ComposableFuture.parTensor_comm_iso_self_inv' depends on axioms: [propext, Quot.sound]
+'ComposableFuture.parTensor_component_order' does not depend on any axioms
+'ComposableFuture.parTensor_comm_implies_prod_comm' does not depend on any axioms
+'ComposableFuture.parTensor_not_comm_of_type_ne' does not depend on any axioms
+'ComposableFuture.assoc_stateless' depends on axioms: [propext]
+'ComposableFuture.IndexedFuture.assoc' depends on axioms: [propext]
+'ComposableFuture.IndexedFuture.left_id' depends on axioms: [propext]
+'ComposableFuture.IndexedFuture.right_id' depends on axioms: [propext]
+'ComposableFuture.EffectfulFuture.seq_assoc' depends on axioms: [propext]
+'ComposableFuture.EffectfulFuture.seq_left_id' depends on axioms: [propext]
+'ComposableFuture.EffectfulFuture.seq_right_id' depends on axioms: [propext]
+'ComposableFuture.kleisli_left_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComposableFuture.kleisli_right_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComposableFuture.kleisli_assoc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComposableFuture.detToProb_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComposableFuture.detToProb_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComposableFuture.weak_assoc_states' does not depend on any axioms
+'ComposableFuture.weak_assoc_corollary' does not depend on any axioms
+'ComposableFuture.instSetoidComposableFuture' depends on axioms: [Quot.sound]
+exit=0

@@ -27,8 +27,11 @@
 [x]  ADR-0005 — null future design decision locked (Option B, 2026-05-15)
 [x]  ADR-0005 — Lean implementation (state-anchored 4-tuple, commit 0b1b66a)
 [x]  Preprint v0.2 — revisions (fa5c0de) + §7 bridge (784566e) + 8-item coherence pass + citation/Turkish-char render fixes + PDF 12pp; Zenodo v0.2 LIVE (10.5281/zenodo.20250638; concept 10.5281/zenodo.19433810; supersedes v0.1 …19433811)
-[~]  CF-R01 pre-submission validation gate (P6.2.0) — NEXT
-[ ]  ACT 2027 submission — blocked on P6.2.0 (abstract 14 Mar 2027, full 21 Mar 2027, AoE)
+[x]  CF-R01 audit (P6.2.0, R01.1–R01.8) — COMPLETE, ACCEPTED AND MERGED (PR #1, merge 74fd284; audit-r01/CF-R01_Closeout.md)
+[x]  P6.2.0 gate decided — FAIL for the current (unchanged v0.2) manuscript (CF-DEC-007)
+[ ]  CF-R02-A comparative/feasibility research — AUTHORIZED, NOT YET STARTED (CF-DEC-012; starts after closeout merge) — NEXT
+[-]  CF-R02-B (architecture change) — NOT AUTHORIZED
+[ ]  ACT 2027 submission — optional, evidence-dependent (CF-DEC-013); unchanged v0.2 not to be submitted (abstract 14 Mar 2027, full 21 Mar 2027, AoE)
 [-]  LMCS submission — ON HOLD (mandatory CoRR/arXiv cs.LO; endorsement unavailable)
 [x]  Zenodo Lean codebase DOI — 10.5281/zenodo.20300703
 ```
@@ -323,26 +326,49 @@ render fixes (below). Zenodo v0.2 PUBLISHED 2026-05-17 — v0.2 DOI
 > or the public repo. No external contact. No ADR amendments, no redesign, no
 > Paper 2 work.
 
-- [ ] R01.1 Provenance: HEAD SHA, clean tree, tag `paper-v0.2`, code DOI
+> **Status (2026-12-22): CF-R01 audit COMPLETE, ACCEPTED AND MERGED** (PR #1,
+> approved HEAD `226842d`, merge `74fd284`). **Gate outcome: FAIL** for the
+> current manuscript (CF-DEC-007). Deliverables are marked delivered below with
+> their qualifications. Record: `audit-r01/CF-R01_Closeout.md`; evidence:
+> `audit-r01/CF-R01_Independent-Review-Package.md` v1.2.
+
+- [x] R01.1 Provenance: HEAD SHA, clean tree, tag `paper-v0.2`, code DOI
       10.5281/zenodo.20300703, toolchain and manifest hashes
-- [ ] R01.2 Reproduce `lake build`; log the exit code; inventory real `sorry`/`admit`
+      — *delivered; DOI-byte comparison not done*
+- [x] R01.2 Reproduce `lake build`; log the exit code; inventory real `sorry`/`admit`
       occurrences (excluding comments)
-- [ ] R01.3 `#print axioms` on every paper-tagged `[Lean: …]` claim; flag
+      — *delivered from recorded evidence (clean snapshot `99bb07d`: 3,298 jobs, exit 0;
+      one real `sorry`, Equivalence.lean:230); not independently re-run by the reviewer*
+- [x] R01.3 `#print axioms` on every paper-tagged `[Lean: …]` claim; flag
       `sorryAx` dependence
-- [ ] R01.4 Non-exported audit module (not imported by `ComposableFuture.lean`):
+      — *delivered: 31 declarations audited; only `parTensor_comm_iso` depends on
+      `sorryAx`; 11 paper name tags do not resolve as printed*
+- [x] R01.4 Non-exported audit module (not imported by `ComposableFuture.lean`):
       machine-check A01, A02 (seam witness), A03 (fork/merge ¬well_formed), A04
       (well-formed + `FutureIso` ⇒ S₁ = S₁'), all without `sorry`
-- [ ] R01.5 Claim-to-theorem matrix (paper claim → declaration → hypotheses →
-      axioms → actual scope → status)
-- [ ] R01.6 Evaluate the scientific consequences of every paper/code mismatch,
+      — *delivered within the formalizable scope: 24 results, none depending on
+      `sorryAx`; A06 novelty/decidability not machine-proved*
+- [x] R01.5 Claim-to-theorem matrix (paper claim → declaration → hypotheses →
+      axioms → actual scope → status) — *delivered (package Appendix A)*
+- [x] R01.6 Evaluate the scientific consequences of every paper/code mismatch,
       then produce a list of candidate errata. List only; not applied.
-- [ ] R01.7 A02 alternatives analysis (CF-DEC-006, decision deferred until after CF-R01):
+      — *delivered (package §4, Appendix B); errata NOT applied*
+- [x] R01.7 A02 alternatives analysis (CF-DEC-006, decision deferred until after CF-R01):
       (A) path = designated events; (B) junction-preserving state/edge trace,
       checking whether strict identity and associativity survive; (C) a suitable
       equivalence relation. Do not assume that preserving junctions requires
       identity laws that hold only up to isomorphism.
-- [ ] R01.8 Document stale `.github/CLAUDE.md` architecture guidance; propose
+      — *delivered (package §5); CF-DEC-006: B2 prioritized for experiments only,
+      compared with B1 and A; C only if necessary; no architectural replacement*
+- [x] R01.8 Document stale `.github/CLAUDE.md` architecture guidance; propose
       corrections for separate approval (CF-DEC-008)
+      — *proposal delivered (package Appendix C); corrections applied in the
+      CF-R01 closeout PR under CF-DEC-008*
+
+**Still open after CF-R01:** prior-art comparison (required before any novelty
+claim, CF-DEC-011), human specialist review, DOI-byte comparison, and any new
+manuscript-readiness gate. Accepting the audit does not make the manuscript
+ready for submission.
 
 **Gate outcomes (CF-DEC-007):**
 - **PASS**: R01.1–R01.6 complete, with no critical verification item outstanding.
@@ -350,7 +376,43 @@ render fixes (below). Zenodo v0.2 PUBLISHED 2026-05-17 — v0.2 DOI
   has explicitly accepted the issue and its scientific consequences in writing.
 - **FAIL**: otherwise. ACT then remains an opportunity, not a deadline obligation.
 
+**Recorded outcome: FAIL** for the current (unchanged v0.2) manuscript (CF-DEC-007).
+
+### P6.2.0a — Ratified research decisions (2026-12-22)
+
+- **CF-DEC-006:** prioritize B2 (edge-based traces) for experimental evaluation;
+  compare B1 (vertex traces) and A (designated-event baseline); C (quotient)
+  only if necessary. No architectural replacement authorized.
+- **CF-DEC-008:** documentation-only correction of stale `.github/CLAUDE.md`
+  guidance (applied in the CF-R01 closeout PR).
+- **CF-DEC-010:** A01, A02, A06 are the next sequential-core research
+  objectives; A03, A04, A05, A07, A08 are documented or deferred.
+- **CF-DEC-011:** prior-art comparison before any novelty claim; a negative
+  novelty result is acceptable.
+- **CF-DEC-012:** bounded, isolated CF-R02-A authorized after the closeout PR is
+  independently reviewed, merged and verified. No CF-R02-B, no exported
+  architecture changes.
+- **CF-DEC-013:** ACT 2027 optional and evidence-dependent; do not submit
+  unchanged v0.2; LMCS on hold while legitimate arXiv endorsement is unavailable.
+
+### P6.2.0b — CF-R02-A Comparative and Feasibility Research — AUTHORIZED, NOT YET STARTED
+
+> Starts only after the CF-R01 closeout PR is reviewed, merged and verified
+> (CF-DEC-012). Isolated, non-exported workspace. No exported Lean, ADR,
+> manuscript or pin changes. No publication of results without separate
+> permission. Does not authorize CF-R02-B or any manuscript revision.
+
+- [ ] Prior-art comparison (CF-DEC-011)
+- [ ] Trace candidates B2 / B1 / A, with precise laws (CF-DEC-006)
+- [ ] Finite observable-affordance falsification test and augmented-state
+      comparison (A01, A06; CF-DEC-010)
+- [ ] Evidence report and a candidate disposition for researcher decision
+
 ### P6.2.1 — Submissions (blocked on P6.2.0)
+
+> 2026-12-22: P6.2.0 = FAIL for the unchanged v0.2 manuscript. ACT 2027 stays an
+> optional, evidence-dependent opportunity (CF-DEC-013); LMCS stays on hold.
+> Dates and policies below are unchanged.
 
 - [ ] 🟡 ACT 2027 conference submission (blocked on P6.2.0) - Deadlines: abstract **14 March 2027**, full submission **21 March 2027** (AoE); decisions 3 May; conference 28 June–2 July 2027 (verified 2026-12-22, zardini.mit.edu/act2027) - ACT does not require arXiv; submission via OpenReview - Tracks (verified 2026-12-22): research paper ≤12 pp EPTCS (archival) or research talk ≤2 pp extended abstract (non-archival). An 8-page manuscript fits within the research-paper limit; the talk track would need a separate ≤2 pp abstract. Track selection is decided after P6.2.0 - 8-page positioning paper + Lean artifact reference - Right community for categorical structure feedback
 
@@ -421,10 +483,15 @@ Where to find:
    ✅ Phase 6 — Zenodo v0.2 PUBLISHED 2026-05-17 (10.5281/zenodo.20250638;
       concept 10.5281/zenodo.19433810); README badge/BibTeX wired; tag paper-v0.2
 
-0.  CF-R01 pre-submission validation gate (P6.2.0) — NEXT
-    Outcome: PASS / CONDITIONAL PASS / FAIL (see P6.2.0).
+✅ CF-R01 audit (P6.2.0) — COMPLETE, ACCEPTED AND MERGED (PR #1).
+   Gate outcome: FAIL for the current manuscript (CF-DEC-007).
 
-1.  ACT 2027 submission (P6.2.1) — blocked on P6.2.0
+0.  CF-R02-A comparative/feasibility research (P6.2.0b) — AUTHORIZED, NOT
+    YET STARTED; begins after the CF-R01 closeout PR is merged and verified.
+    CF-R02-B: NOT AUTHORIZED.
+
+1.  ACT 2027 submission (P6.2.1) — optional and evidence-dependent
+    (CF-DEC-013); unchanged v0.2 not to be submitted.
     Abstract 14 March 2027, full submission 21 March 2027 (AoE).
     Submit: 8-page positioning paper + Lean artifact reference.
     Cite v0.2 pinned DOI 10.5281/zenodo.20250638.

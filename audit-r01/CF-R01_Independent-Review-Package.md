@@ -1,8 +1,9 @@
 # CF-R01 — Pre-Submission Validation: Independent Review Package
 
-**Version:** 1.0 | **Date:** 2026-12-22 | **Gate:** TODO.md P6.2.0
+**Version:** 1.1 (revised after review of PR #1, CF-REV-001…007) | **Date:** 2026-12-22 | **Gate:** TODO.md P6.2.0
 **Authorization:** CF-DEC-009 (execution), with CF-DEC-001…008 applied
-**Location:** local worktree `../composable-future-cf-r01`, branch `audit/cf-r01` (local only; nothing pushed, committed, or published)
+**Execution vs publication (CF-REV-007):** the audit was *executed* locally in worktree `../composable-future-cf-r01` on branch `audit/cf-r01`, from clean HEAD `df4ab79`, with nothing committed or pushed during execution. It was *subsequently* committed and published for review as PR #1 at the researcher's request ("create branch and PR for review"). PR #1 is open and unmerged. No exported module, ADR, paper source or Zenodo record was changed at any stage.
+**Reproduce:** `audit-r01/run-audit.sh` (see §2a); it records the tested commit SHA in `logs/run-summary.txt`.
 **Nature:** AI-assisted reproducibility and falsification audit. Machine-checked statements are marked **[Lean ✓]**. Arguments that were not machine-checked are marked **[argument]**. This is not human peer review.
 
 ---
@@ -10,9 +11,9 @@
 ## 0. Summary for the researcher
 
 1. **Build reproduced.** `lake build` exits 0 (3298 jobs) at the published code (`lean/` and `paper/` are byte-identical to tags `code-v0.2` and `paper-v0.2`). Exactly one `sorry` (`parTensor_comm_iso.phi`). No user `axiom` declarations. Every paper-tagged theorem is free of `sorryAx`; they use only `propext`, `Quot.sound`, and `Classical.choice` (the last via Mathlib PMF).
-2. **All four CF-R00 counterexample claims (A01–A04) are machine-checked as true** under the existing definitions, without `sorry` or new axioms. A05 and A07 are also machine-checked. A08's closure triviality is confirmed.
+2. **All four CF-R00 counterexample claims (A01–A04) are machine-checked as true** (24 results in total) under the existing definitions, without `sorry` or new axioms. A05 and A07 are also machine-checked. A08's closure triviality is confirmed.
 3. **Two verified findings go beyond CF-R00:**
-   - **A04d [Lean ✓]:** the obligation behind `phi := sorry` implies `∀ A B : Type, A × B = B × A`. So the sorry is not a pending proof. `parTensor_comm_iso`, as typed, cannot be completed without an axiom at least that strong. Yet the paper calls it "fully proved".
+   - **A04d [Lean ✓]:** the obligation behind `phi := sorry` implies `∀ A B : Type, A × B = B × A`. Discharging the sorry therefore requires proving at least that statement. Whether it is provable in Lean is **not established here** (A04e is an unverified metatheoretic argument). What is established: `parTensor_comm_iso` is **not currently fully proved**, yet the paper calls it "fully proved".
    - **A02c [Lean ✓]:** the ADR-0002 spec `path ++ [F.S₁] ++ path` is incompatible with strict identity given an empty-path identity. This explains, but does not record, the silent divergence.
 4. **Recommended gate outcome: not PASS.** CONDITIONAL PASS is available only with your written acceptance of the critical items in §6. My recommendation by track is also in §6.
 
@@ -35,7 +36,7 @@ Dependency packages were copied from the main checkout's `.lake/packages`, not r
 
 ## 2. Build reproduction (R01.2)
 
-`logs/lake-build.log`: `Build completed successfully (3298 jobs)`, exit 0, ~19 s.
+`logs/lake-build-initial-clean.log` (cold build of the project, the original R01.2 record): `Build completed successfully (3298 jobs)`, exit 0, ~19 s. `logs/lake-build.log` is overwritten by each runner invocation (usually a cached build).
 One warning: `Equivalence.lean:212:4: declaration uses 'sorry'`.
 
 Token inventory over `lean/ComposableFuture**` (excluding `.lake`):
@@ -46,6 +47,23 @@ Token inventory over `lean/ComposableFuture**` (excluding `.lake`):
 | `admit` | 0 | 0 |
 | `axiom` | 0 | — |
 | `opaque` / `unsafe` / `implemented_by` | 0 | — |
+
+## 2a. Reproducing the audit (CF-REV-003)
+
+```
+audit-r01/run-audit.sh        # from anywhere inside the repo; ~5 s warm, longer on a cold Mathlib build
+```
+
+The runner exits 0 only if every check passes, and non-zero otherwise. It records date, **commit SHA**, tree cleanliness and tool versions in `logs/run-summary.txt`. Checks:
+1. Toolchain pin `v4.30.0-rc1` and Mathlib rev `0c154d67…` match.
+2. `lake build` exits 0. Exactly one real `sorry` token in the exported sources (comment-stripped scan), at `Equivalence.lean:230`. A source scan is used because Lake does not replay the `sorry` warning on cached builds.
+3. No `sorry`, `admit` or `axiom` in `lean/Audit/*.lean`.
+4. `Audit/CFR01.lean` compiles without errors; none of its 24 results depends on `sorryAx`; the result count matches.
+5. `Audit/Axioms.lean`: `sorryAx` appears for `parTensor_comm_iso` only; otherwise only `propext`, `Classical.choice`, `Quot.sound`.
+6. `Audit/ProofTerm.lean`: `seqBind_assoc` uses `List.append_assoc`.
+7. `Audit/PaperNames.lean` fails **as expected**: exactly the 11 paper tags are unknown identifiers, in order, and no other error.
+
+The four audit modules run in parallel after the library build. **Negative tests (performed 2026-12-22):** appending a `sorry` theorem to `CFR01.lean` and an extra unresolved name to `PaperNames.lean` made the runner FAIL on checks 3, 4 and 7. Restoring them returned ALL CHECKS PASSED, exit 0. Prerequisite: `elan` installed and Mathlib fetched (`lake exe cache get` or `lake update`, per the repo instructions). A hosted CI workflow is not included; it may be proposed separately.
 
 ## 3. Axiom audit and qualified-name check (R01.3)
 
@@ -73,11 +91,14 @@ Classification key: (1) new defect · (2) acknowledged limitation · (3) intenti
 - **Scientific consequence.** The S₁-only design is the accepted ADR-0005 Option B, and unrestricted reachability is the deferred OP5, so neither is new. But together they mean the recorded path is **unobservable by the affordance component**. The paper's motivating gloss ("path-dependence … τ may depend on history", "Φ: new compositions that become possible") has no formal counterpart in which history changes what is afforded. This is not a wording issue. It bounds what Paper 1 can claim about path-dependence: path-dependence is *recorded*, not *consequential*. A01d is new but minor.
 
 ### A02 — Junction lost in `seqBind` · reconciled class **1 (new defect)**
+Per CF-REV-002, three properties are kept distinct:
+**(P1) preservation of visited states**, **(P2) preservation of transition history** (which steps occurred, in order), and **(P3) recovery of the original composition boundary**. P3 is strictly stronger than trace preservation. A complete trace can preserve every visited state and transition while being produced by several different decompositions, and that is not a defect. The defect claim rests on P1/P2 only.
 - **[Lean ✓] A02a:** `seqBind (U→E) (E→U) = seqBind (U→U) (U→U)` while `(U→E) ≠ (U→U)`.
-- **[Lean ✓] A02b:** no function `j` on composites satisfies `j (seqBind F G h) = F.S₁` for all F, G. The junction is information-theoretically gone, not merely unexposed.
+- **[Lean ✓] A02d (P1, visited states):** the junction state `sE`, visited by the first operand, occurs nowhere in the composite's full vertex sequence `source :: path ++ [target]`. This is the core evidence of history loss.
+- **[Lean ✓] A02b (P3, boundary; renamed `A02b_boundary_unrecoverable`):** no function `j` on composites satisfies `j (seqBind F G h) = F.S₁` for all F, G. In the **current** model this follows from the P1 loss. It is **not** a requirement on alternative models: a model satisfying P1 and P2 may legitimately fail P3.
 - **[Lean ✓] A02c:** `[] ++ [S] ++ p ≠ p` for all S, p. So ADR-0002's own specification cannot satisfy strict identity with an empty-path identity, and ADR-0002's text ("identity laws remain conditional on well_formed") is mathematically wrong about this.
 - **History:** ADR-0002 (Accepted) and `proofs/notes.md:146` specify `F.τ.path ++ [F.S₁] ++ G.τ.path`. Commit `1a857bb` implemented `F.τ.path ++ G.τ.path` with no ADR amendment. Same in `IndexedFuture.seqBind` and `EffectfulFuture.seq`.
-- **Scientific consequence.** `seqBind_assoc` remains true and substantive (it uses `List.append_assoc`). What fails is the paper's semantic reading: §3.1/§1 say `path` "records the sequence of intermediate paradigmatic states". Under the implemented definition, the *join point* of every composition is not recorded, so the path is not a complete record of visited states. The "substantive associativity" claim is therefore associativity of a lossy trace. Disposition is deferred per CF-DEC-006; see §5.
+- **Scientific consequence.** `seqBind_assoc` remains true and substantive (it uses `List.append_assoc`). What fails is the paper's semantic reading: §3.1/§1 say `path` "records the sequence of intermediate paradigmatic states". Under the implemented definition, the join state of every composition is not recorded (A02d), so the path is not a complete record of visited states (P1 fails), hence not of transition history either (P2 fails). The "substantive associativity" claim is therefore associativity of a lossy trace. Disposition is deferred per CF-DEC-006; see §5.
 
 ### A03 — Fork/merge vs well-formedness · reconciled class **2 + 1**
 - **[Lean ✓] A03a/b:** for well-formed F, G: `(fork F G).well_formed ↔ G.S₁ = F.S₁`, and the same for `merge`. This is an exact characterization, stronger than CF-R00's counterexample.
@@ -92,15 +113,15 @@ Per scientific requirement 2, strict equality and redundancy are kept separate:
 - **[Lean ✓] A04b (relation-level redundancy):** on well-formed futures, `Nonempty (FutureIso F G) ↔ Nonempty (StateIso F.S₀ G.S₀) ∧ Nonempty (TrajectoryEquiv F.τ G.τ) ∧ F.S₁ = G.S₁`. As a **relation** (the Setoid), the `tgt : StateIso` field imposes no constraint beyond strict target equality.
 - **[Lean ✓] A04c (data-level non-redundancy):** the `tgt` witness is **not** redundant as data. The same well-formed future has two `FutureIso` self-witnesses differing in `tgt` (identity vs Bool negation). Strict equality therefore does **not** establish that `StateIso` is redundant. It establishes only that `tgt` is unconstrained by the relation and carries an automorphism that nothing downstream uses.
 - **[Lean ✓] A04d (new):** `(∀ F G, (parTensor F G).Φ = (parTensor G F).Φ) → ∀ A B : Type, A × B = B × A`.
-- **[argument] A04e:** `A × B = B × A` fails for `Bool, Unit` in the standard set-theoretic semantics of Lean's type theory, so it is not provable in Lean. Hence `parTensor_comm_iso` **cannot be completed** as typed without adding an axiom. The ADR-0003 claim that the statement is also *irrefutable* remains an unverified meta-claim. Not checked; not needed for the consequence.
-- **Limitation of A04:** Lean cannot exhibit a concrete pair of provably *distinct* but isomorphic states (the same independence phenomenon). So "FutureIso is strictly finer than target isomorphism" cannot be witnessed concretely. Only the conditional `F.S₁ ≠ G.S₁ → IsEmpty (FutureIso F G)` holds, which is immediate from A04a.
-- **Scientific consequence.** The phi sorry is accepted under the amended Phase 5 gate (class 3), and that status is preserved. But the paper's Conclusion says commutativity up to braiding "is **fully proved** (`parTensor_comm_iso`)" and in the next sentence reports a sorry on the same declaration. A04d shows the gap is permanent under the current `FutureIso` design, so "fully proved" is a verified overclaim, not a wording issue. The defect lies in `phi : F.Φ = G.Φ`: it demands strict equality where the rest of `FutureIso` is up-to-isomorphism. That is the CF-R00 A04 diagnosis, now machine-checked.
+- **[argument — UNVERIFIED] A04e (CF-REV-001):** a proposed independence argument runs as follows. Under a set-theoretic model of Lean's type theory, `Bool × Unit` and `Unit × Bool` would denote distinct sets, which would make `∀ A B, A × B = B × A` unprovable. This argument is **not** machine-checked and not rigorously developed here. It depends on details of the model (the interpretation of universes, type equality and inductive types) that this audit did not verify. ADR-0003's further claim that the statement is *irrefutable* is likewise unverified. **No conclusion of this package depends on A04e.**
+- **Limitation of A04:** this audit could not exhibit a concrete pair of *provably distinct* but isomorphic states (proving distinctness would again need type inequalities beyond `Empty`/`Unit`-style arguments). So "FutureIso is strictly finer than target isomorphism" cannot be witnessed concretely. Only the conditional `F.S₁ ≠ G.S₁ → IsEmpty (FutureIso F G)` holds, which is immediate from A04a.
+- **Scientific consequence.** The phi sorry is accepted under the amended Phase 5 gate (class 3), and that status is preserved. But the paper's Conclusion says commutativity up to braiding "is **fully proved** (`parTensor_comm_iso`)" and in the next sentence reports a sorry on the same declaration. The declaration depends on `sorryAx` (verified), so "fully proved" is a verified overclaim, not a wording issue. A04d shows *how strong* the open obligation is: at least universal commutativity of `Prod` at the type level. Whether that is unprovable is an open metatheoretic question here (A04e). The defect lies in `phi : F.Φ = G.Φ`: it demands strict equality where the rest of `FutureIso` is up-to-isomorphism. That is the CF-R00 A04 diagnosis, now machine-checked.
 
 ### A05 — Trivial grading · reconciled class **2 (code) + 1 (paper)**
 - **[Lean ✓] A05a–c:** all `TrajectoryType` values are equal. `statelessType = linearType = branchingType`. `IndexedFuture statelessType = IndexedFuture branchingType` (phantom index).
 - **[Lean ✓] A05d:** indexed affordances depend only on the endpoint.
 - Paper §5.3 presents `t = (name : String, isStateless : Bool)` and claims fine-grained type-level tracking. The code (honestly, in comments) uses `Unit`.
-- **Scientific consequence.** Contribution 4 ("indexed monad construction resolving associativity under path-dependence via Orchard et al.") has no content beyond `seqBind_assoc`. With a one-element grading, the graded laws are the ungraded laws. This removes a listed contribution, so it is substantive. A further stale artifact: `Indexed.lean` still contains the block "Indexed Endpoint-Extraction Associativity … Both are open Phase 2 refactors" above a path-concatenating proof.
+- **Scientific consequence (scoped per CF-REV-005).** What is established: the **grading** component is trivial. With a one-element index, the graded-monad laws impose no constraint beyond the ungraded ones, and `IndexedFuture.assoc` is proved by the same path-append argument as `seqBind_assoc` (both `simp [… List.append_assoc]`). What is **not** established: that the indexed construction has no other mathematical content. For example, it differs from `ComposableFuture` in carrying well-formedness as a field and omitting stored Φ, and this audit did not assess the value of that typed packaging. Consequence for the paper: the claim that the construction "resolves associativity under path-dependence" and provides "fine-grained type-level tracking" is not supported by the trivial grading. That is substantive for contribution 4 as stated; whether a weaker claim survives is for the researcher. A further stale artifact: `Indexed.lean` still contains the block "Indexed Endpoint-Extraction Associativity … Both are open Phase 2 refactors" above a path-concatenating proof.
 
 ### A06 — Novelty / §8 criterion · reconciled class **4**, residual **1**; requirement 3 applied
 - **Unsupported, not contradictory.** §8 says membership "is decidable in principle" and also that "decidability … [is] operationalized … in Papers 2–3". No mathematical contradiction is proved or claimed. The two sentences are in tension, and the first is unsupported:
@@ -123,7 +144,7 @@ Per scientific requirement 2, strict equality and redundancy are kept separate:
 | Paper claim | Verified status | Consequence |
 |---|---|---|
 | §3 "the formalization shows [morphism / affordance / probabilistic readings] mutually consistent (the same operators and laws hold under all three)" | No theorem relates `ComposableFuture`/`seqBind` to `ProbabilisticFuture`/`kleisliBind`. The probabilistic module defines no fork, merge or tensor. `detToProb_comp` embeds plain functions, not futures. | **Unsupported claim.** Removes a stated consistency result, so it is substantive. |
-| Conclusion "fully proved (`parTensor_comm_iso`)" | Depends on `sorryAx`; A04d shows it cannot be completed as typed | Verified overclaim |
+| Conclusion "fully proved (`parTensor_comm_iso`)" | Depends on `sorryAx`; A04d gives the strength of the open obligation (provability unresolved) | Verified overclaim |
 | `[Lean: Laws.*]` tags | Do not resolve (§3) | Traceability only |
 
 ## 5. A02 alternatives for a separate researcher decision (R01.7, CF-DEC-006)
@@ -133,12 +154,12 @@ None is implemented, and no ADR is amended. Statements marked [sketch] are **not
 **A. Keep the implementation; define `path` as designated events.**
 `path` records only explicitly designated intermediate events; junctions of composition are not events.
 - Laws: unchanged. Strict identity and associativity are already proved.
-- Cost: the paper's "records the sequence of intermediate states" and path-dependence claims must narrow. A02b becomes a stated property rather than a defect. A01's "recorded, not consequential" point stands.
+- Cost: the paper's "records the sequence of intermediate states" and path-dependence claims must narrow. The P1/P2 loss (A02d) becomes a stated design property rather than a defect. A01's "recorded, not consequential" point stands.
 - Risk: the trace semantics becomes partly arbitrary (who designates?). It weakens the substantive-associativity narrative, though not the theorem.
 
 **B. Junction-preserving trace while keeping strict laws.** Two candidates. CF-DEC-006's caution is borne out: neither requires laws up to isomorphism.
-- **B1 vertex trace incl. endpoints** [sketch]: `path` = full vertex list `[S₀, …, S₁]` (non-empty). Well-formedness: `head = S₀`, `last = S₁`. Identity path `[S]`. Composition `p ++ q.tail`. Then for well-formed F: `[S₀] ++ p.tail = p` gives strict left identity, `p ++ [S₁].tail = p` gives strict right identity, and associativity `(p ++ q.tail) ++ r.tail = p ++ (q ++ r.tail).tail` holds whenever q is non-empty, i.e. under well-formedness. The junction is recoverable as an element of the composite. Cost: associativity becomes conditional on well-formedness, as identity already is.
-- **B2 edge trace (free category on a graph)** [sketch]: a trajectory is a chained list of edges `(Sᵢ, Sᵢ₊₁)`; identity `[]`; composition `++`. Strict identity and associativity follow unconditionally from list laws, and junctions are the edge endpoints. Consequences: (i) a future from A to B with A ≠ B now needs at least one primitive edge, which **restricts A01c's universal constructibility**; whether that is a feature (admissibility) or a regression is for you to decide. (ii) The sequential fragment becomes literally the free category on a graph (Fong–Spivak §3.2.1), which **sharpens the A06 novelty challenge**.
+- **B1 vertex trace incl. endpoints** [sketch]: `path` = full vertex list `[S₀, …, S₁]` (non-empty). Well-formedness: `head = S₀`, `last = S₁`. Identity path `[S]`. Composition `p ++ q.tail`. Then for well-formed F: `[S₀] ++ p.tail = p` gives strict left identity, `p ++ [S₁].tail = p` gives strict right identity, and associativity `(p ++ q.tail) ++ r.tail = p ++ (q ++ r.tail).tail` holds whenever q is non-empty, i.e. under well-formedness. Satisfies P1 (every visited state, including each junction, occurs in the composite). P2 holds to the extent that consecutive vertices denote transitions. P3 (which element was *the* composition boundary) is not recoverable, and per CF-REV-002 that is not required. Cost: associativity becomes conditional on well-formedness, as identity already is.
+- **B2 edge trace (free category on a graph)** [sketch]: a trajectory is a chained list of edges `(Sᵢ, Sᵢ₊₁)`; identity `[]`; composition `++`. Strict identity and associativity follow unconditionally from list laws, and junctions are the edge endpoints. Satisfies P1 and P2; P3 not recovered (not required). Consequences: (i) a future from A to B with A ≠ B needs at least one edge, so constructibility becomes reachability in the edge relation. **Whether this restricts A01c depends on which primitive edges are admitted (CF-REV-004):** if every pair `(S, T)` is an admissible edge, universal constructibility is unchanged; it is restricted only under a non-total edge relation. Choosing that relation is the admissibility question of CF-R00 §3, and is for you to decide. (ii) The sequential fragment becomes literally the free category on a graph (Fong–Spivak §3.2.1), which **sharpens the A06 novelty challenge**.
 - Both B variants interact with `PathIso`/`TrajectoryEquiv` (lengths change) and with Option B's identity. Both require an ADR-0002 supersession plus a Zenodo note, since the v0.2 artifact would change.
 
 **C. Equivalence relation instead of strict equality.**
@@ -165,11 +186,15 @@ Adopt the ADR-0002 spec (`p ++ [F.S₁] ++ q`). By A02c, strict identity then fa
 
 **Critical items outstanding or failed:**
 1. A02: verified defect against an accepted ADR; disposition deferred.
-2. A04d: published "fully proved" claim is verified false under the current design.
+2. A04: published "fully proved" claim is a verified overclaim (`sorryAx` dependence); A04d bounds the strength of the open obligation.
 3. A05 + "mutually consistent readings": two listed contributions lack formal support.
 4. Prior-art comparison not done.
 
-**Outcome:** **PASS is excluded.** Status: **pending your decision between CONDITIONAL PASS and FAIL.**
+**Outcome:** **PASS is excluded.**
+
+**Researcher decision recorded (review of PR #1, 2026-12-22):** P6.2.0 = **FAIL for the current manuscript**. The ACT 2027 research talk remains viable as a target; the unchanged archival manuscript is withheld. CF-R02 (mathematical refinement) is **not yet authorized**. PR #1 is not to be merged until the review findings are addressed and independently re-reviewed.
+
+The original audit recommendation is kept below for the record.
 
 Recommendation:
 - **FAIL** for submitting v0.2 unchanged to the ACT *archival* research-paper track. Its stated contributions do not survive this audit as written.
@@ -192,7 +217,7 @@ Recommendation:
 | OP2 non-empty affordance set | `ComposableFuture.affordanceSet_nonempty` | — | none | as stated | ✓ |
 | OP4 Φ composition | `seqBind_Φ_eq`, `seqBind_mem_affordanceSet` | composable | none | `rfl` by definition | ✓ (definitional) |
 | OP3 setoid | `instSetoidComposableFuture` | — | Quot.sound | coarse at targets (A04a/b) | ✓ / scope |
-| ⊗ commutative up to iso "fully proved" | `ComposableFuture.parTensor_comm_iso` | — | **sorryAx** | phi permanently open (A04d) | ✗ overclaim |
+| ⊗ commutative up to iso "fully proved" | `ComposableFuture.parTensor_comm_iso` | — | **sorryAx** | phi open; obligation implies ∀ A B, A×B = B×A (A04d); provability unresolved (A04e unverified) | ✗ overclaim |
 | Non-commutativity (conditional) | `parTensor_not_comm_of_type_ne`, `parTensor_comm_implies_prod_comm`, `parTensor_component_order` | type inequality | none | as stated | ✓ |
 | Kleisli laws | `kleisli_{left_id,right_id,assoc}` | — | propext, choice, Quot.sound | Markov kernels; pointwise | ✓ |
 | Det → prob conservativity | `detToProb_{id,comp}` | — | std | functions only, not futures | ✓ / scope |
@@ -204,9 +229,9 @@ Recommendation:
 1. §1 / §3.1 / §4: path "records intermediate states", pending the A02 decision.
 2. §4 Closure: replace the citation with `seqBind_well_formed`, or restate `closure` honestly.
 3. §1 contributions 2 and 5: scope fork/merge outside the well-formed fragment (A03a/b).
-4. §5.3 indexed monad: state the trivial grading; withdraw or downgrade contribution 4.
+4. §5.3 indexed monad: state the trivial grading; remove the unsupported "resolves associativity under path-dependence / fine-grained tracking" claims; whether a weaker contribution remains is a researcher decision (CF-REV-005).
 5. §3 readings: remove "the formalization shows them mutually consistent", or add the theorem.
-6. §7 OP3 / Conclusion: replace "fully proved" with an exact statement (state and trajectory components proved; affordance component not provable under strict `phi`).
+6. §7 OP3 / Conclusion: replace "fully proved" with an exact statement (state and trajectory components proved; affordance component open, and its obligation implies `∀ A B, A × B = B × A`).
 7. §7 OP3: scope "bisimulation sub-problem ✓" for `parTensor` (vacuous, A07).
 8. §8: drop "decidable in principle" or define the decision problem; re-examine "no loss" for `fork` (A03e).
 9. All `[Lean: …]` tags: use resolvable fully qualified names.
@@ -223,15 +248,23 @@ Stale statements (verified against HEAD):
 | Architecture: `Laws.lean` | "endpoint-extraction associativity" | `seqBind_assoc` substantive via `List.append_assoc` | Update |
 | Architecture: `Stateless.lean` | "currently vacuous: … predicate is `True`" | `isStateless := path = []` | Update |
 | "The associativity caveat" section | Whole section describes the pre-ADR-0002 state as current | Resolved by ADR-0002 (`1a857bb`) | Convert to a historical note; add the A02 caveat |
-| Commands | "no unfilled `sorry`s outside those documented" | One `sorry`, permanent under current design (A04d) | Name it explicitly |
+| Commands | "no unfilled `sorry`s outside those documented" | One `sorry` (`parTensor_comm_iso.phi`), open; obligation strength per A04d | Name it explicitly |
 | (missing) | — | CF-R00 instructs "examine AGENTS.md"; there is none | Point to `.github/CLAUDE.md` as the instruction file, or add AGENTS.md (your choice) |
 
 Related stale in-code comment (exported module; not touched): `Indexed.lean`, block "Indexed Endpoint-Extraction Associativity … Both are open Phase 2 refactors".
 
 ## Appendix D — Files
 
-- `lean/Audit/CFR01.lean`: counterexample and witness module (23 results, 0 sorry)
+- `lean/Audit/CFR01.lean`: counterexample and witness module (24 results, 0 sorry)
+- `audit-r01/run-audit.sh`: reproducible runner (§2a) · `logs/run-summary.txt`: last run with tested SHA
 - `lean/Audit/Axioms.lean`: axiom audit · `lean/Audit/PaperNames.lean`: name check (errors expected) · `lean/Audit/ProofTerm.lean`
 - `audit-r01/logs/`: `lake-build.log`, `cfr01.log`, `axioms.log`, `papernames.log`, `proofterm.log`
 
-Not done: DOI byte comparison, prior-art comparison, human specialist review, any external contact or publication.
+Not done: DOI byte comparison, prior-art comparison, human specialist review, any external contact. Publication: only the review PR (#1); no Zenodo, paper, or release change.
+
+## Appendix E — Revision log
+
+| Version | Change |
+|---|---|
+| 1.0 | Initial package (commit `10eb965`) |
+| 1.1 | CF-REV-001: A04e marked unverified; "cannot be completed" / "permanent" assertions removed; "not currently fully proved" retained. CF-REV-002: P1/P2/P3 distinction; new A02d (visited-state loss); A02b renamed and scoped to the current model. CF-REV-003: `run-audit.sh` + §2a, with negative tests. CF-REV-004: B2 constructibility qualified by the edge relation. CF-REV-005: A05 consequence scoped to the grading. CF-REV-006: TODO ACT track note corrected. CF-REV-007: execution vs publication clarified. Researcher gate decision recorded (§6). |

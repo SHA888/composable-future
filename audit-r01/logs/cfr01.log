@@ -3,7 +3,8 @@
 'CFR01.A01c_universal_construction' does not depend on any axioms
 'CFR01.A01d_affordanceSet_admits_ill_formed' does not depend on any axioms
 'CFR01.A02a_seam_witness' does not depend on any axioms
-'CFR01.A02b_junction_unrecoverable' does not depend on any axioms
+'CFR01.A02b_boundary_unrecoverable' does not depend on any axioms
+'CFR01.A02d_visited_state_lost' depends on axioms: [propext]
 'CFR01.A02c_adr0002_spec_breaks_strict_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CFR01.A03a_fork_wf_iff' depends on axioms: [propext, Quot.sound]
 'CFR01.A03b_merge_wf_iff' depends on axioms: [propext, Quot.sound]

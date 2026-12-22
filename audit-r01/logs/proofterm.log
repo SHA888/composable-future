@@ -20,3 +20,4 @@ fun F G H h₁ h₂ =>
       (eq_self
         { S₀ := F.S₀, τ := { source := F.τ.source, path := F.τ.path ++ (G.τ.path ++ H.τ.path), target := H.τ.target },
           S₁ := H.S₁, Φ := H.Φ }))
+exit=0

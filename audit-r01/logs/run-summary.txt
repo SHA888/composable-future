@@ -1,0 +1,22 @@
+CF-R01 audit run
+date_utc:   2026-12-22T00:06:49Z
+commit:     10eb965a810c6ba0f908fcc0f46dcfe3301e22ee
+tree:       DIRTY (lean/ or runner modified; results describe the working tree, not the commit)
+lean:       Lean (version 4.30.0-rc1, x86_64-unknown-linux-gnu, commit 714601baf118066cbf3f282361339c6d06665b2a, Release)
+lake:       Lake version 5.0.0-src+714601b (Lean version 4.30.0-rc1)
+---
+PASS  toolchain pin leanprover/lean4:v4.30.0-rc1
+PASS  mathlib pin 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7
+PASS  lake build exit 0
+PASS  exactly one real sorry in exported sources (Equivalence.lean:230, parTensor_comm_iso.phi)
+PASS  no sorry/admit/axiom in lean/Audit sources
+PASS  CFR01.lean compiles, no errors
+PASS  no CFR01 result depends on sorryAx
+PASS  CFR01 results reported: 24
+PASS  Axioms.lean exit 0
+PASS  sorryAx only in parTensor_comm_iso
+PASS  only standard axioms (propext, Classical.choice, Quot.sound)
+PASS  seqBind_assoc proof term uses List.append_assoc
+PASS  PaperNames.lean: exactly the 11 expected unresolved paper tags
+---
+RESULT: ALL CHECKS PASSED

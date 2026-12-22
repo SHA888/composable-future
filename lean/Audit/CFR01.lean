@@ -74,8 +74,12 @@ theorem A02a_seam_witness :
   refine ⟨rfl, fun h => sE_ne_sU ?_⟩
   exact congrArg ComposableFuture.S₁ h
 
-/-- A02b: no function of the composite recovers the junction. -/
-theorem A02b_junction_unrecoverable :
+/-- A02b (property 3, composition boundary): no function of the composite
+    recovers the junction at which it was composed. NOTE (CF-REV-002): this is
+    stronger than trace preservation — a complete trace can preserve every
+    visited state yet still be produced by several decompositions. A02b is
+    evidence about the current model, not a requirement on alternatives. -/
+theorem A02b_boundary_unrecoverable :
     ¬ ∃ j : ComposableFuture → ParadigmaticState,
         ∀ (F G : ComposableFuture) (h : F.S₁ = G.S₀), j (seqBind F G h) = F.S₁ := by
   rintro ⟨j, hj⟩
@@ -83,6 +87,18 @@ theorem A02b_junction_unrecoverable :
   have h2 := hj (mk sU sU) (mk sU sU) rfl
   rw [A02a_seam_witness.1] at h1
   exact sE_ne_sU (h1.symm.trans h2)
+
+/-- A02d (property 1, visited states): the junction state sE, visited by the
+    first operand, does not occur anywhere in the composite's full vertex
+    sequence `source :: path ++ [target]`. This is history loss in the weaker
+    sense, independent of any decomposition-recovery requirement. -/
+theorem A02d_visited_state_lost :
+    sE ∈ (mk sU sE).τ.source :: ((mk sU sE).τ.path ++ [(mk sU sE).τ.target]) ∧
+    sE ∉ (seqBind (mk sU sE) (mk sE sU) rfl).τ.source ::
+          ((seqBind (mk sU sE) (mk sE sU) rfl).τ.path ++
+            [(seqBind (mk sU sE) (mk sE sU) rfl).τ.target]) := by
+  refine ⟨by simp [mk], ?_⟩
+  simp [seqBind, mk, sE_ne_sU]
 
 /-- A02c: the ADR-0002 specification `F.path ++ [F.S₁] ++ G.path` cannot
     satisfy strict left identity with an empty-path identity: the spec'd
@@ -238,7 +254,8 @@ end CFR01
 #print axioms CFR01.A01c_universal_construction
 #print axioms CFR01.A01d_affordanceSet_admits_ill_formed
 #print axioms CFR01.A02a_seam_witness
-#print axioms CFR01.A02b_junction_unrecoverable
+#print axioms CFR01.A02b_boundary_unrecoverable
+#print axioms CFR01.A02d_visited_state_lost
 #print axioms CFR01.A02c_adr0002_spec_breaks_strict_identity
 #print axioms CFR01.A03a_fork_wf_iff
 #print axioms CFR01.A03b_merge_wf_iff

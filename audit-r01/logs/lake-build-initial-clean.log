@@ -1,0 +1,15 @@
+✔ [3287/3298] Built ComposableFuture.Core.Future (6.9s)
+✔ [3288/3298] Built ComposableFuture.Core.Operators (1.2s)
+✔ [3289/3298] Built ComposableFuture.Core.Probabilistic (1.0s)
+✔ [3290/3298] Built ComposableFuture.Core.Laws (1.6s)
+✔ [3291/3298] Built ComposableFuture.Core.Stateless (1.6s)
+✔ [3292/3298] Built ComposableFuture.Core.WeakAssoc (1.6s)
+✔ [3293/3298] Built ComposableFuture.Core.Affordance (1.7s)
+✔ [3294/3298] Built ComposableFuture.Core.Indexed (3.0s)
+⚠ [3295/3298] Built ComposableFuture.Core.Equivalence (1.8s)
+warning: ComposableFuture/Core/Equivalence.lean:212:4: declaration uses `sorry`
+✔ [3296/3298] Built ComposableFuture.Core.Effect (938ms)
+✔ [3297/3298] Built ComposableFuture (1.8s)
+Build completed successfully (3298 jobs).
+lake build  16.39s user 8.77s system 130% cpu 19.263 total
+exit=0

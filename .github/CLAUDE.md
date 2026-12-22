@@ -31,7 +31,7 @@ Dependencies are **locked** by `lean/lake-manifest.json` (Mathlib rev `0c154d671
 
 The Lean toolchain is pinned in `lean/lean-toolchain` (`leanprover/lean4:v4.30.0-rc1`) and managed by elan; do not edit unless intentionally bumping. Mathlib is pinned in `lean/lakefile.lean` to `v4.30.0-rc1` and must match the toolchain.
 
-**A successful `lake build` does not establish the absence of admitted proofs**, nor scientific correctness of the claims. Lean accepts `sorry` with only a warning, and Lake does not replay that warning on a cached build. To check admitted proofs and axioms:
+**A successful `lake build` does not establish the absence of admitted proofs**, nor scientific correctness of the claims. Lean accepts `sorry` with only a warning, so build output alone is insufficient to establish the absence of admitted proofs. To check admitted proofs and axioms:
 
 - Search the sources for real (non-comment) `sorry`/`admit` tokens. At present there is exactly one, at `Equivalence.lean:230` (`parTensor_comm_iso.phi`).
 - Run `#print axioms <declaration>`. Distinguish the standard axioms (`propext`, `Classical.choice`, `Quot.sound`) from `sorryAx`, which marks a dependence on an admitted proof.
@@ -98,7 +98,7 @@ The compiled `paper/*.pdf` is checked in (note the `!paper/*.pdf` exception in `
 - **`Effect.lean`** — `EffectfulFuture S₀ S₁` (indexed by endpoints), sequencing with path concatenation, and strict identity and associativity laws.
 - **`Equivalence.lean`** — `StateIso`, `PathIso`, `TrajectoryEquiv`, `FutureIso` (with `phi : F.Φ = G.Φ`), the `Setoid`, and `parTensor_comm_iso`.
   - **Strict targets:** on well-formed futures, `FutureIso` forces **strict** target equality `F.S₁ = G.S₁` (A04a). The `tgt` isomorphism is then unconstrained by the relation but not redundant as data (A04b/c).
-  - **Admitted obligation:** `parTensor_comm_iso` has **one admitted obligation**, `phi := sorry`. It is the only exported declaration depending on `sorryAx`. Discharging it requires at least `∀ A B : Type, A × B = B × A` (machine-checked implication, A04d). **Whether that is provable or independent in Lean is not established;** do not assert impossibility, independence, or "requires univalence" as proved fact. `parTensor_comm_iso` is therefore **not currently fully proved**. Its state and trajectory components are constructed (the trajectory via `PathIso.nil`, since both paths are empty).
+  - **Admitted obligation:** `parTensor_comm_iso` has **one admitted obligation**, `phi := sorry`. It is the only declaration among the 31 audited exported declarations depending on `sorryAx`. Discharging it requires at least `∀ A B : Type, A × B = B × A` (machine-checked implication, A04d). **Whether that is provable or independent in Lean is not established;** do not assert impossibility, independence, or "requires univalence" as proved fact. `parTensor_comm_iso` is therefore **not currently fully proved**. Its state and trajectory components are constructed (the trajectory via `PathIso.nil`, since both paths are empty).
 
 ### Associativity: what is and is not established
 

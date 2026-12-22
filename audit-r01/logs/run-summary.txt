@@ -1,8 +1,8 @@
 CF-R01 audit run
-date_utc:   2026-12-22T00:15:25Z
-commit:     b934c3683348e8a51dc73e63ea2da8e77d95acb5
+date_utc:   2026-12-22T00:16:18Z
+commit:     99bb07da07f31b01783864a92b7616f8bbc4bbb0
 lean_tree:  67b0883a5c4fc96a825c2b621f32d5bcc0c831ac
-tree:       DIRTY (results describe the working tree, not the commit)
+tree:       clean (lean/, audit tooling, expected outputs, fixtures)
 lean:       Lean (version 4.30.0-rc1, x86_64-unknown-linux-gnu, commit 714601baf118066cbf3f282361339c6d06665b2a, Release)
 lake:       Lake version 5.0.0-src+714601b (Lean version 4.30.0-rc1)
 tooling sha256:
@@ -17,12 +17,7 @@ PASS  validator regression tests (21 cases)
 PASS  toolchain pin leanprover/lean4:v4.30.0-rc1
 PASS  mathlib pin 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7
 PASS  exactly one real sorry in exported sources (Equivalence.lean:230, parTensor_comm_iso.phi)
-FAIL  lean/Audit sources: Audit/CFR01.lean:277:sorry
-FAIL  log validation:
-      FAIL  cfr01: no lines other than axiom reports (unexpected: ['Audit/CFR01.lean:277:8: warning: declaration uses `sorry`'])
-      FAIL  cfr01: 25 distinct declarations (expected 24)
-      FAIL  cfr01: declaration inventory matches expected (missing: []; extra: ['CFR01_mut'])
-      FAIL  cfr01: per-declaration axiom report equals expected exactly
-      FAIL  cfr01: no unexpected axiom dependencies (["CFR01_mut: ['sorryAx']"])
+PASS  no sorry/admit/axiom in lean/Audit sources
+PASS  log validation (21 checks; see logs/validation.log)
 ---
-RESULT: FAILED
+RESULT: ALL CHECKS PASSED

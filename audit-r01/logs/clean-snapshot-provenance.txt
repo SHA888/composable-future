@@ -1,0 +1,15 @@
+CF-R01 clean-snapshot audit run (CF-REV-003-R1)
+tested_commit:    99bb07da07f31b01783864a92b7616f8bbc4bbb0
+lean_tree:        67b0883a5c4fc96a825c2b621f32d5bcc0c831ac
+method:           git worktree add --detach <fresh dir> 99bb07d
+status_before:    clean (git status --porcelain --untracked-files=all empty)
+project_build:    cold (no lean/.lake/build in the snapshot); Build completed successfully (3298 jobs), exit 0
+dependencies:     lean/.lake/packages symlinked (read-only use) to the audit worktree's packages,
+                  pinned by lake-manifest.json (mathlib rev 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7);
+                  manifest unchanged in snapshot
+runner_exit:      0 (RESULT: ALL CHECKS PASSED)
+status_after:     only audit-r01/logs/* modified (runner outputs)
+logs_copied:      audit-r01/logs/{lake-build,cfr01,axioms,proofterm,papernames,regression-tests,validation}.log, run-summary.txt
+note:             logs committed in eb0f696 were produced by the end-to-end negative test
+                  (injected sorry; RESULT: FAILED) and were not regenerated before that commit.
+                  They are superseded by this clean-snapshot run.

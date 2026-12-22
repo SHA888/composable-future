@@ -1,4 +1,14 @@
-⚠ [3296/3298] Replayed ComposableFuture.Core.Equivalence
+✔ [3287/3298] Built ComposableFuture.Core.Future (934ms)
+✔ [3288/3298] Built ComposableFuture.Core.Operators (815ms)
+✔ [3289/3298] Built ComposableFuture.Core.Probabilistic (1.5s)
+✔ [3290/3298] Built ComposableFuture.Core.Laws (1.0s)
+✔ [3291/3298] Built ComposableFuture.Core.Stateless (1.0s)
+✔ [3292/3298] Built ComposableFuture.Core.WeakAssoc (984ms)
+✔ [3293/3298] Built ComposableFuture.Core.Affordance (1.1s)
+⚠ [3294/3298] Built ComposableFuture.Core.Equivalence (1.2s)
 warning: ComposableFuture/Core/Equivalence.lean:212:4: declaration uses `sorry`
+✔ [3295/3298] Built ComposableFuture.Core.Indexed (2.1s)
+✔ [3296/3298] Built ComposableFuture.Core.Effect (866ms)
+✔ [3297/3298] Built ComposableFuture (1.5s)
 Build completed successfully (3298 jobs).
 exit=0

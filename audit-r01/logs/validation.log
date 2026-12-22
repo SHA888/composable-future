@@ -1,11 +1,11 @@
 PASS  build: exit code 0 (expected 0)
 PASS  build: completed successfully
 PASS  cfr01: exit code 0 (expected 0)
-FAIL  cfr01: no lines other than axiom reports (unexpected: ['Audit/CFR01.lean:277:8: warning: declaration uses `sorry`'])
-FAIL  cfr01: 25 distinct declarations (expected 24)
-FAIL  cfr01: declaration inventory matches expected (missing: []; extra: ['CFR01_mut'])
-FAIL  cfr01: per-declaration axiom report equals expected exactly
-FAIL  cfr01: no unexpected axiom dependencies (["CFR01_mut: ['sorryAx']"])
+PASS  cfr01: no lines other than axiom reports
+PASS  cfr01: 24 distinct declarations (expected 24)
+PASS  cfr01: declaration inventory matches expected
+PASS  cfr01: per-declaration axiom report equals expected exactly
+PASS  cfr01: no unexpected axiom dependencies
 PASS  axioms: exit code 0 (expected 0)
 PASS  axioms: no lines other than axiom reports
 PASS  axioms: 31 distinct declarations (expected 31)
@@ -19,4 +19,4 @@ PASS  proofterm: prints theorem ComposableFuture.seqBind_assoc
 PASS  proofterm: term uses List.append_assoc
 PASS  papernames: exit code 1 (expected 1)
 PASS  papernames: diagnostics equal the 11 expected unresolved tags exactly
-VALIDATION: FAILED (5 check(s))
+VALIDATION: PASSED

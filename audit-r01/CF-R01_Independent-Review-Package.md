@@ -1,6 +1,6 @@
 # CF-R01 — Pre-Submission Validation: Independent Review Package
 
-**Version:** 1.1 (revised after review of PR #1, CF-REV-001…007) | **Date:** 2026-12-22 | **Gate:** TODO.md P6.2.0
+**Version:** 1.2 (revised after review of PR #1: CF-REV-001…007, CF-REV-003-R1) | **Date:** 2026-12-22 | **Gate:** TODO.md P6.2.0
 **Authorization:** CF-DEC-009 (execution), with CF-DEC-001…008 applied
 **Execution vs publication (CF-REV-007):** the audit was *executed* locally in worktree `../composable-future-cf-r01` on branch `audit/cf-r01`, from clean HEAD `df4ab79`, with nothing committed or pushed during execution. It was *subsequently* committed and published for review as PR #1 at the researcher's request ("create branch and PR for review"). PR #1 is open and unmerged. No exported module, ADR, paper source or Zenodo record was changed at any stage.
 **Reproduce:** `audit-r01/run-audit.sh` (see §2a); it records the tested commit SHA in `logs/run-summary.txt`.
@@ -34,6 +34,14 @@
 
 Dependency packages were copied from the main checkout's `.lake/packages`, not re-fetched. Project build artifacts were rebuilt from scratch (no `lean/.lake/build` existed in the worktree).
 
+## 1a. Clean-snapshot audit run (CF-REV-003-R1)
+
+The authoritative run uses a **fresh detached git worktree** of the tested commit, so no uncommitted file can influence it. Its outputs are recorded in:
+- `logs/clean-snapshot-provenance.txt`: tested commit SHA, worktree status, how the dependency packages were provided, and the runner exit code;
+- `logs/run-summary.txt`: the runner's own provenance block and results.
+
+These logs are committed in the commit immediately after the tested commit. That follow-up commit changes **only** `audit-r01/logs/`, so the tested `lean/` sources and audit tooling are identical at both commits.
+
 ## 2. Build reproduction (R01.2)
 
 `logs/lake-build-initial-clean.log` (cold build of the project, the original R01.2 record): `Build completed successfully (3298 jobs)`, exit 0, ~19 s. `logs/lake-build.log` is overwritten by each runner invocation (usually a cached build).
@@ -48,22 +56,38 @@ Token inventory over `lean/ComposableFuture**` (excluding `.lake`):
 | `axiom` | 0 | — |
 | `opaque` / `unsafe` / `implemented_by` | 0 | — |
 
-## 2a. Reproducing the audit (CF-REV-003)
+## 2a. Reproducing the audit (CF-REV-003, CF-REV-003-R1)
 
 ```
 audit-r01/run-audit.sh        # from anywhere inside the repo; ~5 s warm, longer on a cold Mathlib build
+audit-r01/test_validate.sh    # validator regression tests only (no Lean needed)
 ```
 
-The runner exits 0 only if every check passes, and non-zero otherwise. It records date, **commit SHA**, tree cleanliness and tool versions in `logs/run-summary.txt`. Checks:
-1. Toolchain pin `v4.30.0-rc1` and Mathlib rev `0c154d67…` match.
-2. `lake build` exits 0. Exactly one real `sorry` token in the exported sources (comment-stripped scan), at `Equivalence.lean:230`. A source scan is used because Lake does not replay the `sorry` warning on cached builds.
-3. No `sorry`, `admit` or `axiom` in `lean/Audit/*.lean`.
-4. `Audit/CFR01.lean` compiles without errors; none of its 24 results depends on `sorryAx`; the result count matches.
-5. `Audit/Axioms.lean`: `sorryAx` appears for `parTensor_comm_iso` only; otherwise only `propext`, `Classical.choice`, `Quot.sound`.
-6. `Audit/ProofTerm.lean`: `seqBind_assoc` uses `List.append_assoc`.
-7. `Audit/PaperNames.lean` fails **as expected**: exactly the 11 paper tags are unknown identifiers, in order, and no other error.
+The runner exits 0 only if every check passes. It records date, **commit SHA**, the `lean/` tree hash, tree cleanliness (over `lean/`, the audit tooling, expected outputs and fixtures), tool versions, and sha256 of the tooling and expected outputs in `logs/run-summary.txt`. Steps:
+1. **Validator self-test:** `test_validate.sh` must pass (`logs/regression-tests.log`).
+2. Toolchain pin `v4.30.0-rc1` and Mathlib rev `0c154d67…` match.
+3. `lake build` (exit code recorded; validated in step 6).
+4. Comment-stripped source scans: exactly one real `sorry` in the exported sources, at `Equivalence.lean:230`. A source scan is used because Lake does not replay the warning on cached builds. No `sorry`, `admit` or `axiom` in `lean/Audit/*.lean`.
+5. The four audit modules run in parallel; each log ends with its recorded `exit=<code>`.
+6. `validate_logs.py` checks every log against the pinned outputs in `audit-r01/expected/` (`logs/validation.log`):
+   - **Build:** exit 0 and "Build completed successfully".
+   - **CFR01:** exit 0; no line other than axiom reports; **exactly 24 results** with the expected names; per-result axiom sets equal `expected/cfr01.expected` exactly; no `sorryAx` or non-standard axiom.
+   - **Axioms:** exit 0; same line discipline; **exactly 31 declarations** equal to `expected/axioms.expected`; `sorryAx` exactly in `parTensor_comm_iso`; otherwise only `propext`, `Classical.choice`, `Quot.sound`.
+   - **ProofTerm:** exit 0; no error or warning diagnostics; prints `ComposableFuture.seqBind_assoc`, whose term uses `List.append_assoc`.
+   - **PaperNames:** **exit 1 exactly** (expected failure); diagnostics equal the 11 lines of `expected/papernames.expected` exactly.
 
-The four audit modules run in parallel after the library build. **Negative tests (performed 2026-12-22):** appending a `sorry` theorem to `CFR01.lean` and an extra unresolved name to `PaperNames.lean` made the runner FAIL on checks 3, 4 and 7. Restoring them returned ALL CHECKS PASSED, exit 0. Prerequisite: `elan` installed and Mathlib fetched (`lake exe cache get` or `lake update`, per the repo instructions). A hosted CI workflow is not included; it may be proposed separately.
+**Regression tests** (`test_validate.sh`, 21 cases, all behaving as expected): the known-good fixtures (`tests/fixtures-good/`) pass. The validator rejects each of the following mutations:
+- the three required by CF-REV-003-R1: successful proof-term output followed by `exit=1`; the expected PaperNames diagnostics followed by `exit=137`; a missing axiom-audit declaration;
+- missing, extra or nonstandard-axiom declarations;
+- `sorryAx` spreading to another declaration;
+- CFR01 missing result, `sorryAx` dependency, non-standard axiom, error line with exit 0, and exit 1;
+- ProofTerm error diagnostic with exit 0, and a term lacking `List.append_assoc`;
+- PaperNames exit 0, extra diagnostic, and missing diagnostic;
+- a missing exit line, build exit 1, and a missing log file.
+
+**End-to-end negative test** (real Lean, 2026-12-22): appending a `sorry` theorem to `CFR01.lean` made the runner fail on the source scan and on five validator checks. After restoring the file it passed. Prerequisite: `elan` installed and Mathlib fetched (`lake exe cache get` or `lake update`). A hosted CI workflow is not included; it may be proposed separately.
+
+**Clean-snapshot provenance:** see `logs/run-summary.txt` and §1a.
 
 ## 3. Axiom audit and qualified-name check (R01.3)
 
@@ -256,7 +280,7 @@ Related stale in-code comment (exported module; not touched): `Indexed.lean`, bl
 ## Appendix D — Files
 
 - `lean/Audit/CFR01.lean`: counterexample and witness module (24 results, 0 sorry)
-- `audit-r01/run-audit.sh`: reproducible runner (§2a) · `logs/run-summary.txt`: last run with tested SHA
+- `audit-r01/run-audit.sh`: reproducible runner (§2a) · `audit-r01/validate_logs.py`: log validator · `audit-r01/test_validate.sh` + `audit-r01/tests/fixtures-good/`: regression tests · `audit-r01/expected/`: pinned expected outputs · `logs/run-summary.txt`: last run with tested SHA
 - `lean/Audit/Axioms.lean`: axiom audit · `lean/Audit/PaperNames.lean`: name check (errors expected) · `lean/Audit/ProofTerm.lean`
 - `audit-r01/logs/`: `lake-build.log`, `cfr01.log`, `axioms.log`, `papernames.log`, `proofterm.log`
 
@@ -267,4 +291,5 @@ Not done: DOI byte comparison, prior-art comparison, human specialist review, an
 | Version | Change |
 |---|---|
 | 1.0 | Initial package (commit `10eb965`) |
+| 1.2 | CF-REV-003-R1: log validation moved to `validate_logs.py` with pinned expected outputs (exact 24 CFR01 results and 31 axiom-audit declarations with exact axiom sets, CFR01 unexpected-axiom rejection, ProofTerm exit 0 with no diagnostics, PaperNames exit 1 with exact diagnostics); `test_validate.sh` with 21 regression cases; runner records tooling hashes; audit re-run from a clean committed snapshot (§1a). No scientific finding changed. |
 | 1.1 | CF-REV-001: A04e marked unverified; "cannot be completed" / "permanent" assertions removed; "not currently fully proved" retained. CF-REV-002: P1/P2/P3 distinction; new A02d (visited-state loss); A02b renamed and scoped to the current model. CF-REV-003: `run-audit.sh` + §2a, with negative tests. CF-REV-004: B2 constructibility qualified by the edge relation. CF-REV-005: A05 consequence scoped to the grading. CF-REV-006: TODO ACT track note corrected. CF-REV-007: execution vs publication clarified. Researcher gate decision recorded (§6). |

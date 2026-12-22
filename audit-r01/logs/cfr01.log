@@ -22,4 +22,6 @@
 'CFR01.A07a_parTensor_path_nil' does not depend on any axioms
 'CFR01.A07b_parTensor_history_blind' depends on axioms: [propext, Quot.sound]
 'CFR01.A08a_closure_shape_trivial' does not depend on any axioms
+Audit/CFR01.lean:277:8: warning: declaration uses `sorry`
+'CFR01_mut' depends on axioms: [sorryAx]
 exit=0

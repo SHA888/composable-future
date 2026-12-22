@@ -1,0 +1,4 @@
+⚠ [3296/3298] Replayed ComposableFuture.Core.Equivalence
+warning: ComposableFuture/Core/Equivalence.lean:212:4: declaration uses `sorry`
+Build completed successfully (3298 jobs).
+exit=0

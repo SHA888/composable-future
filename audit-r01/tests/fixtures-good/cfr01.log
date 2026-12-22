@@ -1,0 +1,25 @@
+'CFR01.A01a_endpoint_only' depends on axioms: [propext, Quot.sound]
+'CFR01.A01b_history_invisible' depends on axioms: [propext]
+'CFR01.A01c_universal_construction' does not depend on any axioms
+'CFR01.A01d_affordanceSet_admits_ill_formed' does not depend on any axioms
+'CFR01.A02a_seam_witness' does not depend on any axioms
+'CFR01.A02b_boundary_unrecoverable' does not depend on any axioms
+'CFR01.A02d_visited_state_lost' depends on axioms: [propext]
+'CFR01.A02c_adr0002_spec_breaks_strict_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CFR01.A03a_fork_wf_iff' depends on axioms: [propext, Quot.sound]
+'CFR01.A03b_merge_wf_iff' depends on axioms: [propext, Quot.sound]
+'CFR01.A03c_witness' depends on axioms: [propext, Quot.sound]
+'CFR01.A03d_parTensor_wf' depends on axioms: [propext, Quot.sound]
+'CFR01.A03e_fork_forgets_right' depends on axioms: [propext]
+'CFR01.A04a_strict_target' depends on axioms: [propext, Quot.sound]
+'CFR01.A04b_relation_characterisation' depends on axioms: [propext, Quot.sound]
+'CFR01.A04c_tgt_not_unique' depends on axioms: [Quot.sound]
+'CFR01.A04d_phi_obligation_strength' depends on axioms: [propext]
+'CFR01.A05a_grading_trivial' does not depend on any axioms
+'CFR01.A05b_named_classes_collapse' does not depend on any axioms
+'CFR01.A05c_index_phantom' does not depend on any axioms
+'CFR01.A05d_indexed_affordance_endpoint_only' depends on axioms: [propext]
+'CFR01.A07a_parTensor_path_nil' does not depend on any axioms
+'CFR01.A07b_parTensor_history_blind' depends on axioms: [propext, Quot.sound]
+'CFR01.A08a_closure_shape_trivial' does not depend on any axioms
+exit=0

@@ -1,0 +1,23 @@
+CF-R01 audit run
+date_utc:   2026-12-22T00:16:18Z
+commit:     99bb07da07f31b01783864a92b7616f8bbc4bbb0
+lean_tree:  67b0883a5c4fc96a825c2b621f32d5bcc0c831ac
+tree:       clean (lean/, audit tooling, expected outputs, fixtures)
+lean:       Lean (version 4.30.0-rc1, x86_64-unknown-linux-gnu, commit 714601baf118066cbf3f282361339c6d06665b2a, Release)
+lake:       Lake version 5.0.0-src+714601b (Lean version 4.30.0-rc1)
+tooling sha256:
+  a23cdf6b022f7af80a182e047e6b9d630f14b245fe28b4beca715a22d365c0c4  run-audit.sh
+  8c687119d6aee82886e6772c53e59b1db334d5e5adf691134b20f71567543137  validate_logs.py
+  6490f97209ea023a0036046acb05314e8157821d7772a8fff5b7d55344d9ab3c  test_validate.sh
+  12fde79ad26b58b6e8e8dccaab6fae56649d76531f66dd4428a874c361c1e4e3  expected/axioms.expected
+  49259d623ed56edd31e749e6492a90bfe69701607f34931d7ee419209271e208  expected/cfr01.expected
+  ace24acf7b854df723c76eecae1e2e16e1d586444a5e9c4855500ca85bb94c31  expected/papernames.expected
+---
+PASS  validator regression tests (21 cases)
+PASS  toolchain pin leanprover/lean4:v4.30.0-rc1
+PASS  mathlib pin 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7
+PASS  exactly one real sorry in exported sources (Equivalence.lean:230, parTensor_comm_iso.phi)
+PASS  no sorry/admit/axiom in lean/Audit sources
+PASS  log validation (21 checks; see logs/validation.log)
+---
+RESULT: ALL CHECKS PASSED

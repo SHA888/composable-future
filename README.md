@@ -145,7 +145,8 @@ documented Phase-4 `sorry` — same univalence limitation as
 Paper 1 (current)    Foundational algebra
   4-tuple F=(S₀,τ,S₁,Φ), four operators, identity/closure/associativity
   Kleisli probabilistic extension
-  Venue: LMCS (primary), ACT 2027 (conference)
+  Venue: ACT 2027 (conference; pending pre-submission validation gate CF-R01)
+         LMCS — ON HOLD (requires CoRR/arXiv cs.LO preprint; endorsement unavailable)
   Zenodo concept (latest): doi.org/10.5281/zenodo.19433810 — currently v0.2 (…20250638)
 
 Paper 2 (planned)    Enriched Composable Future
@@ -214,8 +215,10 @@ Zenodo preprint v0.1           ← doi.org/10.5281/zenodo.19433811 (superseded)
 Zenodo preprint v0.2 (live)    ← doi.org/10.5281/zenodo.20250638 · concept: …19433810
          ↓
 ACT 2027 conference            ← positioning paper, right community, seeds journal citation
-         ↓
-LMCS submission                ← Logical Methods in Computer Science (diamond open access)
+         ↓                       (abstract 14 Mar 2027, full 21 Mar 2027 AoE; after CF-R01 gate)
+LMCS submission — ON HOLD      ← Logical Methods in Computer Science (diamond open access);
+                                  requires a CoRR/arXiv cs.LO preprint — resumes only if
+                                  arXiv endorsement is obtained (see docs/constraints.md §4)
          ↓
 Paper 2 (TAC/JPAA)             ← enriched CF; cites Paper 1
          ↓

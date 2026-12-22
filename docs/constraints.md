@@ -4,6 +4,7 @@
 > boundaries, team expertise, license compatibility, deployment targets,
 > sustainability of OSS dependencies."
 > Last reviewed: 2026-05-15
+> Amended: 2026-12-22 — §4 publication path only (CF-DEC-005). The full 6-month review (due 2026-11-15) is still outstanding.
 > Policy: review within 6 months of last entry (next: 2026-11-15)
 
 ---
@@ -66,7 +67,8 @@ below what the paper states requires a Zenodo v0.2 and a supersession ADR.**
 | Constraint               | Value                             | Rationale                                                                         |
 | ------------------------ | --------------------------------- | --------------------------------------------------------------------------------- |
 | arXiv                    | Not available — no endorser found | arXiv requires math.CT or cs.LO endorsement; endorsement requests declined        |
-| Primary publication path | Zenodo preprint → ACT 2027 → LMCS | Zenodo is the primary citable record; no arXiv dependency                         |
+| Primary publication path | Zenodo preprint → ACT 2027 (LMCS on hold) | Zenodo is the primary citable record. ACT 2027 has no arXiv dependency (verified 2026-12-22). LMCS is **not** arXiv-independent — see next row |
+| LMCS                     | ON HOLD (amended 2026-12-22, CF-DEC-005) | LMCS requires the submission to be on CoRR/arXiv with subject at least cs.LO (lmcs.episciences.org/page/authors-submit, verified 2026-12-22). This conflicts with the arXiv row above. Not removed: resumes only if legitimate endorsement is obtained. Do not add nominal collaborators to obtain endorsement |
 | Paper 2 venue            | TAC or JPAA                       | Lawvere enrichment + Coecke–Fritz–Spekkens is TAC territory                       |
 | Paper 3 venue            | PLOS ONE or systems journal       | Applied, interdisciplinary; operational falsifiability is the primary deliverable |
 | Open access              | Required for all three papers     | Track 2 moat requires public citability                                           |

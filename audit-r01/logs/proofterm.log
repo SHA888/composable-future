@@ -1,0 +1,23 @@
+theorem ComposableFuture.seqBind_assoc : ∀ (F G H : ComposableFuture.ComposableFuture) (h₁ : F.S₁ = G.S₀)
+  (h₂ : G.S₁ = H.S₀),
+  ComposableFuture.seqBind (ComposableFuture.seqBind F G h₁) H h₂ =
+    ComposableFuture.seqBind F (ComposableFuture.seqBind G H h₂) h₁ :=
+fun F G H h₁ h₂ =>
+  of_eq_true
+    (Eq.trans
+      (congrFun'
+        (congrArg Eq
+          (congrFun'
+            (congrFun'
+              (congrArg (ComposableFuture.ComposableFuture.mk F.S₀)
+                (congrFun'
+                  (congrArg (ComposableFuture.Trajectory.mk F.τ.source) (List.append_assoc F.τ.path G.τ.path H.τ.path))
+                  H.τ.target))
+              H.S₁)
+            H.Φ))
+        { S₀ := F.S₀, τ := { source := F.τ.source, path := F.τ.path ++ (G.τ.path ++ H.τ.path), target := H.τ.target },
+          S₁ := H.S₁, Φ := H.Φ })
+      (eq_self
+        { S₀ := F.S₀, τ := { source := F.τ.source, path := F.τ.path ++ (G.τ.path ++ H.τ.path), target := H.τ.target },
+          S₁ := H.S₁, Φ := H.Φ }))
+exit=0

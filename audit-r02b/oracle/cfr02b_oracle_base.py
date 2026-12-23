@@ -1199,7 +1199,7 @@ def validate_explanation(qid, verdict, facts):
             errors.append("%s: %s" % (_show(f), err))
     if errors:
         return _malformed(errors)
-    facts = list(facts)
+    facts = list(dict.fromkeys(_norm_fact(h, f) for f in facts))
     v1 = verdict == m6_verdict(Q["scenario"], h, Q["event"])
     v2 = all(fact_true(h, f, scn) for f in facts)
     v3 = any(p(h, facts) for p in Q["patterns"])

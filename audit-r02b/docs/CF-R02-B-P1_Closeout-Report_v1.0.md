@@ -16,7 +16,7 @@
 | Check | Result |
 |---|---|
 | Base oracle acceptance (original suite) | 706 checks, 0 failures |
-| M6 input-contract regressions | 108 checks, 0 failures |
+| M6 input-contract regressions | 107 checks, 0 failures (Q26 elapsed time printed as a diagnostic, not checked) |
 | Bounded property checks (base) | 42 properties, 0 violations |
 | Enumeration outputs | byte-identical to P1 after every correction |
 | Restricted materials' own checks | pass (not disclosed) |
@@ -37,7 +37,7 @@
 - **P1-R2:**
   - empty event sets are accepted by the M6 validator, following the fact semantics (REV-001-R1);
   - CF-R02-A source entries removed from the CF-R02-B base manifest (REV-004-R1). CF-R02-A artifacts and history are unchanged.
-- **Public PR #3 review:** PX.Types compiled before PX.Spec in the documented commands; GA constructor-pattern rule applied consistently in the illustrative counting examples (totals recalculated, rule text unchanged); recorded LTS-S3/CF-S3 durations restored in the calibration report; R1-only timing boundary clarified; bounded exception-safe validator diagnostics and a linear-time Q26 pattern check, with 15 regression checks.
+- **Public PR #3 review:** PX.Types compiled before PX.Spec in the documented commands; GA constructor-pattern rule applied consistently in the illustrative counting examples (totals recalculated, rule text unchanged); recorded LTS-S3/CF-S3 durations restored in the calibration report; R1-only timing boundary clarified; bounded exception-safe validator diagnostics, a linear-time Q26 pattern check and de-duplication of normalized facts before pattern matching, with 14 regression checks (elapsed time is a diagnostic only).
 
 ## 4. Commitment to restricted materials
 

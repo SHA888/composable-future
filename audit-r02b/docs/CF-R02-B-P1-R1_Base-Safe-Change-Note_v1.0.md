@@ -41,7 +41,7 @@
 | Suite | Checks | Failures |
 |---|---|---|
 | `acceptance_base.py` (original, unchanged) | 706 | 0 |
-| `acceptance_m6_inputs.py` (new; 93 since P1-R2; 108 after the PR #3 review) | 88 → 93 → 108 | 0 |
+| `acceptance_m6_inputs.py` (new; 93 since P1-R2; 107 after the PR #3 review) | 88 → 93 → 107 | 0 |
 | Base O6 bounded properties (`run_base.py`) | 42 | 0 violations |
 
 `logs/acceptance_m6_inputs_vs_original_oracle.log` records the new suite run against the 9dc1ddf oracle. It aborts on the first defect, because the original returns no `status` field and accepts `CNT(submitP2, True)`.
@@ -83,7 +83,7 @@
 ```
 cd audit-r02b/oracle
 python3 -I -B acceptance_base.py          # 706 checks, 0 failures
-python3 -I -B acceptance_m6_inputs.py     # 108 checks, 0 failures
+python3 -I -B acceptance_m6_inputs.py     # 107 checks, 0 failures
 python3 -I -B run_base.py && git diff --exit-code out/   # outputs byte-identical
 cd ../../lean
 lake env lean -o .lake/build/lib/lean/Research/R02B/PX/Types.olean Research/R02B/PX/Types.lean

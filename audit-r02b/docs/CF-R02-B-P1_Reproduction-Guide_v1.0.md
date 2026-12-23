@@ -27,7 +27,7 @@ B=.lake/build/lib/lean/Research/R02B; mkdir -p $B/PX
 lake env lean -o $B/Harness.olean        Research/R02B/Harness.lean
 lake env lean -o $B/Scenarios.olean      Research/R02B/Scenarios.lean
 lake env lean -o $B/BaseStatements.olean Research/R02B/BaseStatements.lean
-for m in Spec LTS CF; do lake env lean -o $B/PX/$m.olean Research/R02B/PX/$m.lean; done
+for m in Types Spec LTS CF; do lake env lean -o $B/PX/$m.olean Research/R02B/PX/$m.lean; done
 for f in Research/R02B/PX/Proofs/*.lean; do lake env lean "$f"; done
 ```
 

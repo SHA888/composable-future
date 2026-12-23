@@ -28,8 +28,8 @@
 | CF-S1 | R-CF | `CFR02B.Obligation CFR02B.PX.CF.R CFR02B.PX.S1` | PROVED | 0.25 | 1 | none | `[propext, Quot.sound]` |
 | CF-S2 | R-CF | `CFR02B.Obligation CFR02B.PX.CF.R CFR02B.PX.S2` | PROVED | 0.27 | 1 | none | `[propext, Quot.sound]` |
 | LTS-S2 | R-LTS | `CFR02B.Obligation CFR02B.PX.LTS.R CFR02B.PX.S2` | PROVED | 0.18 | 1 | none | `[propext]` |
-| LTS-S3 | R-LTS | `CFR02B.Obligation CFR02B.PX.LTS.R CFR02B.PX.S3` | PROVED | 0.18 | 1 | none | `[propext]` |
-| CF-S3 | R-CF | `CFR02B.Obligation CFR02B.PX.CF.R CFR02B.PX.S3` | PROVED | 0.25 | 1 | none | `[propext]` |
+| LTS-S3 | R-LTS | `CFR02B.Obligation CFR02B.PX.LTS.R CFR02B.PX.S3` | PROVED | 0.25 | 1 | none | `[propext]` |
+| CF-S3 | R-CF | `CFR02B.Obligation CFR02B.PX.CF.R CFR02B.PX.S3` | PROVED | 0.18 | 1 | none | `[propext]` |
 
 - **Outcome:** all six were PROVED, so the calibration is **complete**. No attempt failed, and nothing was discarded.
 - **Auxiliary lemmas:**
@@ -38,7 +38,7 @@
 
 ## 3. Projection (design §13.3, RD-14)
 
-- **Inputs:** the six times in minutes were 0.33, 0.25, 0.27, 0.18, 0.18 and 0.25, so the median is **t = 0.25 min** (mean 0.243, maximum 0.33).
+- **Inputs:** the six times in minutes were 0.33, 0.25, 0.27, 0.18, 0.25 and 0.18, so the median is **t = 0.25 min** (mean 0.243, maximum 0.33).
 - **Projection:** `projected_base_proof_hours = 84 × t × 1.5 / 60` = **0.525 h**.
 - **Allocation:** 22 h.
 - **Result under the ratified rule:** 0.525 ≤ 22, which gives **provisional feasibility**, subject to the other G1 criteria.
@@ -59,16 +59,16 @@ The projection satisfies the ratified trigger. **Its evidential weight is noneth
 - The P4a budget, caps and exhaustion rules (§13.3–13.5) remain the binding safeguards.
 - The reviewer may wish to consider whether the PX trigger is informative at all, given this outcome. **No budget, corpus, proof-rule or threshold change is made or proposed here.**
 
-**No comparative reading.** The R-LTS times (0.33, 0.18, 0.18) and R-CF times (0.25, 0.27, 0.25) are within seconds of each other. They carry **no** comparative meaning and must not be reported as such.
+**No comparative reading.** The R-LTS times (0.33, 0.18, 0.25) and R-CF times (0.25, 0.27, 0.18) are within seconds of each other. They carry **no** comparative meaning and must not be reported as such.
 
 ## 5. Reproduction
 
 ```
 cd lean
+mkdir -p .lake/build/lib/lean/Research/R02B/PX
 lake env lean -o .lake/build/lib/lean/Research/R02B/Harness.olean Research/R02B/Harness.lean
 lake env lean -o .lake/build/lib/lean/Research/R02B/Scenarios.olean Research/R02B/Scenarios.lean
 lake env lean -o .lake/build/lib/lean/Research/R02B/BaseStatements.olean Research/R02B/BaseStatements.lean
-mkdir -p .lake/build/lib/lean/Research/R02B/PX
-for m in Spec LTS CF; do lake env lean -o .lake/build/lib/lean/Research/R02B/PX/$m.olean Research/R02B/PX/$m.lean; done
+for m in Types Spec LTS CF; do lake env lean -o .lake/build/lib/lean/Research/R02B/PX/$m.olean Research/R02B/PX/$m.lean; done
 for f in Research/R02B/PX/Proofs/*.lean; do lake env lean "$f"; done
 ```

@@ -792,6 +792,17 @@ FACT_ARITY = {"OCC": (3,), "ABS": (2, 4), "CNT": (3, 5), "LAST": (3,), "FIRST": 
 EVENT_SET_TYPES = (set, frozenset, list, tuple)
 
 
+def _show(x, limit=80):
+    """Bounded, exception-safe rendering of a rejected value for diagnostics."""
+    try:
+        if isinstance(x, int) and not isinstance(x, bool) and x.bit_length() > 256:
+            return "<int of %d bits>" % x.bit_length()
+        r = repr(x)
+    except Exception:
+        return "<unrepresentable %s>" % type(x).__name__
+    return r if len(r) <= limit else r[:limit] + "..."
+
+
 def _nat(x):
     return isinstance(x, int) and not isinstance(x, bool) and x >= 0
 
@@ -803,15 +814,15 @@ def fact_error(fact, scenario=None):
         return "fact must be a non-empty tuple"
     k = fact[0]
     if not isinstance(k, str) or k not in FACT_ARITY:
-        return "unknown fact constructor %r" % (k,)
+        return "unknown fact constructor %s" % _show(k)
     if len(fact) not in FACT_ARITY[k]:
         return "%s takes %s fields, got %d" % (k, " or ".join(map(str, FACT_ARITY[k])), len(fact))
 
     def ev_err(e):
         if not isinstance(e, str):
-            return "event %r is not a str" % (e,)
+            return "event %s is not a str" % _show(e)
         if scenario is not None and e not in scenario.events:
-            return "event %r not in the %s alphabet" % (e, scenario.name)
+            return "event %s not in the %s alphabet" % (_show(e), scenario.name)
         return None
 
     def set_err(S):
@@ -824,11 +835,11 @@ def fact_error(fact, scenario=None):
         return None
 
     def nat_err(x, what):
-        return None if _nat(x) else "%s %r must be a non-negative int" % (what, x)
+        return None if _nat(x) else "%s %s must be a non-negative int" % (what, _show(x))
 
     def range_err(a, b):
         return nat_err(a, "range start") or nat_err(b, "range end") or (
-            None if a <= b else "range start %r exceeds end %r" % (a, b))
+            None if a <= b else "range start %s exceeds end %s" % (_show(a), _show(b)))
 
     if k == "OCC":
         return ev_err(fact[1]) or nat_err(fact[2], "position")
@@ -842,9 +853,9 @@ def fact_error(fact, scenario=None):
     # STATUS
     q = fact[1]
     if not isinstance(q, str):
-        return "status %r is not a str" % (q,)
+        return "status %s is not a str" % _show(q)
     if scenario is not None and q not in scenario.statuses:
-        return "status %r not in the %s status set" % (q, scenario.name)
+        return "status %s not in the %s status set" % (_show(q), scenario.name)
     return None
 
 
@@ -1050,15 +1061,13 @@ def pat_last_cnt_after(S, e, cond, only_i=None):
 def pat_last_occ_occ_ordered(S, e):
     """{LAST(S, i), OCC(e, j), OCC(e, k)} with i < j < k."""
     def f(h, facts):
-        occs = [p for p in _occ(h, facts, e) if _num(p)]
-        for i in _last(h, facts, S):
-            if not _num(i):
-                continue
-            for j in occs:
-                for k in occs:
-                    if i < j < k:
-                        return True
-        return False
+        # Same witness semantics as the triple search over i < j < k, in linear time:
+        # j < k needs two distinct OCC positions, and i < j holds for some such pair
+        # exactly when i is below the second-largest distinct OCC position.
+        occs = sorted({p for p in _occ(h, facts, e) if _num(p)})
+        if len(occs) < 2:
+            return False
+        return any(_num(i) and i < occs[-2] for i in _last(h, facts, S))
     return f
 
 
@@ -1173,13 +1182,13 @@ def validate_explanation(qid, verdict, facts):
     V3: the fact set contains an instance of at least one accepted pattern.
     status is VALID when V1, V2 and V3 all hold, else INVALID."""
     if not isinstance(qid, str) or qid not in M6_PATTERNS:
-        return _malformed(["unknown query id %r" % (qid,)])
+        return _malformed(["unknown query id %s" % _show(qid)])
     Q = M6_PATTERNS[qid]
     h = tuple(Q["history"])
     scn = SCENARIOS[Q["scenario"]]
     errors = []
     if not isinstance(verdict, str) or verdict not in VERDICTS:
-        errors.append("verdict %r must be 'ENABLED' or 'DISABLED'" % (verdict,))
+        errors.append("verdict %s must be 'ENABLED' or 'DISABLED'" % _show(verdict))
     if not isinstance(facts, (set, frozenset, list, tuple)):
         errors.append("fact set must be a set, frozenset, list or tuple, got %s"
                       % type(facts).__name__)
@@ -1187,7 +1196,7 @@ def validate_explanation(qid, verdict, facts):
     for f in facts:
         err = fact_error(f, scn)
         if err:
-            errors.append("%r: %s" % (f, err))
+            errors.append("%s: %s" % (_show(f), err))
     if errors:
         return _malformed(errors)
     facts = list(facts)

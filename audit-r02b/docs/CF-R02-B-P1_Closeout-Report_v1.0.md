@@ -16,7 +16,7 @@
 | Check | Result |
 |---|---|
 | Base oracle acceptance (original suite) | 706 checks, 0 failures |
-| M6 input-contract regressions | 93 checks, 0 failures |
+| M6 input-contract regressions | 108 checks, 0 failures |
 | Bounded property checks (base) | 42 properties, 0 violations |
 | Enumeration outputs | byte-identical to P1 after every correction |
 | Restricted materials' own checks | pass (not disclosed) |
@@ -37,6 +37,7 @@
 - **P1-R2:**
   - empty event sets are accepted by the M6 validator, following the fact semantics (REV-001-R1);
   - CF-R02-A source entries removed from the CF-R02-B base manifest (REV-004-R1). CF-R02-A artifacts and history are unchanged.
+- **Public PR #3 review:** PX.Types compiled before PX.Spec in the documented commands; GA constructor-pattern rule applied consistently in the illustrative counting examples (totals recalculated, rule text unchanged); recorded LTS-S3/CF-S3 durations restored in the calibration report; R1-only timing boundary clarified; bounded exception-safe validator diagnostics and a linear-time Q26 pattern check, with 15 regression checks.
 
 ## 4. Commitment to restricted materials
 
@@ -65,7 +66,7 @@ Some later-phase material is restricted until a pre-registered disclosure gate. 
 
 Every deviation is recorded in the restricted deviation register. The base-relevant ones are:
 - the oracle version string was kept unchanged so that outputs stay byte-identical;
-- three PX end markers were written late, so all PX minutes run from the start marker to the successful compile;
+- in the R1 practice-exposed repeat only, three PX end markers were written late, so the R1 minutes run from the start marker to the successful compile; the original P1 calibration keeps its recorded start-to-end-marker convention (`audit-r02b/px/px_summary.txt`);
 - counting-guide label corrections;
 - two implementation hints were removed from the Base Implementation Brief along with the comparative commentary.
 

@@ -38,6 +38,11 @@ Also shared and excluded: the base oracle and its outputs (`audit-r02b/oracle/`)
 - each non-default result is counted once, at its innermost clause: an equation whose body is itself an `if` or `match` is not counted in addition to its branches, so nested Lean syntax never causes double counting (as in the G.5 examples, where `step c borrow := if … then some … ` counts TR 1);
 - the category definitions (G.3), equal weighting and all other rules are unchanged.
 
+**Constructor patterns versus variable bindings (application note for G.4 rule 4; the rule text is unchanged).** G.4 rule 4 counts each non-wildcard constructor pattern in a match discriminant position as 1 GA. An argument position of a pattern-matching equation is such a position. The rule applies identically in every representation style:
+- **counted (1 GA each):** a constructor pattern for a status (`Available` in `edge Available borrow`) or for an event (`borrow` in `step c borrow`, `renew` in `hadm t renew` or `explain c renew`), including each constructor pattern when one equation matches several arguments;
+- **not counted:** variable bindings (`c`, `t`, `h`, `q`), the wildcard `_`, and the uncounted default catch-all.
+The G.5 worked examples were recalculated on this basis during the public review of the P1 PR (R-LTS 15 → 18, R-CF 12 → 16, R-LTS-H additions 5 → 6). Earlier totals had counted only the source-status pattern. These examples are illustrative only.
+
 ## Label corrections (non-semantic)
 
 v1.0 cited some sections by the wrong label. v1.1 uses: G.4 rule 8 (helper attribution), X3 in G.7 (style rule), X4 in G.8 (double counting), worked examples in G.5. The guide text itself was not changed.
@@ -120,32 +125,33 @@ These encodings are hypothetical illustrations of the rules. They are not measur
 Cfg := { status : Status, renewed : Bool }                                  -- SC 2
 init := ⟨Available, false⟩                                                   -- TR 1
 observe c := c.status                                                       -- OC 1
-step c borrow := if c.status = Available then some ⟨OnLoan, false⟩          -- TR 1, GA 1, UA 2
-step c renew  := if c.status = OnLoan ∧ ¬c.renewed then some {c with renewed := true}  -- TR 1, GA 2, UA 1
-step c return := if c.status = OnLoan then some {c with status := Available}           -- TR 1, GA 1, UA 1
+step c borrow := if c.status = Available then some ⟨OnLoan, false⟩          -- TR 1, GA 2, UA 2
+step c renew  := if c.status = OnLoan ∧ ¬c.renewed then some {c with renewed := true}  -- TR 1, GA 3, UA 1
+step c return := if c.status = OnLoan then some {c with status := Available}           -- TR 1, GA 2, UA 1
 step _ _      := none                                                       -- default, not counted
 ```
-Totals: SC 2, TR 4, GA 4, UA 4, OC 1 → **15 SSU**.
+Totals: SC 2, TR 4, GA 7, UA 4, OC 1 → **18 SSU**. (GA per `step` clause: one for the event pattern `borrow`/`renew`/`return`, plus the guard atoms; `c` is a variable binding and counts 0.)
 
 **PX in R-CF** (framework trace, `observe`, `labels` and `afterLast` counted once in the framework inventory; not shown).
 ```
-edge Available borrow := some OnLoan                         -- TR 1, GA 1, UA 1
-edge OnLoan    renew  := some OnLoan                         -- TR 1, GA 1, UA 1
-edge OnLoan    return := some Available                      -- TR 1, GA 1, UA 1
+edge Available borrow := some OnLoan                         -- TR 1, GA 2, UA 1
+edge OnLoan    renew  := some OnLoan                         -- TR 1, GA 2, UA 1
+edge OnLoan    return := some Available                      -- TR 1, GA 2, UA 1
 edge _ _              := none                                -- default, not counted
 q0 := Available                                              -- TR 1
-hadm t renew := renew ∉ afterLast borrow (labels t)          -- TR 1, GA 1
+hadm t renew := renew ∉ afterLast borrow (labels t)          -- TR 1, GA 2
 hadm _ _     := true                                         -- default, not counted
 ```
-Model-specific totals: SC 0, TR 5, GA 4, UA 3, OC 0 → **12 SSU**, plus the framework share.
+Model-specific totals: SC 0, TR 5, GA 8, UA 3, OC 0 → **16 SSU**, plus the framework share. (GA per `edge` clause: the status pattern and the event pattern; `hadm t renew`: the event pattern `renew` plus the non-membership test; `t` is a variable binding and counts 0.)
 
 **PX history-aware additions (R-LTS-H, model-specific).**
 ```
-explain c renew := if c.base.renewed
+explain c renew :=                                                                              -- GA 1 (event pattern `renew`)
+                   if c.base.renewed
                    then (DISABLED, [OCC(renew, lastIndex renew c.log)])                         -- TR 1, GA 1, UA 1
                    else (ENABLED,  [ABS({renew}, lastIndex borrow c.log + 1, length c.log)])     -- TR 1, UA 1
 ```
-Totals: TR 2, GA 1, UA 2 → 5 SSU, plus framework (`WithLog` wrapper, `events`, `statuses`, `lastIndex`) counted once.
+Totals: TR 2, GA 2, UA 2 → 6 SSU, plus framework (`WithLog` wrapper, `events`, `statuses`, `lastIndex`) counted once.
 
 ### G.7 Proof NCLOC boundary (M5a)
 

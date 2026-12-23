@@ -1,0 +1,17 @@
+# PR #3 corrections 2026-12-23T17:24:02Z
+oracle cfr02b-oracle-1.0 spec d0ea92a07cc96dfc1a974f0bd5bb7b6efe894e8e2ca650c500124e1d8447de83
+W01  K=5 histories=8
+W02  K=5 histories=13
+W03  K=4 histories=7
+W04  K=6 histories=9
+W05  K=8 histories=13
+W06  K=7 histories=408
+W07  K=7 histories=90
+W08  K=5 histories=8
+W09  K=8 histories=78
+W10  K=5 histories=7
+W11  K=7 histories=218
+W12  K=5 histories=8
+NC1  K=7 histories=10
+NC2  K=6 histories=32
+properties checked: 42; violations: 0

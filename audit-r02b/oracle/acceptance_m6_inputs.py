@@ -184,6 +184,52 @@ def main():
             v = exc
         check(v is False, "fact_true(%r) is False (got %r)" % (f, v))
 
+    # 12. PR #3 review: exception-safe, bounded diagnostics for malformed values.
+    big = -(10 ** 5000)  # repr() of this raises ValueError under the default digit limit
+
+    class BadRepr:
+        def __repr__(self):
+            raise RuntimeError("repr fails")
+
+    for label, qid, verdict, facts in [
+            ("huge negative OCC position", "Q09", "ENABLED", [("OCC", "submitP2", big)]),
+            ("huge negative CNT count", "Q09", "ENABLED", [("CNT", "submitP2", big)]),
+            ("huge range start > end", "Q02", "DISABLED", [("ABS", ["approveM"], 10 ** 5000, 0)]),
+            ("huge int as constructor", "Q09", "ENABLED", [(big, 1)]),
+            ("huge int as event", "Q09", "ENABLED", [("OCC", big, 0)]),
+            ("huge int as status", "Q03", "DISABLED", [("STATUS", big)]),
+            ("huge int as query id", big, "ENABLED", []),
+            ("huge int as verdict", "Q09", big, []),
+            ("unrepresentable constructor", "Q09", "ENABLED", [(BadRepr(), 1)]),
+            ("unrepresentable verdict", "Q09", BadRepr(), [])]:
+        r = run(qid, verdict, facts)
+        check(r["status"] == "MALFORMED" and all(len(x) <= 300 for x in r["errors"]),
+              "%s -> MALFORMED with bounded errors (got status %s)" % (label, r["status"]))
+    status("Q09", "ENABLED", [("OCC", "submitP2", 10 ** 5000)], "INVALID",
+           "huge non-negative position is well formed but false", V2=False)
+
+    # 13. PR #3 review: Q26 ordered-OCC pattern without the cubic search; same semantics.
+    import itertools
+    import time
+    pat = O.M6_PATTERNS["Q26"]["patterns"][1]
+    h26 = O.M6_PATTERNS["Q26"]["history"]
+
+    def reference(facts):  # the original triple search, kept here as the oracle for this test
+        occs = [p for p in O._occ(h26, facts, "tick") if O._num(p)]
+        return any(O._num(i) and i < j < k for i in O._last(h26, facts, {"approve"})
+                   for j in occs for k in occs)
+    pool = [("LAST", A("approve"), i) for i in range(4)] + [("OCC", "tick", j) for j in range(4)]
+    agree = all(pat(h26, list(c)) == reference(list(c))
+                for n in range(5) for c in itertools.combinations(pool, n))
+    check(agree, "Q26 ordered pattern equals the triple search on all subsets of 8 facts (<=4)")
+    many = [("LAST", A("approve"), 1)] * 1000 + [("OCC", "tick", 2)] * 1000
+    t0 = time.perf_counter()
+    status("Q26", "DISABLED", many, "INVALID", "Q26 1000+1000 duplicate facts, no witness",
+           V2=True, V3=False)
+    check(time.perf_counter() - t0 < 2.0, "Q26 duplicate-fact case completes in under 2 s")
+    status("Q26", "DISABLED", many + [("OCC", "tick", 3)], "VALID",
+           "Q26 duplicates plus OCC(tick, 3) is a witness")
+
     print("checks: %d  failures: %d" % (CHECKS, len(FAILS)))
     return 1 if FAILS else 0
 

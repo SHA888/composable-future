@@ -1,0 +1,260 @@
+{
+ "oracle_version": "cfr02b-oracle-1.0",
+ "property_count": 42,
+ "results": {
+  "NC1-S1": {
+   "K": 7,
+   "histories_checked": 10,
+   "scenario": "NC1",
+   "violations": []
+  },
+  "NC1-S2": {
+   "K": 7,
+   "histories_checked": 10,
+   "scenario": "NC1",
+   "violations": []
+  },
+  "NC1-S3": {
+   "K": 7,
+   "histories_checked": 10,
+   "scenario": "NC1",
+   "violations": []
+  },
+  "NC2-S1": {
+   "K": 6,
+   "histories_checked": 32,
+   "scenario": "NC2",
+   "violations": []
+  },
+  "NC2-S2": {
+   "K": 6,
+   "histories_checked": 32,
+   "scenario": "NC2",
+   "violations": []
+  },
+  "NC2-S3": {
+   "K": 6,
+   "histories_checked": 32,
+   "scenario": "NC2",
+   "violations": []
+  },
+  "W01-S1": {
+   "K": 5,
+   "histories_checked": 8,
+   "scenario": "W01",
+   "violations": []
+  },
+  "W01-S2": {
+   "K": 5,
+   "histories_checked": 8,
+   "scenario": "W01",
+   "violations": []
+  },
+  "W01-S3": {
+   "K": 5,
+   "histories_checked": 8,
+   "scenario": "W01",
+   "violations": []
+  },
+  "W02-S1": {
+   "K": 5,
+   "histories_checked": 13,
+   "scenario": "W02",
+   "violations": []
+  },
+  "W02-S2": {
+   "K": 5,
+   "histories_checked": 13,
+   "scenario": "W02",
+   "violations": []
+  },
+  "W02-S3": {
+   "K": 5,
+   "histories_checked": 13,
+   "scenario": "W02",
+   "violations": []
+  },
+  "W03-S1": {
+   "K": 4,
+   "histories_checked": 7,
+   "scenario": "W03",
+   "violations": []
+  },
+  "W03-S2": {
+   "K": 4,
+   "histories_checked": 7,
+   "scenario": "W03",
+   "violations": []
+  },
+  "W03-S3": {
+   "K": 4,
+   "histories_checked": 7,
+   "scenario": "W03",
+   "violations": []
+  },
+  "W04-S1": {
+   "K": 6,
+   "histories_checked": 9,
+   "scenario": "W04",
+   "violations": []
+  },
+  "W04-S2": {
+   "K": 6,
+   "histories_checked": 9,
+   "scenario": "W04",
+   "violations": []
+  },
+  "W04-S3": {
+   "K": 6,
+   "histories_checked": 9,
+   "scenario": "W04",
+   "violations": []
+  },
+  "W05-S1": {
+   "K": 8,
+   "histories_checked": 13,
+   "scenario": "W05",
+   "violations": []
+  },
+  "W05-S2": {
+   "K": 8,
+   "histories_checked": 13,
+   "scenario": "W05",
+   "violations": []
+  },
+  "W05-S3": {
+   "K": 8,
+   "histories_checked": 13,
+   "scenario": "W05",
+   "violations": []
+  },
+  "W06-S1": {
+   "K": 7,
+   "histories_checked": 408,
+   "scenario": "W06",
+   "violations": []
+  },
+  "W06-S2": {
+   "K": 7,
+   "histories_checked": 408,
+   "scenario": "W06",
+   "violations": []
+  },
+  "W06-S3": {
+   "K": 7,
+   "histories_checked": 408,
+   "scenario": "W06",
+   "violations": []
+  },
+  "W07-S1": {
+   "K": 7,
+   "histories_checked": 90,
+   "scenario": "W07",
+   "violations": []
+  },
+  "W07-S2": {
+   "K": 7,
+   "histories_checked": 90,
+   "scenario": "W07",
+   "violations": []
+  },
+  "W07-S3": {
+   "K": 7,
+   "histories_checked": 90,
+   "scenario": "W07",
+   "violations": []
+  },
+  "W08-S1": {
+   "K": 5,
+   "histories_checked": 8,
+   "scenario": "W08",
+   "violations": []
+  },
+  "W08-S2": {
+   "K": 5,
+   "histories_checked": 8,
+   "scenario": "W08",
+   "violations": []
+  },
+  "W08-S3": {
+   "K": 5,
+   "histories_checked": 8,
+   "scenario": "W08",
+   "violations": []
+  },
+  "W09-S1": {
+   "K": 8,
+   "histories_checked": 78,
+   "scenario": "W09",
+   "violations": []
+  },
+  "W09-S2": {
+   "K": 8,
+   "histories_checked": 78,
+   "scenario": "W09",
+   "violations": []
+  },
+  "W09-S3": {
+   "K": 8,
+   "histories_checked": 78,
+   "scenario": "W09",
+   "violations": []
+  },
+  "W10-S1": {
+   "K": 5,
+   "histories_checked": 7,
+   "scenario": "W10",
+   "violations": []
+  },
+  "W10-S2": {
+   "K": 5,
+   "histories_checked": 7,
+   "scenario": "W10",
+   "violations": []
+  },
+  "W10-S3": {
+   "K": 5,
+   "histories_checked": 7,
+   "scenario": "W10",
+   "violations": []
+  },
+  "W11-S1": {
+   "K": 7,
+   "histories_checked": 218,
+   "scenario": "W11",
+   "violations": []
+  },
+  "W11-S2": {
+   "K": 7,
+   "histories_checked": 218,
+   "scenario": "W11",
+   "violations": []
+  },
+  "W11-S3": {
+   "K": 7,
+   "histories_checked": 218,
+   "scenario": "W11",
+   "violations": []
+  },
+  "W12-S1": {
+   "K": 5,
+   "histories_checked": 8,
+   "scenario": "W12",
+   "violations": []
+  },
+  "W12-S2": {
+   "K": 5,
+   "histories_checked": 8,
+   "scenario": "W12",
+   "violations": []
+  },
+  "W12-S3": {
+   "K": 5,
+   "histories_checked": 8,
+   "scenario": "W12",
+   "violations": []
+  }
+ },
+ "spec_sha256": "d0ea92a07cc96dfc1a974f0bd5bb7b6efe894e8e2ca650c500124e1d8447de83",
+ "total_violations": 0
+}

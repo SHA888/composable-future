@@ -1,0 +1,6 @@
+# CF-R02-B-P1-R1 base inventory scans (2026-12-23T16:15:42Z). Sealed-term list SHA-256 14cc34aa…0a5d (list itself is restricted).
+# Directional-prediction patterns as in the BIB generator. Reviewed hits: BIB line 970 is the metric-direction row of a frozen metric definition; counting guide line 116 is a disclaimer. Neither is a prediction.
+# A zero-hit term scan does not establish perfect information isolation.
+DIRECTIONAL audit-r02b/docs/CF-R02-B-P1_Base-Implementation-Brief_v1.1.md 970 (?i)\b(better|worse|cheaper|costlier)\b | Direction | Lower is better |
+DIRECTIONAL audit-r02b/docs/CF-R02-B-P1_Counting-Guide_v1.1.md 116 (?i)\bpredict These encodings are hypothetical illustrations of the rules. They are not measurements or predictions, and not templates that implementation
+files scanned: 88 (excluding this log) sealed-term hits: 0 directional hits: 2

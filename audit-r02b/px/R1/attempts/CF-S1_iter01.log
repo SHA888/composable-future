@@ -1,0 +1,19 @@
+Research/R02B/PX/Proofs/CF_S1.lean:41:13: error: Tactic `cases` failed with a nested error:
+Dependent elimination failed: Failed to solve equation
+  true = renewFreeRev (labels c).reverse
+at case `Eq.refl`
+Research/R02B/PX/Proofs/CF_S1.lean:40:23: warning: This simp argument is unused:
+  Bool.and_eq_true
+
+Hint: Omit it from the simp argument list.
+  simp only [hadm, B̵o̵o̵l̵.̵a̵n̵d̵_̵e̵q̵_̵t̵r̵u̵e̵,̵ ̵decide_eq_true_eq] at hh
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Research/R02B/PX/Proofs/CF_S1.lean:40:41: warning: This simp argument is unused:
+  decide_eq_true_eq
+
+Hint: Omit it from the simp argument list.
+  simp only [hadm, Bool.and_eq_true,̵ ̵d̵e̵c̵i̵d̵e̵_̵e̵q̵_̵t̵r̵u̵e̵_̵e̵q̵] at hh
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'CFR02B.PX.CF.px_S1' depends on axioms: [propext, sorryAx, Quot.sound]

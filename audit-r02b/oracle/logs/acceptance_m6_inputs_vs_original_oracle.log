@@ -1,0 +1,13 @@
+# R1 regressions run against ORIGINAL oracle at 9dc1ddf (expected to fail)
+Traceback (most recent call last):
+  File "<scratch>/origrun/acceptance_m6_inputs.py", line 183, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "<scratch>/origrun/acceptance_m6_inputs.py", line 49, in main
+    malformed("Q09", "ENABLED", {("CNT", "submitP2", True)}, "D1 CNT count True")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<scratch>/origrun/acceptance_m6_inputs.py", line 36, in malformed
+    check(r["status"] == "MALFORMED" and r["valid"] is False and r["V1"] is None
+          ~^^^^^^^^^^
+KeyError: 'status'
+exit=1

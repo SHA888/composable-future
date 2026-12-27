@@ -1,0 +1,59 @@
+# CF-R02-B-P1 Lean compilation log (2026-12-23T14:01:11Z); toolchain leanprover/lean4:v4.30.0-rc1; mathlib 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7
+## lake env lean -o .lake/build/lib/lean/Research/R02B/Harness.olean Research/R02B/Harness.lean
+'CFR02B.Rep.run_none_append' depends on axioms: [propext, Quot.sound]
+'CFR02B.Rep.run_snoc' depends on axioms: [propext, Quot.sound]
+exit 0
+## lake env lean -o .lake/build/lib/lean/Research/R02B/Scenarios.olean Research/R02B/Scenarios.lean
+exit 0
+## lake env lean -o .lake/build/lib/lean/Research/R02B/BaseStatements.olean Research/R02B/BaseStatements.lean
+'CFR02B.Hist.lastIn_snoc' depends on axioms: [propext, Quot.sound]
+'CFR02B.Hist.afterLast_snoc_ne' depends on axioms: [propext, Quot.sound]
+'CFR02B.Hist.count_snoc' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+## lake env lean -o .lake/build/lib/lean/Research/R02B/PX/Spec.olean Research/R02B/PX/Spec.lean
+exit 0
+## lake env lean -o .lake/build/lib/lean/Research/R02B/PX/LTS.olean Research/R02B/PX/LTS.lean
+exit 0
+## lake env lean -o .lake/build/lib/lean/Research/R02B/PX/CF.olean Research/R02B/PX/CF.lean
+exit 0
+## lake env lean Research/R02B/PX/Proofs/CF_S1.lean
+'CFR02B.PX.CF.px_S1' depends on axioms: [propext, Quot.sound]
+exit 0
+## lake env lean Research/R02B/PX/Proofs/CF_S2.lean
+'CFR02B.PX.CF.px_S2' depends on axioms: [propext, Quot.sound]
+exit 0
+## lake env lean Research/R02B/PX/Proofs/CF_S3.lean
+'CFR02B.PX.CF.px_S3' depends on axioms: [propext]
+exit 0
+## lake env lean Research/R02B/PX/Proofs/LTS_S1.lean
+'CFR02B.PX.LTS.px_S1' depends on axioms: [propext, Quot.sound]
+exit 0
+## lake env lean Research/R02B/PX/Proofs/LTS_S2.lean
+'CFR02B.PX.LTS.px_S2' depends on axioms: [propext]
+exit 0
+## lake env lean Research/R02B/PX/Proofs/LTS_S3.lean
+'CFR02B.PX.LTS.px_S3' depends on axioms: [propext]
+exit 0
+## (re-run after comment wrap 2026-12-23T14:01:41Z) lake env lean -o .lake/build/lib/lean/Research/R02B/BaseStatements.olean Research/R02B/BaseStatements.lean
+'CFR02B.Hist.lastIn_snoc' depends on axioms: [propext, Quot.sound]
+'CFR02B.Hist.afterLast_snoc_ne' depends on axioms: [propext, Quot.sound]
+'CFR02B.Hist.count_snoc' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+## lake env lean Research/R02B/PX/Proofs/CF_S1.lean
+'CFR02B.PX.CF.px_S1' depends on axioms: [propext, Quot.sound]
+exit 0
+## lake env lean Research/R02B/PX/Proofs/CF_S2.lean
+'CFR02B.PX.CF.px_S2' depends on axioms: [propext, Quot.sound]
+exit 0
+## lake env lean Research/R02B/PX/Proofs/CF_S3.lean
+'CFR02B.PX.CF.px_S3' depends on axioms: [propext]
+exit 0
+## lake env lean Research/R02B/PX/Proofs/LTS_S1.lean
+'CFR02B.PX.LTS.px_S1' depends on axioms: [propext, Quot.sound]
+exit 0
+## lake env lean Research/R02B/PX/Proofs/LTS_S2.lean
+'CFR02B.PX.LTS.px_S2' depends on axioms: [propext]
+exit 0
+## lake env lean Research/R02B/PX/Proofs/LTS_S3.lean
+'CFR02B.PX.LTS.px_S3' depends on axioms: [propext]
+exit 0

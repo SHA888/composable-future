@@ -1,0 +1,12 @@
+PRACTICE-EXPOSED CALIBRATION (CF-R02-B-P1-R1, REV-003). Not an independent sample.
+Minutes = start marker to the successful compile-check (see deviation DEV-R1-02).
+obligation,start_utc,end_utc,minutes,iterations,outcome
+LTS-S1,2026-12-23T16:11:15Z,2026-12-23T16:11:22Z,0.12,1,PROVED
+CF-S1,2026-12-23T16:11:25Z,2026-12-23T16:11:38Z,0.22,2,PROVED
+CF-S2,2026-12-23T16:11:42Z,2026-12-23T16:11:43Z,0.02,1,PROVED
+LTS-S2,2026-12-23T16:11:43Z,2026-12-23T16:11:44Z,0.02,1,PROVED
+LTS-S3,2026-12-23T16:11:44Z,2026-12-23T16:11:45Z,0.02,1,PROVED
+CF-S3,2026-12-23T16:11:45Z,2026-12-23T16:11:46Z,0.02,1,PROVED
+median t = 0.020 min; mean = 0.070; max = 0.22; total iterations = 7
+projection at this t (for reference only, not adopted): 84 x t x 1.5 / 60 = 0.042 h
+Binding: original 22 h base-obligation allocation, base NV allocation, 45 min / 15 iteration caps unchanged.

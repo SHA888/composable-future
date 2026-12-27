@@ -1,0 +1,5 @@
+Research.R02B.PX.LTS: Research imports ['Research.R02B.Harness', 'Research.R02B.PX.Types']; external roots ['Mathlib.Data.Set.Defs']; forbidden []
+Research.R02B.PX.CF: Research imports ['Research.R02B.Harness', 'Research.R02B.PX.Types']; external roots ['Mathlib.Data.Set.Defs']; forbidden []
+RESULT: PASS
+Research.R02B.PX.LTS: olean closure Research modules = [Research.R02B.Harness, Research.R02B.PX.Types]; forbidden = []; total modules = 1153
+Research.R02B.PX.CF: olean closure Research modules = [Research.R02B.Harness, Research.R02B.PX.Types]; forbidden = []; total modules = 1153

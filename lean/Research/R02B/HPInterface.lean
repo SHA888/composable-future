@@ -4,8 +4,10 @@ import Research.R02B.Scenarios
 CF-R02-B history-aware interface types (design v1.2.1 §7.1 "history-aware profile"; corpus §7, §8).
 Representation-neutral output types only: the M6 verdict and fact vocabulary (corpus §8.1) and the
 per-scenario QH-c answer types (corpus §7), so that R-LTS-H and R-CF return identical types.
-No logic. Proposed shared infrastructure (P2, flagged for independent G2A review): excluded from
-every measure, like `Scenarios.lean`.
+Type-only: no logic. Shared infrastructure introduced in P2; it carries no exclusion from any
+measure. Its declarations are counted symmetrically for both representations under the frozen
+counting rules, and their attribution is adjudicated before any comparative measurement
+(G2A-REV-002).
 
 Conventions: positions index the history from which a configuration was produced (from 0).
 Ranges are half-open `[a, b)` and always explicit (`ABS(S)` is written `ABS S 0 |h|`).

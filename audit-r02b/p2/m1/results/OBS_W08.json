@@ -79,12 +79,21 @@
    ]
   ]
  },
+ "gate": "DESCRIPTIVE",
+ "gate_reasons": [],
+ "nv_coverage": {
+  "duplicates": [],
+  "frozen": 4,
+  "missing": [],
+  "records": 4,
+  "unexpected": []
+ },
  "nv_histories": 4,
  "nv_not_in_oracle_enumeration": [],
  "oracle_histories": 8,
  "rep": "OBS",
  "scenario": "W08",
- "seconds": 1.6,
+ "seconds": 1.2,
  "status": "OK",
  "violations": {
   "C1": 0,

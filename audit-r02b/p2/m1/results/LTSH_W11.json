@@ -6,12 +6,21 @@
  "dump_errors": [],
  "enabled_vs_run_incoherent": [],
  "examples": {},
+ "gate": "PASS",
+ "gate_reasons": [],
+ "nv_coverage": {
+  "duplicates": [],
+  "frozen": 7,
+  "missing": [],
+  "records": 7,
+  "unexpected": []
+ },
  "nv_histories": 7,
  "nv_not_in_oracle_enumeration": [],
  "oracle_histories": 218,
  "rep": "LTSH",
  "scenario": "W11",
- "seconds": 1.4,
+ "seconds": 1.5,
  "status": "OK",
  "violations": {
   "C1": 0,

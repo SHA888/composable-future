@@ -1,6 +1,6 @@
 # CF-R02-B-P2 — Base Comparative Implementation: Completion Report v1.0
 
-**Status:** P2 implementation complete. Submitted for independent G2A review. G2A NOT YET ACCEPTED.
+**Status:** P2 implementation complete. G2A review of `82fc6d0` returned CONDITIONAL PASS; targeted corrections G2A-REV-001 to -003 applied (§10). Submitted for targeted G2A re-review. G2A NOT YET ACCEPTED.
 **Base:** `main` at `2df01f8f459545e5dd92531dfa2fa7815c16ff52`. **Branch:** `research/cf-r02-b-p2`.
 **Scope:** R-OBS, R-LTS, R-LTS-H and R-CF on all 14 base scenarios (W01–W12, NC1, NC2); Stage C history-aware interfaces; Stage D M1. No M2/M6 scoring, no FR1/P3a/P4a work, no confirmatory proofs, no comparative claims.
 
@@ -15,7 +15,7 @@
 
 ## 2. M1 results (C1–C6 against the frozen oracle, bound K, 600 s timeout)
 
-Source: `audit-r02b/p2/m1/m1_run.log` and `audit-r02b/p2/m1/results/<REP>_<S>.json`. C4 is implied by C3 and the shared lemma `Rep.run_none_append`. "extra" = histories of length ≤ K accepted by the model but not specification-valid (descriptive). NV = the scenario's NV histories from `BaseStatements`, all accepted (C6 = 0) and all inside the oracle enumeration.
+Source: `audit-r02b/p2/m1/m1_run.log` and `audit-r02b/p2/m1/results/<REP>_<S>.json`. The runner exits nonzero on any gate failure (§10); final run: 44 PASS, 12 DESCRIPTIVE (R-OBS W01–W12), 0 FAIL, exit 0. NV coverage equals the frozen G1 NV sets exactly (68 histories; no missing, duplicate or unexpected records) for all 56 pairs. C4 is implied by C3 and the shared lemma `Rep.run_none_append`. "extra" = histories of length ≤ K accepted by the model but not specification-valid (descriptive). NV = the scenario's NV histories from `BaseStatements`, all accepted (C6 = 0) and all inside the oracle enumeration.
 
 **R-LTS, R-LTS-H, R-CF:** 0 violations on all 14 scenarios (C1 = C2 = C3 = C5 = C6 = 0, extra = 0), no enabled-vs-run incoherence, no dump errors. Gate met.
 
@@ -61,7 +61,13 @@ These are measurements of one fixed policy on one corpus. They are not evidence 
 
 - R-LTS-H (`P2/LTSH/<S>.lean`): `R` is the LTS-H framework's `toRep` applied to the unchanged R-LTS machine. The framework step runs the R-LTS core step on `(q, m)` and only then appends to the event and status logs, so guards never read the log. R-LTS models declare no list or array fields (no log). Check: `audit-r02b/p2/checks/check_stageC.py` — 0 findings.
 - R-CF history-aware (`P2/CFHP/<S>.lean`): profiles over the R-CF model's own configuration (rooted path); no module redefines `R` or `step`, so structural-path and full-prefix admissibility semantics are those of the M1-checked R-CF model.
-- Execution smoke test at the initial configuration only (empty history, not a pre-registered query): all 28 profiles run and return `[]` events and `[q0]` statuses (`audit-r02b/p2/checks/hp_smoke.log`). Confirmatory M2/M6 scoring was not performed.
+- Execution smoke test at the initial configuration only. That configuration is the empty history, which the checker asserts is not a pre-registered M2/M6 query. For all 28 profiles:
+  - `events` is exactly `[]`;
+  - `statuses` is exactly `[q0]`, with q0 taken from the oracle's empty-history record;
+  - `queryC` evaluates, and its value is recorded but not judged;
+  - `explain` evaluates for every event, and its verdict matches the oracle's enabled set at the empty history.
+
+  The log is `audit-r02b/p2/checks/hp_smoke.log`. Confirmatory M2/M6 scoring was not performed.
 
 ## 4. Compilation and dependency boundary
 
@@ -72,7 +78,7 @@ These are measurements of one fixed policy on one corpus. They are not evidence 
 
 ## 5. Framework hashes
 
-Recorded before any scenario implementation (Stage A, `audit-r02b/p2/FRAMEWORK_HASHES_stageA.txt`) and before any per-scenario history-aware implementation (Stage C, `FRAMEWORK_HASHES_stageC.txt`). All six are byte-identical at submission; no framework change occurred after recording, so no M1 rerun was required on that account. Final artifact hashes: `audit-r02b/P2_MANIFEST.sha256`.
+Recorded before any scenario implementation (Stage A, `audit-r02b/p2/FRAMEWORK_HASHES_stageA.txt`) and before any per-scenario history-aware implementation (Stage C, `FRAMEWORK_HASHES_stageC.txt`). At original submission all six were byte-identical. Since then, `HPInterface.lean` has had one documentation-only change (G2A-REV-002; its declarations are unchanged). That change is logged with before and after hashes in `audit-r02b/p2/FRAMEWORK_CHANGES.txt`, and all affected checks were rerun. The other five files are unchanged. Final artifact hashes: `audit-r02b/P2_MANIFEST.sha256`.
 
 ## 6. Budget and effort
 
@@ -101,7 +107,7 @@ Session spans run from the batch start to the time the coordinator logged comple
    - CF-W02 ran one `ls` of `P2/CF/` and saw only `Framework.lean`.
    - Several R-CF history-aware sessions learned the R-CF core framework API through `#print`/`#check` rather than reading `CF/Framework.lean`, which the coordinator had omitted from their input list.
 4. **New shared infrastructure written by the coordinator, flagged for G2A:**
-   - `lean/Research/R02B/HPInterface.lean`: verdict and fact types, the `Profile` structure and per-scenario query result types, mirroring the BIB M2/M6 interface.
+   - `lean/Research/R02B/HPInterface.lean`: a type-only, representation-neutral interface (verdict and fact types, the `Profile` structure and per-scenario query result types, mirroring the BIB M2/M6 interface). It is not excluded from any measure. Its declarations must be considered symmetrically under the frozen counting rules, with their attribution adjudicated before any comparative measurement (G2A-REV-002).
    - The M1 tool `P2/M1/Dump.lean` and `audit-r02b/p2/m1/run_m1.py`.
 
    None of these modifies an existing shared module, the oracle or the harness.
@@ -128,3 +134,39 @@ There are no M1 defects. The following session notes concern representation choi
 - **Witness form:** several history-aware witnesses emit extra true facts beyond the minimal pattern.
 
 These are for G2A attention only; P2 does not score them.
+
+## 10. Targeted G2A corrections (after CONDITIONAL PASS of `82fc6d0`)
+
+The scenario implementations, the frameworks other than the `HPInterface` doc comment, the G1 artifacts and the frozen guide and metric definitions are all unchanged.
+
+- **G2A-REV-001 (M1 failure detection).** `audit-r02b/p2/m1/run_m1.py` now assigns every pair a gate result (PASS, DESCRIPTIVE or FAIL) and exits 1 if any pair fails.
+  - **FAIL conditions:**
+    - a mandatory model or dependency source, or the oracle output, is missing;
+    - compilation or execution fails or times out;
+    - the dump reports errors, has malformed or duplicate lines, or `enabled` disagrees with `run`;
+    - NV coverage differs from the frozen G1 NV sets in `acceptance_base.NV`: a record is missing, duplicated or unexpected, or an NV history lies outside the oracle enumeration;
+    - a mandatory correctness clause is violated.
+  - **R-OBS W01–W12:** discrepancies there are DESCRIPTIVE, not failures. Evidence-integrity conditions still apply to those pairs.
+  - **Regression tests:** `audit-r02b/p2/m1/test_run_m1.py` has 29 stdlib tests, all passing (`test_run_m1.log`). They cover:
+    - missing, duplicate, unexpected, substituted or absent NV records;
+    - rejected NV histories, dump errors, malformed, truncated or empty output, and incoherence;
+    - a missing source, compile errors and timeouts, execution errors and timeouts;
+    - a missing oracle file;
+    - nonzero exit status;
+    - R-OBS W versus NC classification.
+- **G2A-REV-002 (shared interface accounting).** The blanket "excluded from every measure" statement was removed from `HPInterface.lean`. The file now records that its declarations count symmetrically under the frozen counting rules, with attribution adjudicated before comparative measurement. The change is logged in `audit-r02b/p2/FRAMEWORK_CHANGES.txt`.
+- **G2A-REV-003 (smoke test).** `audit-r02b/p2/checks/hp_smoke.py` now evaluates `queryC` and checks the exact empty event history and the exact initial status (§3).
+- **Reruns:**
+
+  | Check | Result |
+  |---|---|
+  | Full build | 79 modules, 0 failures or warnings |
+  | Boundary | 0 findings |
+  | Stage C structure | 0 findings |
+  | M1, all 56 pairs | 0 gate failures, exit 0; R-OBS figures identical to §2 |
+  | Smoke test | 28/28 |
+  | G1 manifest | 91/91 |
+  | `acceptance_base.py` | 706/0 |
+  | `acceptance_m6_inputs.py` | 107/0 |
+
+  The P2 manifest was regenerated.

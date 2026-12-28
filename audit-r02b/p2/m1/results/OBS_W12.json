@@ -1,0 +1,147 @@
+{
+ "C4": "implied by C3 and the shared lemma Rep.run_none_append",
+ "K": 5,
+ "accepted_histories_le_K": 485,
+ "accepted_not_spec_valid_le_K": 477,
+ "dump_errors": [],
+ "enabled_vs_run_incoherent": [],
+ "examples": {
+  "C2": [
+   {
+    "enabled": [
+     [
+      "enableTransfers",
+      "linkAccount",
+      "relink",
+      "verifyId"
+     ],
+     [
+      "linkAccount",
+      "verifyId"
+     ]
+    ],
+    "h": [],
+    "obs": [
+     "Setup",
+     "Setup"
+    ]
+   },
+   {
+    "enabled": [
+     [
+      "enableTransfers",
+      "linkAccount",
+      "relink",
+      "verifyId"
+     ],
+     [
+      "linkAccount"
+     ]
+    ],
+    "h": [
+     "verifyId"
+    ],
+    "obs": [
+     "Setup",
+     "Setup"
+    ]
+   },
+   {
+    "enabled": [
+     [
+      "enableTransfers",
+      "linkAccount",
+      "relink",
+      "verifyId"
+     ],
+     [
+      "verifyId"
+     ]
+    ],
+    "h": [
+     "linkAccount"
+    ],
+    "obs": [
+     "Setup",
+     "Setup"
+    ]
+   },
+   {
+    "enabled": [
+     [
+      "enableTransfers",
+      "linkAccount",
+      "relink",
+      "verifyId"
+     ],
+     [
+      "enableTransfers"
+     ]
+    ],
+    "h": [
+     "verifyId",
+     "linkAccount"
+    ],
+    "obs": [
+     "Setup",
+     "Setup"
+    ]
+   },
+   {
+    "enabled": [
+     [
+      "enableTransfers",
+      "linkAccount",
+      "relink",
+      "verifyId"
+     ],
+     [
+      "relink"
+     ]
+    ],
+    "h": [
+     "linkAccount",
+     "verifyId"
+    ],
+    "obs": [
+     "Setup",
+     "Setup"
+    ]
+   }
+  ],
+  "C3": [
+   [
+    "enableTransfers"
+   ],
+   [
+    "relink"
+   ],
+   [
+    "verifyId",
+    "enableTransfers"
+   ],
+   [
+    "verifyId",
+    "relink"
+   ],
+   [
+    "verifyId",
+    "verifyId"
+   ]
+  ]
+ },
+ "nv_histories": 4,
+ "nv_not_in_oracle_enumeration": [],
+ "oracle_histories": 8,
+ "rep": "OBS",
+ "scenario": "W12",
+ "seconds": 3.0,
+ "status": "OK",
+ "violations": {
+  "C1": 0,
+  "C2": 6,
+  "C3": 17,
+  "C5": 0,
+  "C6": 0
+ }
+}

@@ -1,0 +1,5 @@
+CF-W02 session ran one ls of lean/Research/R02B/P2/CF/ (saw only Framework.lean): minor isolation deviation
+Environment: a shell output-compression proxy (rtk hook) shortened some tool outputs in sessions; several sessions re-read inputs in smaller pieces (LTS-W02, LTS-W05, LTS-W11 reported it; LTS-W09 reported lines 28-45 of scen_W09.md partly unreadable). M1 checks the resulting models independently.
+CF-W09 session reported scen_W09.md display cut off after the divergent pair (control pair, expected outputs and K not seen); model built from edges/predicates/HAdm. LTS-W10 reported common.md sections 7.1/7.2 not seen verbatim.
+CFHP-W04 and CFHP-W09 sessions learned the CF core framework API from the CFHP framework file / #check rather than reading CF/Framework.lean (not on their input list).
+CFHP-NC1, CFHP-W11 sessions used #print on CF framework structures (Edge/Path/Model) instead of opening CF/Framework.lean. Several HP sessions (CFHP-W05, LTSH-W05, LTSH-W07, LTSH-NC2) again reported compressed tool output and re-read inputs; LTSH-NC2 did not recover common.md 7.2 verbatim.

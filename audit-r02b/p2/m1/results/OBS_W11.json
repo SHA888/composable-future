@@ -1,0 +1,153 @@
+{
+ "C4": "implied by C3 and the shared lemma Rep.run_none_append",
+ "K": 7,
+ "accepted_histories_le_K": 1596,
+ "accepted_not_spec_valid_le_K": 1378,
+ "dump_errors": [],
+ "enabled_vs_run_incoherent": [],
+ "examples": {
+  "C2": [
+   {
+    "enabled": [
+     [
+      "access",
+      "grant",
+      "override"
+     ],
+     [
+      "grant",
+      "override"
+     ]
+    ],
+    "h": [],
+    "obs": [
+     "Normal",
+     "Normal"
+    ]
+   },
+   {
+    "enabled": [
+     [
+      "access",
+      "grant",
+      "override"
+     ],
+     [
+      "access",
+      "override"
+     ]
+    ],
+    "h": [
+     "grant"
+    ],
+    "obs": [
+     "Normal",
+     "Normal"
+    ]
+   },
+   {
+    "enabled": [
+     [
+      "access",
+      "grant",
+      "override"
+     ],
+     [
+      "access",
+      "override"
+     ]
+    ],
+    "h": [
+     "grant",
+     "access"
+    ],
+    "obs": [
+     "Normal",
+     "Normal"
+    ]
+   },
+   {
+    "enabled": [
+     [
+      "access",
+      "grant",
+      "override"
+     ],
+     [
+      "grant",
+      "override"
+     ]
+    ],
+    "h": [
+     "override",
+     "review"
+    ],
+    "obs": [
+     "Normal",
+     "Normal"
+    ]
+   },
+   {
+    "enabled": [
+     [
+      "access",
+      "grant",
+      "override"
+     ],
+     [
+      "access",
+      "override"
+     ]
+    ],
+    "h": [
+     "grant",
+     "access",
+     "access"
+    ],
+    "obs": [
+     "Normal",
+     "Normal"
+    ]
+   }
+  ],
+  "C3": [
+   [
+    "access"
+   ],
+   [
+    "grant",
+    "grant"
+   ],
+   [
+    "grant",
+    "access",
+    "grant"
+   ],
+   [
+    "override",
+    "review",
+    "access"
+   ],
+   [
+    "grant",
+    "access",
+    "access",
+    "grant"
+   ]
+  ]
+ },
+ "nv_histories": 7,
+ "nv_not_in_oracle_enumeration": [],
+ "oracle_histories": 218,
+ "rep": "OBS",
+ "scenario": "W11",
+ "seconds": 3.0,
+ "status": "OK",
+ "violations": {
+  "C1": 0,
+  "C2": 120,
+  "C3": 176,
+  "C5": 0,
+  "C6": 0
+ }
+}

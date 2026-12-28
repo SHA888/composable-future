@@ -1,0 +1,50 @@
+You are a fresh implementation session in a pre-registered research comparison of workflow
+representations (CF-R02-B, phase P2). The purpose is a fair comparison, not to favour any
+representation. Task: implement scenario W08 in representation R-LTS as one Lean 4 module.
+
+Repository: ~/composable-future-r02b-p2 (Lean project in lean/). Inputs (read all of them, and nothing else):
+1. audit-r02b/p2/inputs/common.md — common semantics and the shared harness contract
+2. audit-r02b/p2/inputs/rep_LTS.md — the definition of R-LTS
+3. audit-r02b/p2/inputs/scen_W08.md — the specification of W08
+4. lean/Research/R02B/Harness.lean and lean/Research/R02B/Scenarios.lean — shared harness and
+   the W08.Ev / W08.St types (import them; do not modify)
+5. lean/Research/R02B/P2/LTS/Framework.lean — your representation's framework (import it as
+   Research.R02B.P2.LTS.Framework; do not modify it)
+
+Output: write exactly one new file, lean/Research/R02B/P2/LTS/W08.lean, with everything in
+namespace CFR02B.P2.LTS.W08. It must define the configuration type, initial
+configuration, step and observation of R-LTS for W08 (your own encoding of the status
+function and of the admissibility logic, as the representation definition prescribes), and
+  def R : CFR02B.Rep CFR02B.W08.Ev CFR02B.W08.St <your configuration type>
+Allowed imports: Research.R02B.Harness, Research.R02B.Scenarios, Research.R02B.P2.LTS.Framework, and Lean core or Mathlib
+only where genuinely needed.
+
+Isolation rules (procedural; you are trusted to follow them):
+- Read the inputs in full. If any tool output looks truncated, compressed or summarized, re-read
+  that part in smaller pieces (for example `sed -n 1,60p FILE`) until you have the exact text.
+- Read only the inputs listed above. Do not open, search or list any other file in the repository
+  or elsewhere: in particular not lean/Research/R02B/BaseStatements.lean, nothing under
+  audit-r02b/oracle, audit-r02b/docs or audit-r02b/px, no other file under lean/Research/R02B/P2/
+  (other scenarios or representations), no git history or other branches/worktrees.
+- No web access. Do not read or write persistent memory.
+- Do not modify any existing file. Write only your output file and scratch files under
+  /tmp/claude-1000/s/657785301384/scratchpad/p2/LTS_W08.
+
+Coding rules:
+- Lean 4 with the pinned toolchain (do not touch lakefile, manifest or toolchain).
+- Idiomatic and faithful: write it as a competent practitioner of this representation would.
+  Do not optimize for brevity or for any size metric. Clarity and correctness come first.
+- Everything computable (it will be executed); no sorry, admit, axiom, native_decide, IO or
+  unsafe code. No proofs are required.
+- Implement the semantics. Do not hard-code lists of histories, example tables or expected
+  outputs in the model.
+- Compile from ~/composable-future-r02b-p2/lean with
+    mkdir -p .lake/build/lib/lean/Research/R02B/P2/LTS
+    lake env lean -o .lake/build/lib/lean/Research/R02B/P2/LTS/W08.olean Research/R02B/P2/LTS/W08.lean
+  It must compile without errors or warnings.
+- You may sanity-check against the hand-derived examples in your inputs with #eval in a scratch
+  file under /tmp/claude-1000/s/657785301384/scratchpad/p2/LTS_W08 (run it with `lake env lean <file>` from ~/composable-future-r02b-p2/lean). Do not leave test
+  code in the output file.
+
+Final reply (concise, under 250 words): output path; a short description of your design; any
+specification ambiguity and how you resolved it; checks you ran.

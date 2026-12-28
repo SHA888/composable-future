@@ -1,0 +1,23 @@
+{
+ "C4": "implied by C3 and the shared lemma Rep.run_none_append",
+ "K": 6,
+ "accepted_histories_le_K": 32,
+ "accepted_not_spec_valid_le_K": 0,
+ "dump_errors": [],
+ "enabled_vs_run_incoherent": [],
+ "examples": {},
+ "nv_histories": 3,
+ "nv_not_in_oracle_enumeration": [],
+ "oracle_histories": 32,
+ "rep": "LTS",
+ "scenario": "NC2",
+ "seconds": 1.9,
+ "status": "OK",
+ "violations": {
+  "C1": 0,
+  "C2": 0,
+  "C3": 0,
+  "C5": 0,
+  "C6": 0
+ }
+}

@@ -1,0 +1,81 @@
+{
+ "C4": "implied by C3 and the shared lemma Rep.run_none_append",
+ "K": 4,
+ "accepted_histories_le_K": 11,
+ "accepted_not_spec_valid_le_K": 4,
+ "dump_errors": [],
+ "enabled_vs_run_incoherent": [],
+ "examples": {
+  "C2": [
+   {
+    "enabled": [
+     [
+      "approveP1",
+      "approveP2"
+     ],
+     [
+      "approveP2"
+     ]
+    ],
+    "h": [
+     "submitP1"
+    ],
+    "obs": [
+     "Pending",
+     "Pending"
+    ]
+   },
+   {
+    "enabled": [
+     [
+      "approveP1",
+      "approveP2"
+     ],
+     [
+      "approveP1"
+     ]
+    ],
+    "h": [
+     "submitP2"
+    ],
+    "obs": [
+     "Pending",
+     "Pending"
+    ]
+   }
+  ],
+  "C3": [
+   [
+    "submitP1",
+    "approveP1"
+   ],
+   [
+    "submitP2",
+    "approveP2"
+   ]
+  ]
+ },
+ "gate": "DESCRIPTIVE",
+ "gate_reasons": [],
+ "nv_coverage": {
+  "duplicates": [],
+  "frozen": 5,
+  "missing": [],
+  "records": 5,
+  "unexpected": []
+ },
+ "nv_histories": 5,
+ "nv_not_in_oracle_enumeration": [],
+ "oracle_histories": 7,
+ "rep": "OBS",
+ "scenario": "W03",
+ "seconds": 1.2,
+ "status": "OK",
+ "violations": {
+  "C1": 0,
+  "C2": 2,
+  "C3": 2,
+  "C5": 0,
+  "C6": 0
+ }
+}

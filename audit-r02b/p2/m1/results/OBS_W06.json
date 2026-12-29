@@ -1,0 +1,179 @@
+{
+ "C4": "implied by C3 and the shared lemma Rep.run_none_append",
+ "K": 7,
+ "accepted_histories_le_K": 2222,
+ "accepted_not_spec_valid_le_K": 1814,
+ "dump_errors": [],
+ "enabled_vs_run_incoherent": [],
+ "examples": {
+  "C2": [
+   {
+    "enabled": [
+     [
+      "logout",
+      "stepup",
+      "transfer",
+      "view"
+     ],
+     [
+      "logout",
+      "stepup",
+      "view"
+     ]
+    ],
+    "h": [
+     "login"
+    ],
+    "obs": [
+     "Active",
+     "Active"
+    ]
+   },
+   {
+    "enabled": [
+     [
+      "logout",
+      "stepup",
+      "transfer",
+      "view"
+     ],
+     [
+      "logout",
+      "transfer",
+      "view"
+     ]
+    ],
+    "h": [
+     "login",
+     "stepup"
+    ],
+    "obs": [
+     "Active",
+     "Active"
+    ]
+   },
+   {
+    "enabled": [
+     [
+      "logout",
+      "stepup",
+      "transfer",
+      "view"
+     ],
+     [
+      "logout",
+      "stepup",
+      "view"
+     ]
+    ],
+    "h": [
+     "login",
+     "view"
+    ],
+    "obs": [
+     "Active",
+     "Active"
+    ]
+   },
+   {
+    "enabled": [
+     [
+      "logout",
+      "stepup",
+      "transfer",
+      "view"
+     ],
+     [
+      "logout",
+      "transfer",
+      "view"
+     ]
+    ],
+    "h": [
+     "login",
+     "stepup",
+     "view"
+    ],
+    "obs": [
+     "Active",
+     "Active"
+    ]
+   },
+   {
+    "enabled": [
+     [
+      "logout",
+      "stepup",
+      "transfer",
+      "view"
+     ],
+     [
+      "logout",
+      "stepup",
+      "view"
+     ]
+    ],
+    "h": [
+     "login",
+     "stepup",
+     "transfer"
+    ],
+    "obs": [
+     "Active",
+     "Active"
+    ]
+   }
+  ],
+  "C3": [
+   [
+    "login",
+    "transfer"
+   ],
+   [
+    "login",
+    "stepup",
+    "stepup"
+   ],
+   [
+    "login",
+    "view",
+    "transfer"
+   ],
+   [
+    "login",
+    "stepup",
+    "view",
+    "stepup"
+   ],
+   [
+    "login",
+    "stepup",
+    "transfer",
+    "transfer"
+   ]
+  ]
+ },
+ "gate": "DESCRIPTIVE",
+ "gate_reasons": [],
+ "nv_coverage": {
+  "duplicates": [],
+  "frozen": 5,
+  "missing": [],
+  "records": 5,
+  "unexpected": []
+ },
+ "nv_histories": 5,
+ "nv_not_in_oracle_enumeration": [],
+ "oracle_histories": 408,
+ "rep": "OBS",
+ "scenario": "W06",
+ "seconds": 1.6,
+ "status": "OK",
+ "violations": {
+  "C1": 0,
+  "C2": 288,
+  "C3": 288,
+  "C5": 0,
+  "C6": 0
+ }
+}

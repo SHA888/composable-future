@@ -1,0 +1,179 @@
+{
+ "C4": "implied by C3 and the shared lemma Rep.run_none_append",
+ "K": 8,
+ "accepted_histories_le_K": 376,
+ "accepted_not_spec_valid_le_K": 298,
+ "dump_errors": [],
+ "enabled_vs_run_incoherent": [],
+ "examples": {
+  "C2": [
+   {
+    "enabled": [
+     [
+      "approve",
+      "release",
+      "tick"
+     ],
+     [
+      "release",
+      "tick"
+     ]
+    ],
+    "h": [
+     "submit",
+     "approve"
+    ],
+    "obs": [
+     "Approved",
+     "Approved"
+    ]
+   },
+   {
+    "enabled": [
+     [
+      "approve",
+      "release",
+      "tick"
+     ],
+     [
+      "release",
+      "tick"
+     ]
+    ],
+    "h": [
+     "submit",
+     "approve",
+     "tick"
+    ],
+    "obs": [
+     "Approved",
+     "Approved"
+    ]
+   },
+   {
+    "enabled": [
+     [
+      "approve",
+      "release",
+      "tick"
+     ],
+     [
+      "release",
+      "tick"
+     ]
+    ],
+    "h": [
+     "submit",
+     "tick",
+     "approve"
+    ],
+    "obs": [
+     "Approved",
+     "Approved"
+    ]
+   },
+   {
+    "enabled": [
+     [
+      "approve",
+      "release",
+      "tick"
+     ],
+     [
+      "approve",
+      "tick"
+     ]
+    ],
+    "h": [
+     "submit",
+     "approve",
+     "tick",
+     "tick"
+    ],
+    "obs": [
+     "Approved",
+     "Approved"
+    ]
+   },
+   {
+    "enabled": [
+     [
+      "approve",
+      "release",
+      "tick"
+     ],
+     [
+      "release",
+      "tick"
+     ]
+    ],
+    "h": [
+     "submit",
+     "tick",
+     "approve",
+     "tick"
+    ],
+    "obs": [
+     "Approved",
+     "Approved"
+    ]
+   }
+  ],
+  "C3": [
+   [
+    "submit",
+    "approve",
+    "approve"
+   ],
+   [
+    "submit",
+    "approve",
+    "tick",
+    "approve"
+   ],
+   [
+    "submit",
+    "tick",
+    "approve",
+    "approve"
+   ],
+   [
+    "submit",
+    "approve",
+    "tick",
+    "tick",
+    "release"
+   ],
+   [
+    "submit",
+    "tick",
+    "approve",
+    "tick",
+    "approve"
+   ]
+  ]
+ },
+ "gate": "DESCRIPTIVE",
+ "gate_reasons": [],
+ "nv_coverage": {
+  "duplicates": [],
+  "frozen": 5,
+  "missing": [],
+  "records": 5,
+  "unexpected": []
+ },
+ "nv_histories": 5,
+ "nv_not_in_oracle_enumeration": [],
+ "oracle_histories": 78,
+ "rep": "OBS",
+ "scenario": "W09",
+ "seconds": 1.3,
+ "status": "OK",
+ "violations": {
+  "C1": 0,
+  "C2": 49,
+  "C3": 49,
+  "C5": 0,
+  "C6": 0
+ }
+}

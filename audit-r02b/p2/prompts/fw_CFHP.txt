@@ -1,0 +1,54 @@
+You are a fresh framework session in a pre-registered research comparison of workflow
+representations (CF-R02-B, phase P2). The purpose is a fair comparison, not to favour any
+representation. Task: write the history-aware framework (helpers that derive history information from the trace) of representation R-CF: reusable, scenario-independent
+Lean 4 definitions that later per-scenario sessions will import to model the scenarios.
+
+Repository: ~/composable-future-r02b-p2 (Lean project in lean/). Inputs (read all of them, and nothing else):
+1. audit-r02b/p2/inputs/common.md — common semantics and the shared harness contract
+2. audit-r02b/p2/inputs/rep_CF.md — the definition of R-CF
+3. audit-r02b/p2/inputs/scenarios_all.md — all 14 scenario specifications (to see what is needed)
+4. lean/Research/R02B/Harness.lean and lean/Research/R02B/Scenarios.lean — shared harness and types
+5. audit-r02b/p2/inputs/hp_all.md — the history-aware requirements (M2 and M6, all scenarios)
+6. lean/Research/R02B/HPInterface.lean — the required output types of the history-aware profile
+7. lean/Research/R02B/P2/CF/Framework.lean — the core framework of this representation (import it if
+   useful; do not modify)
+
+Output: write exactly one new file, lean/Research/R02B/P2/CFHP/Framework.lean, everything in namespace
+CFR02B.P2.CFHP. Requirements:
+- Generic: parameterized over event and status types; it must not mention any scenario-specific
+  event or status constructor or scenario name. Include only what at least two scenarios would use.
+- Use the idiomatic facilities of R-CF freely (records, reusable helpers, combinators,
+  parameterization). The R-CF configuration and Rep come from the core framework; do not redefine them.
+- Short doc comments stating what each definition is for.
+Allowed imports: Research.R02B.Harness, Research.R02B.Scenarios, Research.R02B.HPInterface, Research.R02B.P2.CF.Framework, and Lean core or Mathlib only where
+genuinely needed.
+
+Isolation rules (procedural; you are trusted to follow them):
+- Read the inputs in full. If any tool output looks truncated, compressed or summarized, re-read
+  that part in smaller pieces (for example `sed -n 1,60p FILE`) until you have the exact text.
+- Read only the inputs listed above. Do not open, search or list any other file in the repository
+  or elsewhere: in particular not lean/Research/R02B/BaseStatements.lean, nothing under
+  audit-r02b/oracle, audit-r02b/docs or audit-r02b/px, no other file under lean/Research/R02B/P2/
+  (other scenarios or representations), no git history or other branches/worktrees.
+- No web access. Do not read or write persistent memory.
+- Do not modify any existing file. Write only your output file and scratch files under
+  /tmp/claude-1000/s/657785301384/scratchpad/p2/CFHP_FW.
+
+Coding rules:
+- Lean 4 with the pinned toolchain (do not touch lakefile, manifest or toolchain).
+- Idiomatic and faithful: write it as a competent practitioner of this representation would.
+  Do not optimize for brevity or for any size metric. Clarity and correctness come first.
+- Everything computable (it will be executed); no sorry, admit, axiom, native_decide, IO or
+  unsafe code. No proofs are required.
+- Implement the semantics. Do not hard-code lists of histories, example tables or expected
+  outputs in the model.
+- Compile from ~/composable-future-r02b-p2/lean with
+    mkdir -p .lake/build/lib/lean/Research/R02B/P2/CFHP
+    lake env lean -o .lake/build/lib/lean/Research/R02B/P2/CFHP/Framework.olean Research/R02B/P2/CFHP/Framework.lean
+  It must compile without errors or warnings.
+- You may sanity-check against the hand-derived examples in your inputs with #eval in a scratch
+  file under /tmp/claude-1000/s/657785301384/scratchpad/p2/CFHP_FW (run it with `lake env lean <file>` from ~/composable-future-r02b-p2/lean). Do not leave test
+  code in the output file.
+
+Final reply (concise, under 250 words): output path; a short description of your design; any
+specification ambiguity and how you resolved it; checks you ran.

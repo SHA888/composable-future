@@ -1,0 +1,66 @@
+{
+ "C4": "implied by C3 and the shared lemma Rep.run_none_append",
+ "K": 8,
+ "accepted_histories_le_K": 16,
+ "accepted_not_spec_valid_le_K": 3,
+ "dump_errors": [],
+ "enabled_vs_run_incoherent": [],
+ "examples": {
+  "C2": [
+   {
+    "enabled": [
+     [
+      "resubmit"
+     ],
+     []
+    ],
+    "h": [
+     "submit",
+     "reject",
+     "resubmit",
+     "reject",
+     "resubmit",
+     "reject"
+    ],
+    "obs": [
+     "Rejected",
+     "Rejected"
+    ]
+   }
+  ],
+  "C3": [
+   [
+    "submit",
+    "reject",
+    "resubmit",
+    "reject",
+    "resubmit",
+    "reject",
+    "resubmit"
+   ]
+  ]
+ },
+ "gate": "DESCRIPTIVE",
+ "gate_reasons": [],
+ "nv_coverage": {
+  "duplicates": [],
+  "frozen": 7,
+  "missing": [],
+  "records": 7,
+  "unexpected": []
+ },
+ "nv_histories": 7,
+ "nv_not_in_oracle_enumeration": [],
+ "oracle_histories": 13,
+ "rep": "OBS",
+ "scenario": "W05",
+ "seconds": 1.2,
+ "status": "OK",
+ "violations": {
+  "C1": 0,
+  "C2": 1,
+  "C3": 1,
+  "C5": 0,
+  "C6": 0
+ }
+}

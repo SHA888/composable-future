@@ -1,0 +1,162 @@
+{
+ "C4": "implied by C3 and the shared lemma Rep.run_none_append",
+ "K": 7,
+ "accepted_histories_le_K": 1924,
+ "accepted_not_spec_valid_le_K": 1834,
+ "dump_errors": [],
+ "enabled_vs_run_incoherent": [],
+ "examples": {
+  "C2": [
+   {
+    "enabled": [
+     [
+      "delegate",
+      "submit",
+      "undelegate"
+     ],
+     [
+      "delegate",
+      "submit"
+     ]
+    ],
+    "h": [],
+    "obs": [
+     "Draft",
+     "Draft"
+    ]
+   },
+   {
+    "enabled": [
+     [
+      "approveD",
+      "approveO",
+      "delegate",
+      "undelegate"
+     ],
+     [
+      "approveO",
+      "delegate"
+     ]
+    ],
+    "h": [
+     "submit"
+    ],
+    "obs": [
+     "Pending",
+     "Pending"
+    ]
+   },
+   {
+    "enabled": [
+     [
+      "delegate",
+      "submit",
+      "undelegate"
+     ],
+     [
+      "submit",
+      "undelegate"
+     ]
+    ],
+    "h": [
+     "delegate"
+    ],
+    "obs": [
+     "Draft",
+     "Draft"
+    ]
+   },
+   {
+    "enabled": [
+     [
+      "approveD",
+      "approveO",
+      "delegate",
+      "undelegate"
+     ],
+     [
+      "approveD",
+      "approveO",
+      "undelegate"
+     ]
+    ],
+    "h": [
+     "submit",
+     "delegate"
+    ],
+    "obs": [
+     "Pending",
+     "Pending"
+    ]
+   },
+   {
+    "enabled": [
+     [
+      "approveD",
+      "approveO",
+      "delegate",
+      "undelegate"
+     ],
+     [
+      "approveD",
+      "approveO",
+      "undelegate"
+     ]
+    ],
+    "h": [
+     "delegate",
+     "submit"
+    ],
+    "obs": [
+     "Pending",
+     "Pending"
+    ]
+   }
+  ],
+  "C3": [
+   [
+    "undelegate"
+   ],
+   [
+    "submit",
+    "approveD"
+   ],
+   [
+    "submit",
+    "undelegate"
+   ],
+   [
+    "delegate",
+    "delegate"
+   ],
+   [
+    "submit",
+    "delegate",
+    "delegate"
+   ]
+  ]
+ },
+ "gate": "DESCRIPTIVE",
+ "gate_reasons": [],
+ "nv_coverage": {
+  "duplicates": [],
+  "frozen": 4,
+  "missing": [],
+  "records": 4,
+  "unexpected": []
+ },
+ "nv_histories": 4,
+ "nv_not_in_oracle_enumeration": [],
+ "oracle_histories": 90,
+ "rep": "OBS",
+ "scenario": "W07",
+ "seconds": 1.7,
+ "status": "OK",
+ "violations": {
+  "C1": 0,
+  "C2": 36,
+  "C3": 52,
+  "C5": 0,
+  "C6": 0
+ }
+}

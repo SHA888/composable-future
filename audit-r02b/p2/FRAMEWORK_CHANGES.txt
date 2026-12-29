@@ -1,0 +1,9 @@
+# P2 changes to framework/shared files after their recorded baseline hashes
+# (FRAMEWORK_HASHES_stageA.txt / FRAMEWORK_HASHES_stageC.txt are kept unchanged as the historical record)
+2026-12-28T22:51:32Z  lean/Research/R02B/HPInterface.lean
+  reason: G2A-REV-002, doc comment only; removed the unsupported blanket exclusion from all measures and
+          recorded symmetric counting with attribution adjudicated before comparative measurement
+  before: e7a54b5435004315366e0c338ac9324474ce6be5f5377729d3d63977bb5a9035
+  after:  1e9d225a4e1d799891bf2477a05addc9ea25e854324379e1a8df3d46238cd5b1
+  declarations unchanged; affected checks rerun: full build, boundary, Stage C structure, all 56 M1 pairs,
+  history-aware smoke test

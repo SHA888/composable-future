@@ -1,0 +1,5 @@
+# P2 Stage A framework baseline (2026-12-27T13:02:32Z); recorded before any R-LTS/R-CF scenario implementation
+d6d555634061eadaf47aaad1065800f09799103bd297c39d641fee82f4b3dbfb  lean/Research/R02B/P2/LTS/Framework.lean
+6c7fa710c054ad3e609f6774c92a24b8ea545918cb8978dacafae298b72b75cc  lean/Research/R02B/P2/CF/Framework.lean
+e7a54b5435004315366e0c338ac9324474ce6be5f5377729d3d63977bb5a9035  lean/Research/R02B/HPInterface.lean
+44619cc1fa0fd4ba316e84235e14c9ad8a0d164a0cccc5c3ccc6159187d61b74  lean/Research/R02B/P2/M1/Dump.lean

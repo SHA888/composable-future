@@ -1,0 +1,173 @@
+{
+ "C4": "implied by C3 and the shared lemma Rep.run_none_append",
+ "K": 5,
+ "accepted_histories_le_K": 62,
+ "accepted_not_spec_valid_le_K": 49,
+ "dump_errors": [],
+ "enabled_vs_run_incoherent": [],
+ "examples": {
+  "C2": [
+   {
+    "enabled": [
+     [
+      "approve1",
+      "approve2",
+      "reject",
+      "release"
+     ],
+     [
+      "approve1",
+      "approve2",
+      "reject"
+     ]
+    ],
+    "h": [
+     "submit"
+    ],
+    "obs": [
+     "Pending",
+     "Pending"
+    ]
+   },
+   {
+    "enabled": [
+     [
+      "approve1",
+      "approve2",
+      "reject",
+      "release"
+     ],
+     [
+      "approve2",
+      "reject"
+     ]
+    ],
+    "h": [
+     "submit",
+     "approve1"
+    ],
+    "obs": [
+     "Pending",
+     "Pending"
+    ]
+   },
+   {
+    "enabled": [
+     [
+      "approve1",
+      "approve2",
+      "reject",
+      "release"
+     ],
+     [
+      "approve1",
+      "reject"
+     ]
+    ],
+    "h": [
+     "submit",
+     "approve2"
+    ],
+    "obs": [
+     "Pending",
+     "Pending"
+    ]
+   },
+   {
+    "enabled": [
+     [
+      "approve1",
+      "approve2",
+      "reject",
+      "release"
+     ],
+     [
+      "reject",
+      "release"
+     ]
+    ],
+    "h": [
+     "submit",
+     "approve1",
+     "approve2"
+    ],
+    "obs": [
+     "Pending",
+     "Pending"
+    ]
+   },
+   {
+    "enabled": [
+     [
+      "approve1",
+      "approve2",
+      "reject",
+      "release"
+     ],
+     [
+      "reject",
+      "release"
+     ]
+    ],
+    "h": [
+     "submit",
+     "approve2",
+     "approve1"
+    ],
+    "obs": [
+     "Pending",
+     "Pending"
+    ]
+   }
+  ],
+  "C3": [
+   [
+    "submit",
+    "release"
+   ],
+   [
+    "submit",
+    "approve1",
+    "approve1"
+   ],
+   [
+    "submit",
+    "approve1",
+    "release"
+   ],
+   [
+    "submit",
+    "approve2",
+    "approve2"
+   ],
+   [
+    "submit",
+    "approve2",
+    "release"
+   ]
+  ]
+ },
+ "gate": "DESCRIPTIVE",
+ "gate_reasons": [],
+ "nv_coverage": {
+  "duplicates": [],
+  "frozen": 5,
+  "missing": [],
+  "records": 5,
+  "unexpected": []
+ },
+ "nv_histories": 5,
+ "nv_not_in_oracle_enumeration": [],
+ "oracle_histories": 13,
+ "rep": "OBS",
+ "scenario": "W02",
+ "seconds": 1.2,
+ "status": "OK",
+ "violations": {
+  "C1": 0,
+  "C2": 5,
+  "C3": 9,
+  "C5": 0,
+  "C6": 0
+ }
+}
